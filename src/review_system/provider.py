@@ -1,5 +1,6 @@
 """Tongji transport, service-usage accounting and append-only request audit."""
 
+import hashlib
 import json
 import os
 import re
@@ -50,6 +51,14 @@ class Journal:
         self.root = root
         root.mkdir(parents=True, exist_ok=True)
 
+    def log_tool_once(self, tags, tool, result):
+        path = self.root / "tool_calls.jsonl"
+        if path.exists():
+            with path.open() as stream:
+                if any(all(row.get(k) == v for k, v in tags.items()) for row in map(json.loads, stream)):
+                    return
+        self.log("tool_calls", **tags, tool=tool, result=result)
+
     def log(self, stream: str, **event):
         with (self.root / (stream + ".jsonl")).open("a") as f:
             f.write(json.dumps(dict(time=time.time(), **event), ensure_ascii=False) + "\n")
@@ -62,6 +71,7 @@ class Client:
         self.cfg = cfg
         self.api = cfg["api"]
         self.journal = journal
+        self.receipts = None
         self.limit = BoundedSemaphore(self.api["concurrency"])
 
     def request(
@@ -87,6 +97,21 @@ class Client:
             {k: v for k, v in m.items() if k not in {"reasoning_content", "reasoning"}} for m in messages
         ]
         safe_payload = dict(payload, messages=safe_messages)
+        # A completed response is a receipt for this concrete call within this step.
+        # Re-entering a pending step after a crash replays its response locally.
+        request_id = hashlib.sha256(json.dumps([tags, safe_payload], sort_keys=True).encode()).hexdigest()
+        tags = dict(tags, request_id=request_id)
+        if self.receipts is None:
+            self.receipts = {}
+            audit = self.journal.root / "api_calls.jsonl"
+            if audit.exists():
+                with audit.open() as stream:
+                    for line in stream:
+                        row = json.loads(line)
+                        if row.get("request_id") and row.get("status") == 200:
+                            self.receipts[row["request_id"]] = (row["output"], row["usage"], row["attempt"])
+        if request_id in self.receipts:
+            return self.receipts[request_id]
         for attempt in range(min(self.api["retries"] + 1, allowance or self.api["max_calls"])):
             quota_file = Path(self.cfg["runs"]) / "tongji-quota.json"
             if quota_file.exists():
@@ -145,6 +170,11 @@ class Client:
                 actual_model=result.get("model"),
                 finish=result["choices"][0]["finish_reason"],
                 latency=time.monotonic() - start,
+            )
+            self.receipts[request_id] = (
+                {k: v for k, v in message.items() if k not in {"reasoning", "reasoning_content"}},
+                usage,
+                attempt + 1,
             )
             return message, usage, attempt + 1
 

@@ -110,7 +110,8 @@ def execute(client, role, tier, context, board, tags):
     )
     calls = rounds = 0
     while calls < cfg["api"]["max_calls"]:
-        msg, _, n = client.request(tier, messages, tags, allowance=cfg["api"]["max_calls"] - calls)
+        call_tags = dict(tags, call_index=calls)
+        msg, _, n = client.request(tier, messages, call_tags, allowance=cfg["api"]["max_calls"] - calls)
         calls += n
         content = msg.get("content") or ""
         try:
@@ -123,7 +124,7 @@ def execute(client, role, tier, context, board, tags):
                     result = tool_call(role, data["tool"], data.get("arguments", {}), board, cfg)
                 except (KeyError, TypeError, ValueError) as e:
                     result = {"error": str(e)}
-                client.journal.log("tool_calls", **tags, tool=data, result=result)
+                client.journal.log_tool_once(call_tags, data, result)
                 feedback = json.dumps(
                     {"tool_result": result, "remaining_calls": cfg["api"]["max_calls"] - calls}
                 )
