@@ -18,9 +18,16 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("run", type=Path)
     p.add_argument("--updates", type=int, default=50)
+    p.add_argument("--transitions", type=int, help="Use only the first N measured transitions")
     args = p.parse_args()
     manifest = json.loads((args.run / "manifest.json").read_text())
     rows = [r for r in entries(args.run / "steps.jsonl") if r["reward"] is not None]
+    if args.transitions is not None:
+        if args.transitions < 2:
+            raise ValueError("Need at least two transitions")
+        rows = rows[: args.transitions]
+    if args.updates < 1:
+        raise ValueError("Need at least one timed update")
     if len(rows) < 2 or manifest["split"] != "train":
         raise ValueError("Need at least two real training transitions")
     bench = {
