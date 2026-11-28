@@ -3,7 +3,14 @@ name = "review-corpus"
 version = "0.1.0"
 description = "Instruction-conditioned arXiv review corpus"
 requires-python = ">=3.12,<3.13"
-dependencies = ["numpy>=2,<3"]
+dependencies = [
+    "numpy>=2,<3",
+    "psutil>=6,<9",
+    "safetensors>=0.4",
+    "scikit-learn>=1.5,<2",
+    "torch>=2.5,<3",
+    "transformers>=4.45,<5",
+]
 
 [tool.uv]
 package = false
