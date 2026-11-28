@@ -49,7 +49,7 @@ def _run(args, cfg, root):
         saved = json.loads(manifest.read_text())
         if saved["signature"] != signature:
             raise ValueError("Run configuration, data or prompts changed; select a new run directory")
-        if saved["status"] == "complete":
+        if saved["status"] in ("complete", "step_budget", "usage_unknown"):
             return
     else:
         saved = dict(params, signature=signature, run_id=root.name, status="initialized")
@@ -88,10 +88,12 @@ def _run(args, cfg, root):
             if env.active.exists():
                 data = pickle.loads(env.active.read_bytes())
                 if (
-                    data[0].task["task_id"] == tasks[index]["task_id"]
-                    and (progress["last"] or {}).get("episode") == n
-                    or data[2]
-                    and data[2]["episode_id"] == eid
+                    getattr(data[0], "episode_id", None) == eid
+                    or (
+                        data[0].task["task_id"] == tasks[index]["task_id"]
+                        and (progress["last"] or {}).get("episode") == n
+                    )
+                    or (data[2] and data[2]["episode_id"] == eid)
                 ):
                     env.restore(data)
                 else:

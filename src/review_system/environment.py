@@ -76,6 +76,7 @@ class RealEnvironment:
         root = Path(self.cfg["dataset"])
         task, papers = task_data(root, self.split, index)
         self.board = Blackboard(task, papers, self.cfg)
+        self.board.episode_id = self.id
         self.board.sims = similarities(self.board)
         self.evaluator = Evaluator(root, self.split, task["task_id"])
         self.started = time.time()
