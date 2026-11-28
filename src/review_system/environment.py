@@ -85,6 +85,8 @@ class RealEnvironment:
 
     def restore(self, data):
         self.board, self.memory, self.pending, self.started = data
+        if not hasattr(self.board, "validation_errors"):
+            self.board.validation_errors = {}
         self.evaluator = Evaluator(Path(self.cfg["dataset"]), self.split, self.board.task["task_id"])
 
     def checkpoint(self):
