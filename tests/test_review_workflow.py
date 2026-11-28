@@ -28,3 +28,12 @@ class WorkflowTests(unittest.TestCase):
         b.put("review", {"review": "The body", "cited_paper_ids": []}, "writing", self.ids)
         b.put(self.ids[0], {"claims": []}, "summary", ["selection"])
         self.assertEqual(b.items["review"]["status"], "stale")
+
+    def test_reordered_action_registry(self):
+        from src.review_system.actions import AgentRole, AgentTier, dispatch
+        from src.review_system.board import fixed
+
+        self.cfg["actions"].reverse()
+        index = fixed(self.b, "weak")
+        self.assertEqual(index, 7)
+        self.assertEqual(dispatch(self.cfg["actions"][index]), (AgentRole.RETRIEVAL, AgentTier.WEAK))

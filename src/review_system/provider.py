@@ -10,6 +10,8 @@ import urllib.request
 from pathlib import Path
 from threading import BoundedSemaphore
 
+from .actions import AgentRole, AgentTier
+
 CONFIG = Path("configs/workflow.json")
 
 
@@ -22,9 +24,11 @@ def dump(path: Path, value: object) -> None:
 
 def load_config(path: Path = CONFIG) -> dict:
     cfg = json.loads(path.read_text())
-    expected = {f"{r}.{t}" for r in cfg["tools"] for t in ("strong", "weak")}
+    expected = {f"{r}.{t}" for r in AgentRole for t in AgentTier}
     if (
-        len(cfg["actions"]) != 8
+        set(cfg["tools"]) != set(AgentRole)
+        or not set(AgentTier) <= cfg["models"].keys()
+        or len(cfg["actions"]) != len(expected)
         or set(cfg["actions"]) != expected
         or abs(sum(cfg["weights"].values()) - 1) > 1e-8
     ):

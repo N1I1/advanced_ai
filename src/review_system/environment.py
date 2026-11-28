@@ -8,6 +8,7 @@ from pathlib import Path
 
 from src.data_processing.common import records
 
+from .actions import dispatch
 from .agents import execute
 from .board import Blackboard
 from .data import configure_task, task_data
@@ -114,7 +115,7 @@ class RealEnvironment:
             if not 0 <= action < len(mask) or not mask[action]:
                 raise ValueError("Illegal action")
             name = self.cfg["actions"][action]
-            role, tier = name.split(".")
+            role, tier = dispatch(name)
             ids = b.work()[role]
             st = features(b, self.memory)
             self.pending = dict(

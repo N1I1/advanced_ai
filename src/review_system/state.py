@@ -7,8 +7,10 @@ import numpy as np
 
 from src.data_processing.embedding import encode
 
+from .actions import AgentRole
+
 TYPES = ["Overview", "Taxonomy", "Comparison", "Problem-oriented", "Comprehensive"]
-ROLES = ["retrieval", "summary", "verification", "writing"]
+ROLES = tuple(AgentRole)
 
 
 def similarities(b):
