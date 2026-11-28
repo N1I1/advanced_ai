@@ -238,6 +238,7 @@ class Blackboard:
                 self.checks.pop("review", None)
         else:
             self.put("review", value, action, [i for i in self.summaries() if not self.bad(i)])
+        self.validation_errors.pop((role, tuple(ids)), None)
 
     def termination(self):
         if (

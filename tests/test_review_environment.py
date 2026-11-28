@@ -14,6 +14,40 @@ from src.review_system.state import features
 
 
 class EnvironmentTests(unittest.TestCase):
+    def test_valid_retry_clears_only_its_own_validation_error(self):
+        cfg = load_config()
+        with (
+            tempfile.TemporaryDirectory() as folder,
+            patch("src.review_system.environment.similarities", return_value=[0.3] * 30),
+        ):
+            env = RealEnvironment(cfg, folder, "train", "retry", {})
+            env.reset(0)
+            ids = list(env.board.papers)[: env.board.rules["min_citations"]]
+            valid = dict(
+                selected_papers=ids,
+                ranking=ids,
+                selection_reasons=dict.fromkeys(ids, "matches the question"),
+                relevance_scores=dict.fromkeys(ids, 0.8),
+                coverage_gaps=["check coverage"],
+            )
+            unrelated = ("summary", (ids[0],))
+            env.board.validation_errors[unrelated] = "evidence quote missing"
+            action = fixed(env.board, "weak")
+            with patch(
+                "src.review_system.environment.execute",
+                side_effect=[ValueError("invalid selection"), valid],
+            ):
+                self.assertFalse(env.step(action)["valid"])
+                retried = env.step(action)
+            self.assertEqual(
+                retried["input_context"]["previous_output_validation_error"], "invalid selection"
+            )
+            self.assertTrue(retried["valid"])
+            self.assertNotIn(
+                "previous_output_validation_error", env.board.context("retrieval", ["selection"])
+            )
+            self.assertEqual(env.board.validation_errors, {unrelated: "evidence quote missing"})
+
     def test_quota_and_terminal_accounting(self):
         c = load_config()
         c["max_steps"] = 1
