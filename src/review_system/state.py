@@ -119,3 +119,38 @@ def update_memory(memory, action, accepted, tokens, issues, alpha):
         (old[i] * (1 - alpha) + alpha * x if old[3] else x) if x is not None else old[i]
         for i, x in enumerate(vals)
     ] + [old[3] + 1]
+
+
+def names(cfg):
+    return (
+        ["type." + t for t in TYPES]
+        + [
+            "questions",
+            "require_comparison",
+            "require_limitations",
+            "input_estimate",
+            "cosine_mean",
+            "cosine_std",
+            "cosine_boundary",
+        ]
+        + [
+            r + "." + n
+            for r in ROLES
+            for n in ("available", "pending", "input", "complexity", "rework", "revision")
+        ]
+        + [a + "." + n for a in cfg["actions"] for n in ("success", "tokens", "issues", "invocations")]
+        + [
+            "selected",
+            "summarized",
+            "verified",
+            "pending_checks",
+            "severe",
+            "minor",
+            "rework_total",
+            "draft",
+            "revised",
+            "spent",
+            "budget_remaining",
+            "steps_remaining",
+        ]
+    )
