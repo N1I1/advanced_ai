@@ -9,7 +9,7 @@ from statistics import mean, pstdev
 
 from .common import jsonl, read, records, save
 from .pool import apportioned, groups
-from .relevance import SOURCE, evidence, instruction
+from .relevance import SOURCE, evaluation_rubric, evidence, instruction
 
 PUBLIC = set(
     "task_id topic_id subtopic_id instruction instruction_type focus_points research_questions candidate_paper_ids requirements token_budget budget_level budget_source candidate_input_token_estimate".split()
@@ -116,6 +116,7 @@ def validate(cfg: dict, topics: list, folder: Path, count: int) -> dict:
                 t["id"] == task["topic_id"] and all(task[k] == v for k, v in instruction(t, s, kind).items()),
                 f"{tid} instruction",
             )
+            check(a["evaluation_rubric"] == evaluation_rubric(s, kind), f"{tid} evaluation rubric")
             parts = [a[k] for k in ["positive_paper_ids", "hard_negative_ids", "easy_negative_ids"]]
             check(
                 list(map(len, parts)) == cfg["difficulty"][band] and set(sum(parts, [])) == listed,

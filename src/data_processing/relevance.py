@@ -10,6 +10,7 @@ from .common import read
 FORMATS = read(Path("configs/instructions.json"))
 RULES = read(Path("configs/evidence.json"))
 SOURCE = "automatic_abstract_rule"
+REVIEW_TARGET_WORDS = 1_500
 
 
 def scope_match(rule: str, text: str) -> bool:
@@ -100,16 +101,28 @@ def negative(
     return "easy", 0, other["evidence"]
 
 
+def evaluation_rubric(facet: dict, kind: str) -> dict[str, str]:
+    return dict(
+        evidence="Each factual claim can be traced to a cited paper's abstract.",
+        coverage=facet["question"],
+        synthesis=FORMATS[kind]["aim"],
+    )
+
+
 def instruction(topic: dict, facet: dict, kind: str) -> dict:
     spec = FORMATS[kind]
-    focus = [facet["zh"], spec["aim"]]
+    focus = [facet["en"], spec["aim"]]
     questions = [facet["question"], spec["question"]]
     years = facet["years"]
     text = (
-        f"围绕{years[0]}—{years[1]}年{topic['zh']}研究中的「{facet['zh']}」撰写中文综述。"
-        f"{spec['aim']}回答“{questions[0]}”和“{questions[1]}”。"
-        f"按“{spec['sections']}”组织约 2,000 字正文，从候选集中筛选并引用 10—15 篇相关论文，以 arXiv ID 标注依据。"
-        "事实陈述须由摘要支持，区分作者报告和跨论文推断。摘要未报告的技术细节、实验结果与比较条件须明确标为未知。"
+        f"Write a literature review in English on {facet['en']} within {topic['en']}. "
+        f"Cover papers first submitted from {years[0]} through {years[1]}. "
+        f"{spec['aim']} Address the following questions. {questions[0]} {questions[1]} "
+        f"{spec['sections']} Aim for approximately {REVIEW_TARGET_WORDS:,} words in the main text. "
+        "Select and cite 10 to 15 relevant papers from the candidate set, citing each by its arXiv ID. "
+        "Support factual claims with the abstracts and distinguish the authors' reported findings from "
+        "your synthesis across papers. Identify limitations and state when the abstracts do not report "
+        "a technical detail, experimental result, or condition needed for comparison."
     )
     return dict(
         topic_id=topic["id"],
@@ -119,8 +132,9 @@ def instruction(topic: dict, facet: dict, kind: str) -> dict:
         focus_points=focus,
         research_questions=questions,
         requirements=dict(
-            language="zh",
-            target_length=2000,
+            language="en",
+            target_length=REVIEW_TARGET_WORDS,
+            target_length_unit="words",
             min_citations=10,
             max_selected_papers=15,
             summary_group_size=5,

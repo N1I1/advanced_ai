@@ -1,7 +1,90 @@
 {
-  "Overview": {"aim":"梳理研究动机、主要方法和已有证据，按研究问题组织正文。","question":"哪些问题已有摘要证据，哪些仍缺少直接验证？","sections":"研究范围、主要发现、证据缺口","cues":["propose","introduce","present","study","investigate","approach","framework","method","evaluate","show","algorithm"]},
-  "Taxonomy": {"aim":"按实现机制建立方法分类，给出分类依据，并讨论至少一个可能跨类的情形。","question":"哪些机制可以区分方法，同一工作可能覆盖哪些类别？","sections":"分类维度、方法类别与代表工作、边界案例","cues":["method","mechanism","approach","framework","model","architecture","scheme","algorithm","design","strategy"]},
-  "Comparison": {"aim":"围绕任务设定、方法假设和评价证据对照不同工作，明确跨实验不可直接比较之处。","question":"哪些方法在相似条件下可比，哪些差异来自任务或评价设定？","sections":"比较维度、证据对照表、可比性限制","cues":["performance","baseline","compare","comparison","evaluate","evaluation","empirical","experiment","benchmark","outperform","assessment"]},
-  "Problem-oriented": {"aim":"从待解决的问题出发，追踪其成因、干预方式和摘要所报告的剩余困难。","question":"作者针对什么困难采取了何种措施，有哪些适用条件？","sections":"问题定义、干预与证据、未解问题","cues":["challenge","limitation","problem","difficulty","issue","address","suffer","bottleneck","limited","struggle","constraint"]},
-  "Comprehensive": {"aim":"结合方法机制、验证方式和适用边界，建立主张与证据的对应关系。","question":"综合现有方法与验证证据，可以得到哪些有条件的判断？","sections":"方法谱系、证据矩阵、局限与后续问题","cues":["demonstrate","experiment","result","analysis","evaluate","show","empirical","benchmark","prove","theoretical"]}
+  "Overview": {
+    "aim": "Organize the review around the research questions, explaining the motivation, main approaches, and available evidence.",
+    "question": "Which questions do the abstracts address directly, and which still lack direct evidence?",
+    "sections": "Use sections on the scope of the review, the main findings, and gaps in the evidence.",
+    "cues": [
+      "propose",
+      "introduce",
+      "present",
+      "study",
+      "investigate",
+      "approach",
+      "framework",
+      "method",
+      "evaluate",
+      "show",
+      "algorithm"
+    ]
+  },
+  "Taxonomy": {
+    "aim": "Classify the approaches by how they work. Explain the basis for each category and discuss at least one case that could span categories.",
+    "question": "Which mechanisms distinguish the approaches, and where might one study fit more than one category?",
+    "sections": "Use sections on classification criteria, method families and representative studies, and boundary cases.",
+    "cues": [
+      "method",
+      "mechanism",
+      "approach",
+      "framework",
+      "model",
+      "architecture",
+      "scheme",
+      "algorithm",
+      "design",
+      "strategy"
+    ]
+  },
+  "Comparison": {
+    "aim": "Compare the task settings, assumptions, and evaluation evidence across studies. Identify conditions that limit direct comparisons.",
+    "question": "Which approaches were studied under comparable conditions, and which differences could reflect the task or evaluation setting?",
+    "sections": "Set out the dimensions of comparison, present an evidence comparison table, and discuss limits on comparability.",
+    "cues": [
+      "performance",
+      "baseline",
+      "compare",
+      "comparison",
+      "evaluate",
+      "evaluation",
+      "empirical",
+      "experiment",
+      "benchmark",
+      "outperform",
+      "assessment"
+    ]
+  },
+  "Problem-oriented": {
+    "aim": "Start with the problem each study addresses. Trace its causes, the intervention, and any remaining difficulties reported in the abstract.",
+    "question": "What difficulty do the authors address, what do they do about it, and under what conditions does their approach apply?",
+    "sections": "Structure the review around problem definitions, interventions and supporting evidence, and open problems.",
+    "cues": [
+      "challenge",
+      "limitation",
+      "problem",
+      "difficulty",
+      "issue",
+      "address",
+      "suffer",
+      "bottleneck",
+      "limited",
+      "struggle",
+      "constraint"
+    ]
+  },
+  "Comprehensive": {
+    "aim": "Connect each claim to its evidence by analyzing how the methods work, how they were evaluated, and where their conclusions apply.",
+    "question": "What conclusions can be drawn by combining the available methods and evaluation evidence, and under what conditions do those conclusions hold?",
+    "sections": "Organize the review into an overview of method families, an evidence matrix, and a discussion of limitations and open questions.",
+    "cues": [
+      "demonstrate",
+      "experiment",
+      "result",
+      "analysis",
+      "evaluate",
+      "show",
+      "empirical",
+      "benchmark",
+      "prove",
+      "theoretical"
+    ]
+  }
 }

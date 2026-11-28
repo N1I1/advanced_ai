@@ -6,6 +6,7 @@ from pathlib import Path
 
 from .common import jsonl, read, records, save, write_lines
 from .pool import year_bin
+from .relevance import REVIEW_TARGET_WORDS
 
 
 def exports(folder: Path, cfg: dict) -> list[Path]:
@@ -182,7 +183,7 @@ def make_report(cfg: dict, topics: list, folder: Path, destination: Path) -> lis
     rows = [
         f"# {folder.name} 文献综述任务数据统计",
         "",
-        f"共有 {len(pool):,} 篇实验论文，生成 {q['distinct_tasks']} 个任务，覆盖 {len(d['topic'])} 个一级主题、{len(d['subtopic'])} 个子主题。每个任务的候选表和评估标注分别存储。",
+        f"共有 {len(pool):,} 篇实验论文，生成 {q['distinct_tasks']} 个任务，覆盖 {len(d['topic'])} 个一级主题、{len(d['subtopic'])} 个子主题。每条指令要求撰写约 {REVIEW_TARGET_WORDS:,} 个英文词的综述正文。每个任务的候选表和评估标注分别存储。",
         "",
         "## 数据来源与清洗",
         "",

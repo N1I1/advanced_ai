@@ -1,5 +1,5 @@
 {
-  "version": "1.2",
+  "version": "1.3",
   "topics": [
     {
       "categories": [
@@ -16,7 +16,7 @@
       "en": "Retrieval-augmented generation",
       "domain": "NLP",
       "description": "Methods and evaluation of retrieval-augmented generation in AI research, including retrieval strategies, document reranking, evidence fusion, iterative retrieval.",
-      "question": "怎样将外部文献转化为可核查的生成依据？",
+      "question": "How do systems use external documents to generate claims that readers can verify?",
       "keywords": [
         "retrieval augmented generation"
       ],
@@ -50,7 +50,7 @@
           "id": "rag.retrieval",
           "zh": "检索策略",
           "en": "Retrieval strategies",
-          "question": "检索器如何选择或组合证据来源？",
+          "question": "How do retrievers select or combine sources of evidence?",
           "description": "Retrieval strategies within retrieval-augmented generation. Study evidence about dense retrieval, sparse retrieval, hybrid retrieval in this setting.",
           "keywords": [
             "dense retrieval"
@@ -91,7 +91,7 @@
           "id": "rag.rerank",
           "zh": "文档重排序",
           "en": "Document reranking",
-          "question": "召回后如何调整证据的先后顺序？",
+          "question": "How do rerankers decide which retrieved passages to present first?",
           "description": "Document reranking within retrieval-augmented generation. Study evidence about reranking, re ranking, reranker in this setting.",
           "keywords": [
             "reranking"
@@ -131,7 +131,7 @@
           "id": "rag.fusion",
           "zh": "知识融合",
           "en": "Evidence fusion",
-          "question": "生成器如何吸收与整合检索到的上下文？",
+          "question": "How does the generator incorporate and combine information from retrieved contexts?",
           "description": "Evidence fusion within retrieval-augmented generation. Study evidence about knowledge integration, evidence integration, context integration in this setting.",
           "keywords": [
             "knowledge integration"
@@ -173,7 +173,7 @@
           "id": "rag.iterative",
           "zh": "迭代检索",
           "en": "Iterative retrieval",
-          "question": "何时发起下一轮检索，如何选择下一跳信息？",
+          "question": "When does a system initiate another retrieval step, and how does it decide what to retrieve next?",
           "description": "Iterative retrieval within retrieval-augmented generation. Study evidence about iterative retrieval, multi hop retrieval, adaptive retrieval in this setting.",
           "keywords": [
             "iterative retrieval"
@@ -219,7 +219,7 @@
       "en": "Language model hallucination",
       "domain": "NLP",
       "description": "Methods and evaluation of language model hallucination in AI research, including hallucination detection, hallucination mitigation, factual consistency, source attribution.",
-      "question": "如何发现生成陈述与证据的不一致？",
+      "question": "How can discrepancies between generated claims and their supporting evidence be detected?",
       "keywords": [
         "hallucination"
       ],
@@ -252,7 +252,7 @@
           "id": "hallucination.detect",
           "zh": "幻觉检测",
           "en": "Hallucination detection",
-          "question": "检测信号如何定位不可靠陈述？",
+          "question": "Which detection signals help locate unreliable claims?",
           "description": "Hallucination detection within language model hallucination. Study evidence about hallucination detection, detect hallucinations, hallucination detector in this setting.",
           "keywords": [
             "hallucination detection"
@@ -290,7 +290,7 @@
           "id": "hallucination.mitigate",
           "zh": "幻觉缓解",
           "en": "Hallucination mitigation",
-          "question": "哪些干预可以纠正无依据的生成？",
+          "question": "Which interventions can correct unsupported claims in generated text?",
           "description": "Hallucination mitigation within language model hallucination. Study evidence about hallucination mitigation, reduce hallucinations, mitigating hallucinations in this setting.",
           "keywords": [
             "hallucination mitigation"
@@ -328,7 +328,7 @@
           "id": "hallucination.consistency",
           "zh": "事实一致性",
           "en": "Factual consistency",
-          "question": "怎样检验输出对来源的忠实程度？",
+          "question": "How do researchers assess whether an output is faithful to its source?",
           "description": "Factual consistency within language model hallucination. Study evidence about factual consistency, factual accuracy, factual correctness in this setting.",
           "keywords": [
             "factual consistency"
@@ -366,7 +366,7 @@
           "id": "hallucination.attribution",
           "zh": "知识溯源",
           "en": "Source attribution",
-          "question": "模型如何为生成主张找到可追溯的来源？",
+          "question": "How do models identify traceable sources for the claims they generate?",
           "description": "Source attribution within language model hallucination. Study evidence about attribution, source tracing, citation generation in this setting.",
           "keywords": [
             "attribution"
@@ -408,7 +408,7 @@
       "en": "Language model reasoning",
       "domain": "NLP",
       "description": "Methods and evaluation of language model reasoning in AI research, including chain of thought, search-based reasoning, mathematical reasoning, reasoning optimization.",
-      "question": "什么机制支持可检验的多步推理？",
+      "question": "Which mechanisms support verifiable multistep reasoning?",
       "keywords": [
         "language model reasoning"
       ],
@@ -441,7 +441,7 @@
           "id": "reasoning.cot",
           "zh": "思维链推理",
           "en": "Chain of thought",
-          "question": "中间推理步骤怎样产生与使用？",
+          "question": "How do models generate and use intermediate reasoning steps?",
           "description": "Chain of thought within language model reasoning. Study evidence about chain of thought, reasoning traces, rationale generation in this setting.",
           "keywords": [
             "chain of thought"
@@ -478,7 +478,7 @@
           "id": "reasoning.search",
           "zh": "搜索式推理",
           "en": "Search-based reasoning",
-          "question": "搜索如何组织和筛选推理路径？",
+          "question": "How does search organize and select reasoning paths?",
           "description": "Search-based reasoning within language model reasoning. Study evidence about tree of thoughts, beam search, monte carlo tree search in this setting.",
           "keywords": [
             "tree of thoughts"
@@ -516,7 +516,7 @@
           "id": "reasoning.math",
           "zh": "数学推理",
           "en": "Mathematical reasoning",
-          "question": "数学任务如何检验推理的有效性？",
+          "question": "How do mathematical tasks test the validity of a model's reasoning?",
           "description": "Mathematical reasoning within language model reasoning. Study evidence about mathematical reasoning, math reasoning, mathematical problem solving in this setting.",
           "keywords": [
             "mathematical reasoning"
@@ -554,7 +554,7 @@
           "id": "reasoning.optimize",
           "zh": "推理优化",
           "en": "Reasoning optimization",
-          "question": "推理预算和求解质量如何权衡？",
+          "question": "What trade-offs arise between the reasoning budget and solution quality?",
           "description": "Reasoning optimization within language model reasoning. Study evidence about test time scaling, reasoning efficiency, reasoning optimization in this setting.",
           "keywords": [
             "test time scaling"
@@ -596,7 +596,7 @@
       "en": "Language model alignment",
       "domain": "NLP",
       "description": "Methods and evaluation of language model alignment in AI research, including rl from human feedback, preference optimization, safety alignment, reward modeling.",
-      "question": "怎样使模型输出符合人的偏好与约束？",
+      "question": "How are model outputs aligned with human preferences and constraints?",
       "keywords": [
         "language model alignment"
       ],
@@ -630,7 +630,7 @@
           "id": "alignment.rlhf",
           "zh": "人类反馈强化学习",
           "en": "RL from human feedback",
-          "question": "人类反馈如何转化为训练信号？",
+          "question": "How is human feedback converted into a training signal?",
           "description": "RL from human feedback within language model alignment. Study evidence about reinforcement learning from human feedback, rlhf, human feedback in this setting.",
           "keywords": [
             "reinforcement learning from human feedback"
@@ -667,7 +667,7 @@
           "id": "alignment.preference",
           "zh": "偏好优化",
           "en": "Preference optimization",
-          "question": "成对偏好怎样更新生成策略？",
+          "question": "How are pairwise preferences used to update a generation policy?",
           "description": "Preference optimization within language model alignment. Study evidence about direct preference optimization, preference learning, preference optimization in this setting.",
           "keywords": [
             "direct preference optimization"
@@ -705,7 +705,7 @@
           "id": "alignment.safety",
           "zh": "安全对齐",
           "en": "Safety alignment",
-          "question": "如何定义与评估安全约束？",
+          "question": "How are safety constraints defined and evaluated?",
           "description": "Safety alignment within language model alignment. Study evidence about safety alignment, harmlessness, safety tuning in this setting.",
           "keywords": [
             "safety alignment"
@@ -743,7 +743,7 @@
           "id": "alignment.reward",
           "zh": "奖励建模",
           "en": "Reward modeling",
-          "question": "奖励信号如何刻画回答质量？",
+          "question": "How do reward signals represent response quality?",
           "description": "Reward modeling within language model alignment. Study evidence about reward model, reward modeling, preference model in this setting.",
           "keywords": [
             "reward model"
@@ -785,7 +785,7 @@
       "en": "Long-context modeling",
       "domain": "NLP",
       "description": "Methods and evaluation of long-context modeling in AI research, including long-context attention, context compression, position extrapolation, long-document understanding.",
-      "question": "更长输入怎样影响信息利用？",
+      "question": "How does input length affect a model's use of information?",
       "keywords": [
         "long context"
       ],
@@ -818,7 +818,7 @@
           "id": "context.attention",
           "zh": "长上下文注意力",
           "en": "Long-context attention",
-          "question": "注意力连接结构如何影响长距离依赖？",
+          "question": "How does the pattern of attention connections affect the modeling of long-range dependencies?",
           "description": "Long-context attention within long-context modeling. Study evidence about sparse attention, linear attention, sliding window attention in this setting.",
           "keywords": [
             "sparse attention"
@@ -856,7 +856,7 @@
           "id": "context.compression",
           "zh": "上下文压缩",
           "en": "Context compression",
-          "question": "压缩时如何选择应保留的信息？",
+          "question": "How do compression methods decide which information to retain?",
           "description": "Context compression within long-context modeling. Study evidence about context compression, prompt compression, compressing context in this setting.",
           "keywords": [
             "context compression"
@@ -894,7 +894,7 @@
           "id": "context.position",
           "zh": "位置编码扩展",
           "en": "Position extrapolation",
-          "question": "位置表示如何扩展到更长序列？",
+          "question": "How are positional representations extended to longer sequences?",
           "description": "Position extrapolation within long-context modeling. Study evidence about position interpolation, length extrapolation, rotary position in this setting.",
           "keywords": [
             "position interpolation"
@@ -932,7 +932,7 @@
           "id": "context.understanding",
           "zh": "长文本理解",
           "en": "Long-document understanding",
-          "question": "评价任务如何测量跨段信息整合？",
+          "question": "How do evaluation tasks measure the integration of information across passages?",
           "description": "Long-document understanding within long-context modeling. Study evidence about long document understanding, long document summarization, long context understanding in this setting.",
           "keywords": [
             "long document understanding"
@@ -975,7 +975,7 @@
       "en": "Language agent planning",
       "domain": "Agents",
       "description": "Methods and evaluation of language agent planning in AI research, including task decomposition, planning search, dynamic replanning, self-reflection.",
-      "question": "语言智能体怎样把目标转化为可执行计划？",
+      "question": "How do language agents turn goals into executable plans?",
       "keywords": [
         "language agents"
       ],
@@ -1017,7 +1017,7 @@
           "id": "planning.decompose",
           "zh": "任务分解",
           "en": "Task decomposition",
-          "question": "如何把整体目标分为可验证子目标？",
+          "question": "How do agents break an overall goal into verifiable subgoals?",
           "description": "Task decomposition within language agent planning. Study evidence about task decomposition, subgoal, task breakdown in this setting.",
           "keywords": [
             "task decomposition"
@@ -1062,7 +1062,7 @@
           "id": "planning.search",
           "zh": "规划搜索",
           "en": "Planning search",
-          "question": "怎样搜索可行计划并筛选分支？",
+          "question": "How do agents search for feasible plans and decide which branches to retain?",
           "description": "Planning search within language agent planning. Study evidence about planning search, tree search, plan search in this setting.",
           "keywords": [
             "planning search"
@@ -1107,7 +1107,7 @@
           "id": "planning.replan",
           "zh": "动态重规划",
           "en": "Dynamic replanning",
-          "question": "执行反馈怎样触发计划修订？",
+          "question": "How does execution feedback trigger plan revision?",
           "description": "Dynamic replanning within language agent planning. Study evidence about replanning, re planning, plan revision in this setting.",
           "keywords": [
             "replanning"
@@ -1157,7 +1157,7 @@
           "id": "planning.reflect",
           "zh": "自我反思",
           "en": "Self-reflection",
-          "question": "反思如何识别错误并改变下一步？",
+          "question": "How does reflection help an agent identify errors and change its next action?",
           "description": "Self-reflection within language agent planning. Study evidence about self reflection, reflexion, reflective agents in this setting.",
           "keywords": [
             "self reflection"
@@ -1200,7 +1200,7 @@
       "en": "Multi-agent collaboration",
       "domain": "Agents",
       "description": "Methods and evaluation of multi-agent collaboration in AI research, including task allocation, communication mechanisms, role specialization, conflict resolution.",
-      "question": "多个智能体如何协调决策与共同完成任务？",
+      "question": "How do agents coordinate decisions to complete tasks together?",
       "keywords": [
         "multi agent"
       ],
@@ -1234,7 +1234,7 @@
           "id": "collaboration.allocation",
           "zh": "任务分配",
           "en": "Task allocation",
-          "question": "任务如何在能力或资源不同的智能体间分配？",
+          "question": "How are tasks assigned among agents with different capabilities or resources?",
           "description": "Task allocation within multi-agent collaboration. Study evidence about task allocation, task assignment, task scheduling in this setting.",
           "keywords": [
             "task allocation"
@@ -1275,7 +1275,7 @@
           "id": "collaboration.communication",
           "zh": "通信机制",
           "en": "Communication mechanisms",
-          "question": "发送哪些信息，谁接收，如何约束通信成本？",
+          "question": "What information do agents send, who receives it, and how are communication costs constrained?",
           "description": "Communication mechanisms within multi-agent collaboration. Study evidence about communication, inter agent communication, message passing in this setting.",
           "keywords": [
             "communication"
@@ -1315,7 +1315,7 @@
           "id": "collaboration.roles",
           "zh": "角色分工",
           "en": "Role specialization",
-          "question": "角色或能力分工怎样影响团队协作？",
+          "question": "How does specialization by role or capability affect teamwork?",
           "description": "Role specialization within multi-agent collaboration. Study evidence about role assignment, role specialization, role based in this setting.",
           "keywords": [
             "role assignment"
@@ -1358,7 +1358,7 @@
           "id": "collaboration.conflict",
           "zh": "冲突消解",
           "en": "Conflict resolution",
-          "question": "智能体之间怎样发现并解决动作或目标冲突？",
+          "question": "How do agents detect and resolve conflicts between their actions or goals?",
           "description": "Conflict resolution within multi-agent collaboration. Study evidence about conflict resolution, conflict based search, negotiation in this setting.",
           "keywords": [
             "conflict resolution"
@@ -1404,7 +1404,7 @@
       "en": "Agent tool use",
       "domain": "Agents",
       "description": "Methods and evaluation of agent tool use in AI research, including tool selection, api invocation, learning tool use, tool reliability.",
-      "question": "如何将外部工具接入语言智能体？",
+      "question": "How are external tools integrated into language agents?",
       "keywords": [
         "tool use"
       ],
@@ -1451,7 +1451,7 @@
           "id": "tools.select",
           "zh": "工具选择",
           "en": "Tool selection",
-          "question": "如何找到适合当前请求的工具？",
+          "question": "How do agents identify tools suited to the current request?",
           "description": "Tool selection within agent tool use. Study evidence about tool selection, tool retrieval, tool recommendation in this setting.",
           "keywords": [
             "tool selection"
@@ -1490,7 +1490,7 @@
           "id": "tools.api",
           "zh": "API 调用",
           "en": "API invocation",
-          "question": "怎样形成合规的函数与参数调用？",
+          "question": "How do agents construct calls that use valid functions and arguments?",
           "description": "API invocation within agent tool use. Study evidence about api calls, api calling, function calling in this setting.",
           "keywords": [
             "api calls"
@@ -1529,7 +1529,7 @@
           "id": "tools.learn",
           "zh": "工具学习",
           "en": "Learning tool use",
-          "question": "模型从哪些示例学习工具使用？",
+          "question": "What kinds of examples do models learn tool use from?",
           "description": "Learning tool use within agent tool use. Study evidence about tool learning, toolformer, learning to use tools in this setting.",
           "keywords": [
             "tool learning"
@@ -1568,7 +1568,7 @@
           "id": "tools.reliability",
           "zh": "调用可靠性",
           "en": "Tool reliability",
-          "question": "如何监测与恢复执行错误？",
+          "question": "How do agents detect and recover from errors during tool execution?",
           "description": "Tool reliability within agent tool use. Study evidence about tool errors, tool failure, execution feedback in this setting.",
           "keywords": [
             "tool errors"
@@ -1638,7 +1638,7 @@
       "en": "Agent memory",
       "domain": "Agents",
       "description": "Methods and evaluation of agent memory in AI research, including working memory, long-term memory, experience retrieval, memory updating.",
-      "question": "智能体怎样保存和再次使用经历？",
+      "question": "How do agents store and reuse experience?",
       "keywords": [
         "agent memory"
       ],
@@ -1681,7 +1681,7 @@
           "id": "memory.short",
           "zh": "短期记忆",
           "en": "Working memory",
-          "question": "当前任务的中间状态如何保留？",
+          "question": "How do agents retain intermediate state during a task?",
           "description": "Working memory within agent memory. Study evidence about working memory, short term memory, context buffer in this setting.",
           "keywords": [
             "working memory"
@@ -1728,7 +1728,7 @@
           "id": "memory.long",
           "zh": "长期记忆",
           "en": "Long-term memory",
-          "question": "跨任务信息怎样长期存储？",
+          "question": "How do agents store information for use across tasks over time?",
           "description": "Long-term memory within agent memory. Study evidence about long term memory, persistent memory, episodic memory in this setting.",
           "keywords": [
             "long term memory"
@@ -1773,7 +1773,7 @@
           "id": "memory.retrieve",
           "zh": "经验检索",
           "en": "Experience retrieval",
-          "question": "如何选择适用于当前情境的经验？",
+          "question": "How do agents select past experiences that apply to the current situation?",
           "description": "Experience retrieval within agent memory. Study evidence about experience retrieval, memory retrieval, retrieving memories in this setting.",
           "keywords": [
             "experience retrieval"
@@ -1835,7 +1835,7 @@
           "id": "memory.update",
           "zh": "记忆更新",
           "en": "Memory updating",
-          "question": "新增证据如何改变已有记忆？",
+          "question": "How does new evidence change an agent's existing memories?",
           "description": "Memory updating within agent memory. Study evidence about memory update, memory consolidation, memory editing in this setting.",
           "keywords": [
             "memory update"
@@ -1890,7 +1890,7 @@
       "en": "Deep reinforcement learning",
       "domain": "RL",
       "description": "Methods and evaluation of deep reinforcement learning in AI research, including value-based reinforcement learning, policy gradients, exploration in reinforcement learning, experience replay.",
-      "question": "策略或价值函数怎样从交互经验学习？",
+      "question": "How are policies or value functions learned from experience interacting with an environment?",
       "keywords": [
         "deep reinforcement learning"
       ],
@@ -1928,7 +1928,7 @@
           "id": "drl.value",
           "zh": "价值函数方法",
           "en": "Value-based reinforcement learning",
-          "question": "哪些价值估计与更新策略用于选择动作？",
+          "question": "Which value estimates and update strategies are used to select actions?",
           "description": "Value-based reinforcement learning within deep reinforcement learning. Study evidence about q learning, q network, value function in this setting.",
           "keywords": [
             "q learning"
@@ -1971,7 +1971,7 @@
           "id": "drl.gradient",
           "zh": "策略梯度",
           "en": "Policy gradients",
-          "question": "如何估计策略梯度并稳定策略更新？",
+          "question": "How are policy gradients estimated and policy updates stabilized?",
           "description": "Policy gradients within deep reinforcement learning. Study evidence about policy gradient, actor critic, policy optimization in this setting.",
           "keywords": [
             "policy gradient"
@@ -2011,7 +2011,7 @@
           "id": "drl.explore",
           "zh": "探索机制",
           "en": "Exploration in reinforcement learning",
-          "question": "如何在不确定环境下引导探索？",
+          "question": "How is exploration guided under uncertainty?",
           "description": "Exploration in reinforcement learning within deep reinforcement learning. Study evidence about exploration, intrinsic motivation, curiosity driven in this setting.",
           "keywords": [
             "exploration"
@@ -2052,7 +2052,7 @@
           "id": "drl.replay",
           "zh": "经验回放",
           "en": "Experience replay",
-          "question": "如何存储、选择和复用历史转移？",
+          "question": "How are past transitions stored, selected, and reused?",
           "description": "Experience replay within deep reinforcement learning. Study evidence about experience replay, replay buffer, replay memory in this setting.",
           "keywords": [
             "experience replay"
@@ -2097,7 +2097,7 @@
       "en": "Multi-agent reinforcement learning",
       "domain": "RL",
       "description": "Methods and evaluation of multi-agent reinforcement learning in AI research, including cooperative learning, credit assignment, learned communication, centralized training.",
-      "question": "多智能体如何通过交互反馈学习协作？",
+      "question": "How do agents learn to cooperate from interaction feedback?",
       "keywords": [
         "multi agent reinforcement learning"
       ],
@@ -2131,7 +2131,7 @@
           "id": "marl.cooperate",
           "zh": "协作学习",
           "en": "Cooperative learning",
-          "question": "怎样通过联合目标学习合作策略？",
+          "question": "How do agents learn cooperative policies from a joint objective?",
           "description": "Cooperative learning within multi-agent reinforcement learning. Study evidence about cooperative marl, cooperative multi agent, cooperative learning in this setting.",
           "keywords": [
             "cooperative marl"
@@ -2171,7 +2171,7 @@
           "id": "marl.credit",
           "zh": "信用分配",
           "en": "Credit assignment",
-          "question": "共享收益如何归因于单个智能体？",
+          "question": "How are shared returns attributed to individual agents?",
           "description": "Credit assignment within multi-agent reinforcement learning. Study evidence about credit assignment, value decomposition, counterfactual baseline in this setting.",
           "keywords": [
             "credit assignment"
@@ -2211,7 +2211,7 @@
           "id": "marl.communicate",
           "zh": "通信学习",
           "en": "Learned communication",
-          "question": "如何通过学习得到通信内容和协议？",
+          "question": "How do agents learn what to communicate and which protocols to use?",
           "description": "Learned communication within multi-agent reinforcement learning. Study evidence about learned communication, emergent communication, communication learning in this setting.",
           "keywords": [
             "learned communication"
@@ -2251,7 +2251,7 @@
           "id": "marl.central",
           "zh": "集中式训练",
           "en": "Centralized training",
-          "question": "训练可用的全局信息与执行时的局部信息如何协调？",
+          "question": "How do methods reconcile global information available during training with local information available at execution time?",
           "description": "Centralized training within multi-agent reinforcement learning. Study evidence about centralized training, centralised training, centralized critic in this setting.",
           "keywords": [
             "centralized training"
@@ -2295,7 +2295,7 @@
       "en": "Offline reinforcement learning",
       "domain": "RL",
       "description": "Methods and evaluation of offline reinforcement learning in AI research, including conservative values, out-of-distribution actions, behavior constraints, offline-to-online learning.",
-      "question": "离线数据如何约束策略学习？",
+      "question": "How does offline data constrain policy learning?",
       "keywords": [
         "offline reinforcement learning"
       ],
@@ -2329,7 +2329,7 @@
           "id": "offline.conservative",
           "zh": "保守价值估计",
           "en": "Conservative values",
-          "question": "如何通过保守估计控制过高价值？",
+          "question": "How do conservative estimates control value overestimation?",
           "description": "Conservative values within offline reinforcement learning. Study evidence about conservative q learning, conservative value, pessimism in this setting.",
           "keywords": [
             "conservative q learning"
@@ -2369,7 +2369,7 @@
           "id": "offline.ood",
           "zh": "分布外动作",
           "en": "Out-of-distribution actions",
-          "question": "怎样识别数据覆盖范围之外的动作？",
+          "question": "How do methods identify actions outside the support of the offline data?",
           "description": "Out-of-distribution actions within offline reinforcement learning. Study evidence about out of distribution actions, distribution shift, extrapolation error in this setting.",
           "keywords": [
             "out of distribution actions"
@@ -2409,7 +2409,7 @@
           "id": "offline.behavior",
           "zh": "行为约束",
           "en": "Behavior constraints",
-          "question": "如何限制策略偏离数据生成行为？",
+          "question": "How do methods limit deviations from the behavior policy that generated the data?",
           "description": "Behavior constraints within offline reinforcement learning. Study evidence about behavior constraint, behavior regularization, behavior cloning in this setting.",
           "keywords": [
             "behavior constraint"
@@ -2449,7 +2449,7 @@
           "id": "offline.online",
           "zh": "离线到在线学习",
           "en": "Offline-to-online learning",
-          "question": "在线交互怎样接续离线训练？",
+          "question": "How does learning from online interaction build on offline training?",
           "description": "Offline-to-online learning within offline reinforcement learning. Study evidence about offline to online, online fine tuning, online adaptation in this setting.",
           "keywords": [
             "offline to online"
@@ -2492,7 +2492,7 @@
       "en": "Knowledge distillation",
       "domain": "Learning",
       "description": "Methods and evaluation of knowledge distillation in AI research, including logit distillation, feature distillation, self-distillation, language model distillation.",
-      "question": "怎样把教师模型的知识传给学生？",
+      "question": "How is knowledge transferred from a teacher model to a student?",
       "keywords": [
         "knowledge distillation"
       ],
@@ -2525,7 +2525,7 @@
           "id": "distill.logit",
           "zh": "Logit 蒸馏",
           "en": "Logit distillation",
-          "question": "输出分布怎样成为监督信号？",
+          "question": "How do output distributions provide supervision for a student model?",
           "description": "Logit distillation within knowledge distillation. Study evidence about logit distillation, soft targets, soft labels in this setting.",
           "keywords": [
             "logit distillation"
@@ -2564,7 +2564,7 @@
           "id": "distill.feature",
           "zh": "特征蒸馏",
           "en": "Feature distillation",
-          "question": "如何选择与匹配中间表示？",
+          "question": "How are intermediate representations selected and matched?",
           "description": "Feature distillation within knowledge distillation. Study evidence about feature distillation, intermediate features, feature transfer in this setting.",
           "keywords": [
             "feature distillation"
@@ -2603,7 +2603,7 @@
           "id": "distill.self",
           "zh": "自蒸馏",
           "en": "Self-distillation",
-          "question": "模型如何利用自身预测进行蒸馏？",
+          "question": "How does a model use its own predictions for distillation?",
           "description": "Self-distillation within knowledge distillation. Study evidence about self distillation, self distilling, born again networks in this setting.",
           "keywords": [
             "self distillation"
@@ -2641,7 +2641,7 @@
           "id": "distill.llm",
           "zh": "大模型蒸馏",
           "en": "Language model distillation",
-          "question": "语言模型的生成或推理能力怎样迁移？",
+          "question": "How are a language model's generation or reasoning capabilities transferred?",
           "description": "Language model distillation within knowledge distillation. Study evidence about language model distillation, large language model, reasoning distillation in this setting.",
           "keywords": [
             "language model distillation"
@@ -2684,7 +2684,7 @@
       "en": "Model compression",
       "domain": "Learning",
       "description": "Methods and evaluation of model compression in AI research, including network pruning, post-training quantization, quantization-aware training, low-bit quantization.",
-      "question": "模型资源开销可通过哪些机制降低？",
+      "question": "Which mechanisms reduce the resources a model requires?",
       "keywords": [
         "model compression"
       ],
@@ -2719,7 +2719,7 @@
           "id": "compression.prune",
           "zh": "模型剪枝",
           "en": "Network pruning",
-          "question": "怎样识别与移除冗余参数？",
+          "question": "How are redundant parameters identified and removed?",
           "description": "Network pruning within model compression. Study evidence about network pruning, weight pruning, structured pruning in this setting.",
           "keywords": [
             "network pruning"
@@ -2758,7 +2758,7 @@
           "id": "compression.ptq",
           "zh": "训练后量化",
           "en": "Post-training quantization",
-          "question": "校准数据如何决定量化尺度？",
+          "question": "How is calibration data used to choose quantization scales?",
           "description": "Post-training quantization within model compression. Study evidence about post training quantization, ptq, calibration data in this setting.",
           "keywords": [
             "post training quantization"
@@ -2796,7 +2796,7 @@
           "id": "compression.qat",
           "zh": "量化感知训练",
           "en": "Quantization-aware training",
-          "question": "训练如何纳入离散化误差？",
+          "question": "How does training account for quantization error?",
           "description": "Quantization-aware training within model compression. Study evidence about quantization aware training, qat, fake quantization in this setting.",
           "keywords": [
             "quantization aware training"
@@ -2834,7 +2834,7 @@
           "id": "compression.lowbit",
           "zh": "低比特量化",
           "en": "Low-bit quantization",
-          "question": "极低精度如何改变表达能力与开销？",
+          "question": "How does very low precision affect model expressiveness and resource use?",
           "description": "Low-bit quantization within model compression. Study evidence about low bit quantization, binary neural networks, 4 bit in this setting.",
           "keywords": [
             "low bit quantization"
@@ -2877,7 +2877,7 @@
       "en": "Parameter-efficient fine-tuning",
       "domain": "Learning",
       "description": "Methods and evaluation of parameter-efficient fine-tuning in AI research, including low-rank adaptation, adapter tuning, prefix tuning, soft prompt tuning.",
-      "question": "怎样用少量可训练参数适配新任务？",
+      "question": "How can a model adapt to new tasks using few trainable parameters?",
       "keywords": [
         "parameter efficient fine tuning"
       ],
@@ -2915,7 +2915,7 @@
           "id": "peft.lora",
           "zh": "LoRA",
           "en": "Low-rank adaptation",
-          "question": "低秩更新怎样分配适配容量？",
+          "question": "How do low-rank updates allocate capacity for adaptation?",
           "description": "Low-rank adaptation within parameter-efficient fine-tuning. Study evidence about low rank adaptation, lora, low rank adapters in this setting.",
           "keywords": [
             "low rank adaptation"
@@ -2953,7 +2953,7 @@
           "id": "peft.adapter",
           "zh": "Adapter",
           "en": "Adapter tuning",
-          "question": "适配模块插在哪里，如何共享？",
+          "question": "Where are adapter modules inserted, and how are they shared?",
           "description": "Adapter tuning within parameter-efficient fine-tuning. Study evidence about adapter tuning, bottleneck adapters, adapter modules in this setting.",
           "keywords": [
             "adapter tuning"
@@ -2992,7 +2992,7 @@
           "id": "peft.prefix",
           "zh": "Prefix Tuning",
           "en": "Prefix tuning",
-          "question": "前缀向量怎样控制各层生成行为？",
+          "question": "How do prefix vectors steer generation across model layers?",
           "description": "Prefix tuning within parameter-efficient fine-tuning. Study evidence about prefix tuning, continuous prefix, prefix vectors in this setting.",
           "keywords": [
             "prefix tuning"
@@ -3033,7 +3033,7 @@
           "id": "peft.prompt",
           "zh": "Prompt Tuning",
           "en": "Soft prompt tuning",
-          "question": "可训练提示如何适应目标任务？",
+          "question": "How do trainable prompts adapt a model to a target task?",
           "description": "Soft prompt tuning within parameter-efficient fine-tuning. Study evidence about prompt tuning, soft prompts, continuous prompts in this setting.",
           "keywords": [
             "prompt tuning"
@@ -3075,7 +3075,7 @@
       "en": "Federated learning",
       "domain": "Learning",
       "description": "Methods and evaluation of federated learning in AI research, including non-iid data, privacy preservation, communication efficiency, personalized federated learning.",
-      "question": "分布式参与方如何协同训练模型？",
+      "question": "How do distributed participants train a model collaboratively?",
       "keywords": [
         "federated learning"
       ],
@@ -3108,7 +3108,7 @@
           "id": "federated.heterogeneous",
           "zh": "非独立同分布",
           "en": "Non-IID data",
-          "question": "客户端分布差异怎样影响优化？",
+          "question": "How do differences among client data distributions affect optimization?",
           "description": "Non-IID data within federated learning. Study evidence about non iid, statistical heterogeneity, client drift in this setting.",
           "keywords": [
             "non iid"
@@ -3147,7 +3147,7 @@
           "id": "federated.privacy",
           "zh": "隐私保护",
           "en": "Privacy preservation",
-          "question": "隐私机制如何影响可用性？",
+          "question": "How do privacy mechanisms affect model utility?",
           "description": "Privacy preservation within federated learning. Study evidence about differential privacy, secure aggregation, privacy preserving in this setting.",
           "keywords": [
             "differential privacy"
@@ -3186,7 +3186,7 @@
           "id": "federated.communication",
           "zh": "通信效率",
           "en": "Communication efficiency",
-          "question": "怎样减少客户端与服务器的传输？",
+          "question": "How do methods reduce communication between clients and the server?",
           "description": "Communication efficiency within federated learning. Study evidence about communication efficiency, communication efficient, communication cost in this setting.",
           "keywords": [
             "communication efficiency"
@@ -3225,7 +3225,7 @@
           "id": "federated.personalize",
           "zh": "个性化学习",
           "en": "Personalized federated learning",
-          "question": "共享模型如何兼顾本地需求？",
+          "question": "How does a shared model accommodate local needs?",
           "description": "Personalized federated learning within federated learning. Study evidence about personalized federated, personalization, client specific in this setting.",
           "keywords": [
             "personalized federated"
@@ -3268,7 +3268,7 @@
       "en": "Continual learning",
       "domain": "Learning",
       "description": "Methods and evaluation of continual learning in AI research, including catastrophic forgetting, continual replay, regularization methods, incremental learning.",
-      "question": "学习新任务时如何保留旧知识？",
+      "question": "How do models retain prior knowledge while learning new tasks?",
       "keywords": [
         "continual learning"
       ],
@@ -3301,7 +3301,7 @@
           "id": "continual.forget",
           "zh": "灾难性遗忘",
           "en": "Catastrophic forgetting",
-          "question": "遗忘如何定义并测量？",
+          "question": "How is forgetting defined and measured?",
           "description": "Catastrophic forgetting within continual learning. Study evidence about catastrophic forgetting, stability plasticity, forgetting measure in this setting.",
           "keywords": [
             "catastrophic forgetting"
@@ -3339,7 +3339,7 @@
           "id": "continual.replay",
           "zh": "经验回放",
           "en": "Continual replay",
-          "question": "怎样选择旧样本或生成替代样本？",
+          "question": "How are examples from earlier tasks selected or substitutes generated?",
           "description": "Continual replay within continual learning. Study evidence about experience replay, generative replay, rehearsal in this setting.",
           "keywords": [
             "experience replay"
@@ -3378,7 +3378,7 @@
           "id": "continual.regularize",
           "zh": "正则化方法",
           "en": "Regularization methods",
-          "question": "如何约束重要参数的改变？",
+          "question": "How do regularization methods constrain changes to important parameters?",
           "description": "Regularization methods within continual learning. Study evidence about elastic weight consolidation, regularization, synaptic intelligence in this setting.",
           "keywords": [
             "elastic weight consolidation"
@@ -3417,7 +3417,7 @@
           "id": "continual.incremental",
           "zh": "增量学习",
           "en": "Incremental learning",
-          "question": "任务与类别递增设置有何差异？",
+          "question": "How do task-incremental and class-incremental settings differ?",
           "description": "Incremental learning within continual learning. Study evidence about class incremental, task incremental, domain incremental in this setting.",
           "keywords": [
             "class incremental"
@@ -3460,7 +3460,7 @@
       "en": "Explainable AI",
       "domain": "Learning",
       "description": "Methods and evaluation of explainable ai in AI research, including feature attribution, counterfactual explanations, interpretable models, explanation reliability.",
-      "question": "如何检验解释与模型行为的关系？",
+      "question": "How can the relationship between an explanation and a model's behavior be tested?",
       "keywords": [
         "explainable ai"
       ],
@@ -3495,7 +3495,7 @@
           "id": "xai.attribution",
           "zh": "特征归因",
           "en": "Feature attribution",
-          "question": "贡献分数怎样分配给特征？",
+          "question": "How are contribution scores assigned to features?",
           "description": "Feature attribution within explainable ai. Study evidence about feature attribution, shapley values, integrated gradients in this setting.",
           "keywords": [
             "feature attribution"
@@ -3534,7 +3534,7 @@
           "id": "xai.counterfactual",
           "zh": "反事实解释",
           "en": "Counterfactual explanations",
-          "question": "何种输入变化足以改变决策？",
+          "question": "Which changes to the input are sufficient to change a decision?",
           "description": "Counterfactual explanations within explainable ai. Study evidence about counterfactual explanation, algorithmic recourse, counterfactual generation in this setting.",
           "keywords": [
             "counterfactual explanation"
@@ -3572,7 +3572,7 @@
           "id": "xai.interpretable",
           "zh": "可解释模型",
           "en": "Interpretable models",
-          "question": "模型结构如何提供可读依据？",
+          "question": "How does model structure make the basis for a decision understandable?",
           "description": "Interpretable models within explainable ai. Study evidence about interpretable model, rule list, interpretable by design in this setting.",
           "keywords": [
             "interpretable model"
@@ -3611,7 +3611,7 @@
           "id": "xai.reliability",
           "zh": "解释可靠性",
           "en": "Explanation reliability",
-          "question": "怎样检验解释的忠实度与稳定性？",
+          "question": "How are the faithfulness and stability of explanations tested?",
           "description": "Explanation reliability within explainable ai. Study evidence about explanation stability, explanation faithfulness, explanation reliability in this setting.",
           "keywords": [
             "explanation stability"
@@ -3653,7 +3653,7 @@
       "en": "Diffusion models",
       "domain": "Vision",
       "description": "Methods and evaluation of diffusion models in AI research, including efficient diffusion sampling, conditional generation, latent diffusion, controllable generation.",
-      "question": "去噪过程如何支持可控高效生成？",
+      "question": "How does the denoising process support controllable and efficient generation?",
       "keywords": [
         "diffusion models"
       ],
@@ -3686,7 +3686,7 @@
           "id": "diffusion.sampling",
           "zh": "扩散采样优化",
           "en": "Efficient diffusion sampling",
-          "question": "如何压缩采样步数并检验质量？",
+          "question": "How do methods reduce the number of sampling steps and assess the resulting output quality?",
           "description": "Efficient diffusion sampling within diffusion models. Study evidence about diffusion sampling, sampling steps, fast sampling in this setting.",
           "keywords": [
             "diffusion sampling"
@@ -3724,7 +3724,7 @@
           "id": "diffusion.conditional",
           "zh": "条件生成",
           "en": "Conditional generation",
-          "question": "条件信号怎样进入去噪过程？",
+          "question": "How are conditioning signals incorporated into the denoising process?",
           "description": "Conditional generation within diffusion models. Study evidence about conditional generation, conditional diffusion, text conditioned in this setting.",
           "keywords": [
             "conditional generation"
@@ -3762,7 +3762,7 @@
           "id": "diffusion.latent",
           "zh": "潜空间扩散",
           "en": "Latent diffusion",
-          "question": "潜表示怎样影响生成质量和复杂度？",
+          "question": "How do latent representations affect generation quality and computational complexity?",
           "description": "Latent diffusion within diffusion models. Study evidence about latent diffusion, latent space diffusion, latent space in this setting.",
           "keywords": [
             "latent diffusion"
@@ -3799,7 +3799,7 @@
           "id": "diffusion.control",
           "zh": "可控生成",
           "en": "Controllable generation",
-          "question": "如何显式控制生成内容或结构？",
+          "question": "How do methods explicitly control the content or structure of generated outputs?",
           "description": "Controllable generation within diffusion models. Study evidence about controllable generation, controlnet, controlled diffusion in this setting.",
           "keywords": [
             "controllable generation"
@@ -3841,7 +3841,7 @@
       "en": "Vision-language models",
       "domain": "Vision",
       "description": "Methods and evaluation of vision-language models in AI research, including cross-modal alignment, visual question answering, multimodal reasoning, vision-language hallucination.",
-      "question": "视觉证据与语言输出如何关联？",
+      "question": "How is visual evidence connected to language output?",
       "keywords": [
         "vision language models"
       ],
@@ -3874,7 +3874,7 @@
           "id": "vlm.align",
           "zh": "跨模态对齐",
           "en": "Cross-modal alignment",
-          "question": "图像和文本表征怎样对齐？",
+          "question": "How are image and text representations aligned?",
           "description": "Cross-modal alignment within vision-language models. Study evidence about cross modal alignment, image text alignment, contrastive learning in this setting.",
           "keywords": [
             "cross modal alignment"
@@ -3912,7 +3912,7 @@
           "id": "vlm.vqa",
           "zh": "视觉问答",
           "en": "Visual question answering",
-          "question": "回答如何依赖图像与问题信息？",
+          "question": "How do answers depend on evidence from both the image and the question?",
           "description": "Visual question answering within vision-language models. Study evidence about visual question answering, vqa, visual questions in this setting.",
           "keywords": [
             "visual question answering"
@@ -3949,7 +3949,7 @@
           "id": "vlm.reason",
           "zh": "多模态推理",
           "en": "Multimodal reasoning",
-          "question": "模型如何联合图文证据完成推理？",
+          "question": "How do models combine visual and textual evidence to reason?",
           "description": "Multimodal reasoning within vision-language models. Study evidence about multimodal reasoning, visual reasoning, vision language reasoning in this setting.",
           "keywords": [
             "multimodal reasoning"
@@ -3986,7 +3986,7 @@
           "id": "vlm.hallucinate",
           "zh": "视觉语言幻觉",
           "en": "Vision-language hallucination",
-          "question": "如何识别与画面证据冲突的陈述？",
+          "question": "How are statements that conflict with visual evidence identified?",
           "description": "Vision-language hallucination within vision-language models. Study evidence about object hallucination, visual hallucination, hallucination detection in this setting.",
           "keywords": [
             "object hallucination"

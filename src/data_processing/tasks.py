@@ -7,7 +7,7 @@ from pathlib import Path
 
 from .common import digest, jsonl, save
 from .pool import apportioned
-from .relevance import FORMATS, SOURCE, evidence, instruction, negative
+from .relevance import FORMATS, SOURCE, evaluation_rubric, evidence, instruction, negative
 
 
 def design(cfg: dict, topics: list, count: int) -> list:
@@ -227,9 +227,7 @@ def create_tasks(cfg: dict, topics: list, pool: list, rows: list, folder: Path, 
             evidence=labels,
             annotation_confidence="provisional",
             rule_version=cfg["relevance_rule_version"],
-            evaluation_rubric=dict(
-                evidence="事实陈述可追溯到摘要", coverage=s["question"], synthesis=FORMATS[kind]["aim"]
-            ),
+            evaluation_rubric=evaluation_rubric(s, kind),
         )
         output[split].append(task)
         anns[split].append(ann)
