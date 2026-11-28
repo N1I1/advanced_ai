@@ -71,6 +71,38 @@ class Journal:
     def __init__(self, root: Path):
         self.root = root
         root.mkdir(parents=True, exist_ok=True)
+        for path in root.glob("*.jsonl"):
+            self.recover_tail(path)
+
+    @staticmethod
+    def recover_tail(path: Path):
+        """Retain complete events and archive any uncommitted suffix after an interrupted write."""
+        with path.open("rb+") as stream:
+            end = stream.seek(0, 2)
+            if end == 0:
+                return
+            stream.seek(end - 1)
+            if stream.read() == b"\n":
+                return
+            pos = end
+            while pos:
+                start = max(0, pos - 8192)
+                stream.seek(start)
+                offset = stream.read(pos - start).rfind(b"\n")
+                if offset >= 0:
+                    pos = start + offset + 1
+                    break
+                pos = start
+            stream.seek(pos)
+            tail = stream.read()
+            try:
+                json.loads(tail)
+            except (ValueError, UnicodeDecodeError):
+                backup = path.with_name(f"{path.name}.{time.time_ns()}.partial")
+                backup.write_bytes(tail)
+                stream.truncate(pos)
+            else:
+                stream.write(b"\n")
 
     def log_tool_once(self, tags, tool, result):
         path = self.root / "tool_calls.jsonl"

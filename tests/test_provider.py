@@ -73,3 +73,20 @@ class ReceiptTests(unittest.TestCase):
                         Client(cfg, Journal(Path(folder) / name)).request("weak", [], {})
                 self.assertEqual(call.call_count, 1)
                 self.assertTrue((Path(folder) / "tongji-quota.json").is_file())
+
+    def test_tail_recovery_preserves_complete_events(self):
+        import tempfile
+        from pathlib import Path
+
+        from src.review_system.provider import Journal
+
+        with tempfile.TemporaryDirectory() as folder:
+            base = Path(folder)
+            path = base / "steps.jsonl"
+            path.write_bytes(b'{"step":1}\n{"st')
+            Journal(base)
+            self.assertEqual(path.read_bytes(), b'{"step":1}\n')
+            self.assertEqual(next(base.glob("*.partial")).read_bytes(), b'{"st')
+            path.write_bytes(b'{"step":1}')
+            Journal(base)
+            self.assertEqual(path.read_bytes(), b'{"step":1}\n')

@@ -60,7 +60,8 @@ class Policy:
             ]
         )
         self.signature = digest([self.schema, cfg])
-        self.rng = random.Random(cfg["seed"])
+        self.seed = cfg["seed"]
+        self.rng = random.Random(self.seed)
         torch.manual_seed(cfg["seed"])
         self.online = network(len(self.names), self.cfg["hidden"], len(self.actions)).to(self.device)
         self.target = network(len(self.names), self.cfg["hidden"], len(self.actions)).to(self.device)
@@ -82,7 +83,7 @@ class Policy:
             q = self.online(torch.tensor(state, device=self.device, dtype=torch.float32)).tolist()
         eps = self.epsilon() if training else 0.0
         # Derive exploration from committed step count; a resumed pending action consumes no RNG twice.
-        rng = random.Random(f"{self.signature}:{self.steps}")
+        rng = random.Random(f"{self.seed}:{self.steps}")
         explore = training and rng.random() < eps
         action = rng.choice(legal) if explore else max(legal, key=q.__getitem__)
         return action, dict(epsilon=eps, q_values=q, selection="exploration" if explore else "exploitation")
