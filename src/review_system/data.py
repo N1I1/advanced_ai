@@ -13,11 +13,17 @@ CITATION = re.compile(r"\[arXiv:([^\]\s]+)\]")
 WORDS = re.compile(r"[A-Za-z0-9]+(?:['’-][A-Za-z0-9]+)*")
 
 
-def task_data(root: Path, split: str, index: int) -> tuple[dict, dict]:
+def task_data(root: Path, split: str, index: int | str | dict) -> tuple[dict, dict]:
     if split not in ("train", "val", "test"):
         raise ValueError("Invalid split")
     tasks = list(records(root / "tasks" / f"{split}_tasks.jsonl"))
-    task = tasks[index]
+    if isinstance(index, int):
+        task = tasks[index]
+    else:
+        tid = index["task_id"] if isinstance(index, dict) else index
+        task = next((t for t in tasks if t["task_id"] == tid), None)
+        if task is None or (isinstance(index, dict) and index != task):
+            raise ValueError("Task is not a public record in the requested split")
     jsonschema.validate(task, json.loads(Path("schemas/task.json").read_text()))
     ids = set(task["candidate_paper_ids"])
     fields = (

@@ -72,9 +72,10 @@ class RealEnvironment:
         self.active = self.path / "active.pkl"
         self.pending = None
 
-    def reset(self, index):
+    def reset(self, task: int | str | dict):
+        """Start a formal task by split index, task ID or its complete public record."""
         root = Path(self.cfg["dataset"])
-        task, papers = task_data(root, self.split, index)
+        task, papers = task_data(root, self.split, task)
         task = configure_task(task, self.cfg.get("requirement_overrides", {}))
         self.board = Blackboard(task, papers, self.cfg)
         self.board.episode_id = self.id
@@ -129,6 +130,8 @@ class RealEnvironment:
                 subtask=ids,
                 input_context=b.context(role, ids),
                 input_versions={i: x["version"] for i, x in b.items.items()},
+                prior_status={i: x["status"] for i, x in b.items.items()},
+                selected_before=list(b.selected),
                 before=progress(b),
                 decision=decision or {},
                 start=time.time(),
@@ -206,7 +209,13 @@ class RealEnvironment:
             next_state=self.get_state(),
             next_action_mask=self.get_action_mask(),
             termination_reason=b.reason,
-            state_changes={i: v for i, v in b.items.items() if v["created_at_step"] == b.step},
+            state_changes={
+                i: v
+                for i, v in b.items.items()
+                if v["created_at_step"] == b.step
+                or v["status"] != e.get("prior_status", {}).get(i, v["status"])
+            },
+            selected_after=list(b.selected),
             verification_feedback={i: b.feedback(i) for i in ids},
             latency=time.time() - e["start"],
         )
@@ -245,6 +254,7 @@ class RealEnvironment:
         mismatch = [s["evaluation"]["mismatch"] for s in b.history]
         measured = [x for x in mismatch if x is not None]
         episode = dict(
+            run_id=self.path.name,
             episode_id=self.id,
             task_id=b.task["task_id"],
             dataset_split=self.split,
