@@ -1,0 +1,7 @@
+{
+  "Overview": {"aim":"梳理研究动机、主要方法和已有证据，按研究问题组织正文。","question":"哪些问题已有摘要证据，哪些仍缺少直接验证？","sections":"研究范围、主要发现、证据缺口","cues":["propose","introduce","present","study","investigate","approach","framework","method","evaluate","show","algorithm"]},
+  "Taxonomy": {"aim":"按实现机制建立方法分类，给出分类依据，并讨论至少一个可能跨类的情形。","question":"哪些机制可以区分方法，同一工作可能覆盖哪些类别？","sections":"分类维度、方法类别与代表工作、边界案例","cues":["method","mechanism","approach","framework","model","architecture","scheme","algorithm","design","strategy"]},
+  "Comparison": {"aim":"围绕任务设定、方法假设和评价证据对照不同工作，明确跨实验不可直接比较之处。","question":"哪些方法在相似条件下可比，哪些差异来自任务或评价设定？","sections":"比较维度、证据对照表、可比性限制","cues":["performance","baseline","compare","comparison","evaluate","evaluation","empirical","experiment","benchmark","outperform","assessment"]},
+  "Problem-oriented": {"aim":"从待解决的问题出发，追踪其成因、干预方式和摘要所报告的剩余困难。","question":"作者针对什么困难采取了何种措施，有哪些适用条件？","sections":"问题定义、干预与证据、未解问题","cues":["challenge","limitation","problem","difficulty","issue","address","suffer","bottleneck","limited","struggle","constraint"]},
+  "Comprehensive": {"aim":"结合方法机制、验证方式和适用边界，建立主张与证据的对应关系。","question":"综合现有方法与验证证据，可以得到哪些有条件的判断？","sections":"方法谱系、证据矩阵、局限与后续问题","cues":["demonstrate","experiment","result","analysis","evaluate","show","empirical","benchmark","prove","theoretical"]}
+}
