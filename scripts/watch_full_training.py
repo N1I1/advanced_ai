@@ -26,7 +26,7 @@ def runner_live(root: Path) -> bool:
         return False
 
 
-def health(root: Path) -> dict:
+def health(root: Path, preserve: bool = False) -> dict:
     manifest = json.loads((root / "manifest.json").read_text())
     live = runner_live(root)
     cfg = manifest["config"]["dqn"]
@@ -36,6 +36,8 @@ def health(root: Path) -> dict:
     last = cp["progress"]["last"]
     reasons = Counter()
     recent_ends = []
+    judged = []
+    costs = []
     train = []
     for folder in sorted((root / "trajectories").glob("episode-*")):
         n = int(folder.name.split("-")[-1])
@@ -43,6 +45,10 @@ def health(root: Path) -> dict:
             for e in read_jsonl(folder / "episodes.jsonl"):
                 reasons[e["termination_reason"]] += 1
                 recent_ends.append(e["success"])
+                if e["judge"]["api_calls"] and e["final_quality"] is not None:
+                    judged.append(e["final_quality"])
+                if e["workflow"]["total_tokens"] is not None:
+                    costs.append(e["workflow"]["total_tokens"])
         train.extend(
             t
             for t in read_jsonl(folder / "training.jsonl")
@@ -69,6 +75,14 @@ def health(root: Path) -> dict:
         and statistics.median(recent_losses) > 10 * max(0.01, statistics.median(measured[-100:-50]))
     ):
         issues["loss_shift"] = "Recent median Huber loss exceeds ten times the previous 50-update window."
+    if len(judged) >= 20 and statistics.median(judged[-10:]) + 0.2 < statistics.median(judged[-20:-10]):
+        issues["quality_shift"] = (
+            "Median blind judge quality fell by more than 0.20 across adjacent ten-review windows; inspect task mix and evidence."
+        )
+    if len(costs) >= 20 and statistics.median(costs[-10:]) > 2 * statistics.median(costs[-20:-10]):
+        issues["usage_shift"] = (
+            "Median workflow tokens more than doubled across adjacent ten-episode windows."
+        )
     last_folder = root / "trajectories" / f"episode-{(last or {}).get('episode', 0):04d}"
     latest_steps = list(read_jsonl(last_folder / "steps.jsonl"))
     recent_actions = [s["agent"] for s in latest_steps[-5:]]
@@ -88,7 +102,8 @@ def health(root: Path) -> dict:
     snapshots.mkdir(exist_ok=True)
     latest = max((int(p.stem.split("-")[1]) for p in snapshots.glob("step-*.pt")), default=-1)
     if (
-        finite
+        preserve
+        and finite
         and finite_losses
         and step > 0
         and (latest < 0 or step // 100 > latest // 100 or not live and step != latest)
@@ -109,6 +124,9 @@ def health(root: Path) -> dict:
         step=step,
         terminal_episodes=cp["progress"]["episode"],
         termination_reasons=dict(reasons),
+        judged_reviews=len(judged),
+        recent_judge_median=statistics.median(judged[-10:]) if judged else None,
+        recent_workflow_token_median=statistics.median(costs[-10:]) if costs else None,
         replay_size=len(cp["replay"]),
         updates=len(measured),
         warmup=cfg["warmup"],
@@ -125,9 +143,14 @@ def main():
     parser.add_argument("run", type=Path)
     parser.add_argument("--watch", type=int, default=0, help="Seconds between observations")
     args = parser.parse_args()
+    if not args.watch:
+        print(json.dumps(health(args.run), ensure_ascii=False))
+        return
+    monitor_lock = (args.run / "monitor.lock").open("a")
+    fcntl.flock(monitor_lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
     previous = {}
     while True:
-        report = health(args.run)
+        report = health(args.run, preserve=True)
         dump(args.run / "health.json", report)
         held = report["active_issues"]
         changes = {k: v for k, v in held.items() if previous.get(k) != v}
@@ -146,7 +169,7 @@ def main():
         previous = held
         if not report["runner_live"]:
             save_handoff(args.run, summarize(args.run))
-        if not args.watch or not report["runner_live"]:
+        if not report["runner_live"]:
             print(json.dumps(report, ensure_ascii=False))
             break
         time.sleep(args.watch)
