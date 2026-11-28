@@ -1,0 +1,239 @@
+"""Episode-local, versioned artifacts and deterministic pre-decision work queues."""
+
+import hashlib
+import json
+from collections import Counter
+
+from .data import check_review, compliant, limits
+
+
+class Blackboard:
+    def __init__(self, task: dict, papers: dict, cfg: dict):
+        self.task, self.papers, self.cfg = task, papers, cfg
+        self.rules = limits(task, cfg["word_tolerance"])
+        self.items = {}
+        self.checks = {}
+        self.attempts = Counter()
+        self.selected = []
+        self.gaps = []
+        self.step = 0
+        self.tokens = 0
+        self.unknown_usage = False
+        self.reason = None
+        self.history = []
+        self.sims = []
+
+    def payload(self, key):
+        item = self.items.get(key, {})
+        return item.get("payload") if item.get("status") == "current" else None
+
+    def summaries(self):
+        return {i: self.payload(i) for i in self.selected if self.payload(i)}
+
+    def put(self, key, value, action, parents):
+        prev = self.items.get(key, {})
+        self.items[key] = dict(
+            artifact_id=key,
+            version=prev.get("version", 0) + 1,
+            parent_artifact_ids=list(parents),
+            parent_versions=[self.items[p]["version"] for p in parents],
+            created_by=action,
+            created_at_step=self.step,
+            status="current",
+            payload=value,
+        )
+        self.checks.pop(key, None)
+        if (
+            key in self.papers
+            and "review" in self.items
+            and key in self.items["review"]["parent_artifact_ids"]
+        ):
+            self.items["review"]["status"] = "stale"
+            self.checks.pop("review", None)
+
+    def feedback(self, key):
+        return self.checks.get(key, {}).get("payload", {}).get("issues", [])
+
+    def passed(self, key):
+        return bool(self.payload(key) and self.checks.get(key, {}).get("payload", {}).get("passed"))
+
+    def bad(self, key):
+        return bool(self.payload(key) and key in self.checks and not self.passed(key))
+
+    def compliance(self):
+        draft = self.payload("review")
+        return (
+            check_review(draft["review"], draft["cited_paper_ids"], set(self.summaries()), self.rules)
+            if draft
+            else {}
+        )
+
+    def work(self):
+        """Map each available role to its actual inputs before policy selection."""
+        if self.reason:
+            return {}
+        attempt_limit = 1 + self.cfg["max_rework"]
+        result = {}
+        if (not self.selected or self.gaps) and self.attempts["selection"] < attempt_limit:
+            result["retrieval"] = ["selection"]
+        pending = [
+            i
+            for i in self.selected
+            if (not self.payload(i) or self.bad(i)) and self.attempts["summary:" + i] < attempt_limit
+        ]
+        size = self.rules["summary_group_size"]
+        if pending:
+            result["summary"] = pending[:size]
+        draft = self.payload("review")
+        unchecked = [
+            i
+            for i in self.summaries()
+            if i not in self.checks and self.attempts[self.check_key(i)] < attempt_limit
+        ]
+        if draft and "review" not in self.checks and self.attempts[self.check_key("review")] < attempt_limit:
+            result["verification"] = ["review"]
+        elif unchecked:
+            result["verification"] = unchecked[:size]
+        valid = [i for i in self.summaries() if not self.bad(i)]
+        if (
+            len(valid) >= self.rules["min_citations"]
+            and (not draft or self.bad("review") or not compliant(self.compliance()))
+            and self.attempts["review"] < attempt_limit
+        ):
+            result["writing"] = ["review"]
+        return result
+
+    def check_key(self, i):
+        return f"verify:{i}:{self.items[i]['version']}"
+
+    def target(self, ids):
+        if ids == ["review"]:
+            return "review", self.items["review"]["version"], "review"
+        versions = [(i, self.items[i]["version"]) for i in ids]
+        return (
+            "group-" + hashlib.sha256(json.dumps(versions).encode()).hexdigest()[:12],
+            max(v for _, v in versions),
+            "summary",
+        )
+
+    def context(self, role, ids):
+        context = dict(
+            instruction=self.task["instruction"],
+            research_questions=self.task["research_questions"],
+            focus_points=self.task["focus_points"],
+            requirements=self.rules,
+        )
+        if role == "retrieval":
+            context.update(
+                candidates=list(self.papers.values()), selected=self.selected, coverage_gaps=self.gaps
+            )
+        if role == "summary":
+            context.update(
+                assigned=[self.papers[i] for i in ids],
+                previous={i: self.payload(i) for i in ids},
+                feedback={i: self.feedback(i) for i in ids},
+            )
+        if role == "verification":
+            tid, ver, kind = self.target(ids)
+            sources = self.summaries().keys() if kind == "review" else ids
+            context.update(
+                target_id=tid,
+                target_version=ver,
+                target_type=kind,
+                artifacts={i: self.payload(i) for i in ids},
+                abstracts=[self.papers[i] for i in sources],
+                checks=self.compliance() if kind == "review" else {},
+            )
+        if role == "writing":
+            summaries = {i: s for i, s in self.summaries().items() if not self.bad(i)}
+            context.update(
+                summaries=summaries,
+                verified_ids=[i for i in summaries if self.passed(i)],
+                metadata={i: {k: v for k, v in self.papers[i].items() if k != "abstract"} for i in summaries},
+                previous=self.items.get("review", {}).get("payload"),
+                feedback=self.feedback("review"),
+                checks=self.compliance(),
+            )
+        return context
+
+    def count_attempt(self, role, ids):
+        keys = {"retrieval": ["selection"], "summary": ["summary:" + i for i in ids], "writing": ["review"]}
+        self.attempts.update([self.check_key(i) for i in ids] if role == "verification" else keys[role])
+
+    def apply(self, role, action, ids, value):
+        """Validate the complete result before publishing a new artifact version."""
+        if role == "retrieval":
+            sel = value["selected_papers"]
+            if (
+                not self.rules["min_citations"] <= len(sel) <= self.rules["max_citations"]
+                or len(sel) != len(set(sel))
+                or not set(sel) <= self.papers.keys()
+                or not set(sel) <= set(value["ranking"]) <= self.papers.keys()
+                or any(
+                    not set(sel) <= value[k].keys() <= self.papers.keys()
+                    for k in ("selection_reasons", "relevance_scores")
+                )
+            ):
+                raise ValueError("Selection IDs, coverage or count invalid")
+            if self.selected != sel and "review" in self.items:
+                self.items["review"]["status"] = "stale"
+                self.checks.pop("review", None)
+            self.selected = sel
+            self.gaps = value["coverage_gaps"]
+            self.put("selection", value, action, [])
+        elif role == "summary":
+            rows = value["summaries"]
+            if sorted(r["paper_id"] for r in rows) != sorted(ids):
+                raise ValueError("Assigned summary IDs differ")
+            for row in rows:
+                i = row["paper_id"]
+                for c in row["claims"]:
+                    if c["paper_id"] != i or c["evidence_quote"] not in self.papers[i]["abstract"]:
+                        raise ValueError("Evidence quote differs from abstract for " + i)
+            for row in rows:
+                self.put(row["paper_id"], row, action, ["selection"])
+        elif role == "verification":
+            if self.target(ids) != (value["target_id"], value["target_version"], value["target_type"]):
+                raise ValueError("Verifier returned a different target")
+            if value["passed"] and any(i["severity"] in ("major", "critical") for i in value["issues"]):
+                raise ValueError("Conflicting verifier verdict")
+            key = "check:" + value["target_id"]
+            self.put(key, value, action, ids)
+            for i in ids:
+                self.checks[i] = self.items[key]
+            if (
+                ids != ["review"]
+                and not value["passed"]
+                and self.payload("review")
+                and set(ids) & set(self.items["review"]["parent_artifact_ids"])
+            ):
+                self.items["review"]["status"] = "stale"
+                self.checks.pop("review", None)
+        else:
+            self.put("review", value, action, [i for i in self.summaries() if not self.bad(i)])
+
+    def termination(self):
+        if (
+            self.passed("review")
+            and compliant(self.compliance())
+            and not any(self.bad(i) for i in self.items["review"]["parent_artifact_ids"])
+        ):
+            return "completed"
+        if self.task["token_budget"] is not None and self.tokens >= self.task["token_budget"]:
+            return "resource_limit"
+        if self.step >= self.cfg["max_steps"]:
+            return "step_limit"
+        if not self.work():
+            return "no_legal_action"
+        return None
+
+
+def fixed(board, tier):
+    """Same phase order for both tiers, including bounded repairs and final review check."""
+    work = board.work()
+    roles = (
+        ("retrieval", "summary", "verification", "writing")
+        if not board.selected
+        else ("summary", "verification", "writing", "retrieval")
+    )
+    return board.cfg["actions"].index(next(r for r in roles if r in work) + "." + tier)
