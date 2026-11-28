@@ -68,4 +68,6 @@ uv run python -m unittest discover -s tests
 
 [系统架构、uv 命令、配置优先级和断点恢复](reports/workflow-design.md)
 
+[280 个 Train 任务的正式训练、进度查询与 checkpoint 核验](reports/full-training.md)
+
 [真实先导结果与训练曲线](reports/workflow/pilot.md) · [特征蒸馏综述样例](reports/workflow/feature-distillation-review.md)

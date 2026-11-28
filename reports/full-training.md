@@ -63,3 +63,5 @@ uv run python -m scripts.watch_full_training runs/full-train-epoch-01
 第 38 个训练任务的第 11 个调度步对应全局第 500 步。运行器首次在 Apple MPS 上对正式网络执行 Adam 更新。64 条真实回放样本来自 29 个任务。MPS 记录的 Huber 损失为 0.2154346257。读取第 499 步 checkpoint 的权重和采样器状态，在 CPU 上复现同一批次并仅执行前向计算，得到 0.2154346108。
 
 第 499 步的优化器无参数状态。第 500 步时，三个线性层的权重和偏置均发生变化，6 个参数张量的 Adam 步数均为 1。目标网络在该步同步。两个 checkpoint 的前 499 条经验逐条一致。运行目录的 `first-gradient-audit.json` 保存了实测值和 checkpoint 哈希，独立副本位于 `recovery/optimizer-boundary-0499.pt` 与 `recovery/optimizer-boundary-0500.pt`。这次核对证明正式优化已开始，策略泛化表现仍需独立验证。
+
+随后从第 500 步 checkpoint 在独立 MPS 进程载入模型、Adam 和采样器，使用正式轨迹重放第 501 至 520 步。逐步损失、最终在线网络、目标网络和 Adam 状态与正式运行的最大绝对差均为 0。回放内容、采样器状态和探索率也逐项一致。此次恢复检查没有提交服务请求，正式训练步数只计算一次。核对数据保存在运行目录的 `post-update-recovery-audit.json`。
