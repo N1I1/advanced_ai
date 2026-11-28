@@ -1,4 +1,5 @@
 """Tongji transport, service-usage accounting and append-only request audit."""
+
 import json
 import os
 import re
@@ -20,8 +21,12 @@ def dump(path: Path, value: object) -> None:
 
 def load_config(path: Path = CONFIG) -> dict:
     cfg = json.loads(path.read_text())
-    expected = {f"{r}.{t}" for r in cfg["tools"] for t in ("strong","weak")}
-    if len(cfg["actions"]) != 8 or set(cfg["actions"]) != expected or abs(sum(cfg["weights"].values())-1)>1e-8:
+    expected = {f"{r}.{t}" for r in cfg["tools"] for t in ("strong", "weak")}
+    if (
+        len(cfg["actions"]) != 8
+        or set(cfg["actions"]) != expected
+        or abs(sum(cfg["weights"].values()) - 1) > 1e-8
+    ):
         raise ValueError("Invalid action registry or judge weights")
     return cfg
 
@@ -31,8 +36,13 @@ class QuotaExceeded(RuntimeError):
 
 
 def is_quota(status: int, message: str) -> bool:
-    return status == 402 or bool(re.search(
-        r'insufficient.quota|insufficient.balance|quota exceeded|exceeded your current quota|credit balance|out of credits|余额不足|积分不足|额度不足|配额耗尽|额度已用完', message, re.I))
+    return status == 402 or bool(
+        re.search(
+            r"insufficient.quota|insufficient.balance|quota exceeded|exceeded your current quota|credit balance|out of credits|余额不足|积分不足|额度不足|配额耗尽|额度已用完",
+            message,
+            re.I,
+        )
+    )
 
 
 class Journal:
@@ -56,78 +66,130 @@ class Client:
 
     def request(self, tier: str, messages: list, tags: dict, *, tools=None, cap=None, allowance=None):
         """Log each HTTP attempt, omit authentication and hidden reasoning text."""
-        payload = dict(self.cfg["models"][tier], messages=messages, max_tokens=cap or self.api["max_tokens"],
-                       response_format={"type":"json_object"})
+        payload = dict(
+            self.cfg["models"][tier],
+            messages=messages,
+            max_tokens=cap or self.api["max_tokens"],
+            response_format={"type": "json_object"},
+        )
         if tools:
             payload["tools"] = tools
         key = os.environ[self.api["key_env"]]
-        safe_messages = [{k:v for k,v in m.items() if k not in {"reasoning_content","reasoning"}} for m in messages]
+        safe_messages = [
+            {k: v for k, v in m.items() if k not in {"reasoning_content", "reasoning"}} for m in messages
+        ]
         safe_payload = dict(payload, messages=safe_messages)
-        for attempt in range(min(self.api["retries"]+1, allowance or self.api["max_calls"])):
+        for attempt in range(min(self.api["retries"] + 1, allowance or self.api["max_calls"])):
             start = time.monotonic()
             try:
-                req = urllib.request.Request(self.api["base"]+"/chat/completions",json.dumps(payload).encode(),
-                        headers={"Authorization":"Bearer "+key,"Content-Type":"application/json"})
+                req = urllib.request.Request(
+                    self.api["base"] + "/chat/completions",
+                    json.dumps(payload).encode(),
+                    headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"},
+                )
                 with self.limit, urllib.request.urlopen(req, timeout=self.api["timeout"]) as resp:
-                    result=json.load(resp)
+                    result = json.load(resp)
             except (OSError, ValueError) as e:
-                status = getattr(e,"code",None)
-                msg = e.read().decode(errors="replace") if isinstance(e,urllib.error.HTTPError) else str(e)
-                msg = msg.replace(key,"[redacted]")
-                fields = dict(**tags, attempt=attempt+1,request=safe_payload,status=status,error=msg,
-                              usage=None,latency=time.monotonic()-start)
-                self.journal.log("api_calls",**fields)
-                if is_quota(status,msg):
+                status = getattr(e, "code", None)
+                msg = e.read().decode(errors="replace") if isinstance(e, urllib.error.HTTPError) else str(e)
+                msg = msg.replace(key, "[redacted]")
+                fields = dict(
+                    **tags,
+                    attempt=attempt + 1,
+                    request=safe_payload,
+                    status=status,
+                    error=msg,
+                    usage=None,
+                    latency=time.monotonic() - start,
+                )
+                self.journal.log("api_calls", **fields)
+                if is_quota(status, msg):
                     raise QuotaExceeded(msg) from None
-                if (status and status not in (429,500,502,503,504)) or attempt+1 >= min(self.api["retries"]+1,allowance or self.api["max_calls"]):
+                if (status and status not in (429, 500, 502, 503, 504)) or attempt + 1 >= min(
+                    self.api["retries"] + 1, allowance or self.api["max_calls"]
+                ):
                     raise RuntimeError(msg) from None
                 time.sleep(2**attempt)
                 continue
             message = result["choices"][0]["message"]
-            usage=result.get("usage")
-            self.journal.log("api_calls",**tags,attempt=attempt+1,request=safe_payload,status=200,
-                             output={k:v for k,v in message.items() if k not in {"reasoning_content","reasoning"}},
-                             reasoning_returned=bool(message.get("reasoning_content") or message.get("reasoning")),usage=usage,
-                             actual_model=result.get("model"),finish=result["choices"][0]["finish_reason"],
-                             latency=time.monotonic()-start)
-            return message,usage,attempt+1
+            usage = result.get("usage")
+            self.journal.log(
+                "api_calls",
+                **tags,
+                attempt=attempt + 1,
+                request=safe_payload,
+                status=200,
+                output={k: v for k, v in message.items() if k not in {"reasoning_content", "reasoning"}},
+                reasoning_returned=bool(message.get("reasoning_content") or message.get("reasoning")),
+                usage=usage,
+                actual_model=result.get("model"),
+                finish=result["choices"][0]["finish_reason"],
+                latency=time.monotonic() - start,
+            )
+            return message, usage, attempt + 1
 
 
 def probe(cfg: dict, path: Path):
     """Minimal provider calls with durable per-capability checkpoints."""
-    journal=Journal(path)
-    client=Client(cfg,journal)
-    file=path/"checkpoint.json"
-    results=json.loads(file.read_text()) if file.exists() else {}
-    api=cfg["api"]
-    req=urllib.request.Request(api["base"]+"/models",headers={"Authorization":"Bearer "+os.environ[api["key_env"]]})
-    with urllib.request.urlopen(req,timeout=api["timeout"]) as resp:
-        models=json.load(resp)["data"]
-    results["model_catalog"]=[m for m in models if m["id"] in {x["model"] for x in cfg["models"].values()}]
-    results["context_window"]="unknown"
-    results["maximum_output_limit"]="unknown"
-    results["progress"]="probing"
-    dump(file,results)
-    tool={"type":"function","function":{"name":"read_value","description":"Read a test value","parameters":{"type":"object","properties":{},"required":[]}}}
+    journal = Journal(path)
+    client = Client(cfg, journal)
+    file = path / "checkpoint.json"
+    results = json.loads(file.read_text()) if file.exists() else {}
+    api = cfg["api"]
+    req = urllib.request.Request(
+        api["base"] + "/models", headers={"Authorization": "Bearer " + os.environ[api["key_env"]]}
+    )
+    with urllib.request.urlopen(req, timeout=api["timeout"]) as resp:
+        models = json.load(resp)["data"]
+    results["model_catalog"] = [m for m in models if m["id"] in {x["model"] for x in cfg["models"].values()}]
+    results["context_window"] = "unknown"
+    results["maximum_output_limit"] = "unknown"
+    results["progress"] = "probing"
+    dump(file, results)
+    tool = {
+        "type": "function",
+        "function": {
+            "name": "read_value",
+            "description": "Read a test value",
+            "parameters": {"type": "object", "properties": {}, "required": []},
+        },
+    }
     for tier in cfg["models"]:
-        for mode in ("json","tools"):
-            key=tier+"."+mode
+        for mode in ("json", "tools"):
+            key = tier + "." + mode
             if key in results:
                 continue
-            instruction = 'Return only JSON {"value":7}.' if mode=="json" else "Call read_value now to acquire the value before giving a JSON answer."
+            instruction = (
+                'Return only JSON {"value":7}.'
+                if mode == "json"
+                else "Call read_value now to acquire the value before giving a JSON answer."
+            )
             try:
-                msg,usage,_=client.request(tier,[{"role":"user","content":instruction}],{"stage":"probe","tier":tier,"mode":mode},
-                                    tools=[tool] if mode=="tools" else None,cap=512)
-                verified = json.loads(msg["content"]).get("value")==7 if mode=="json" else bool(msg.get("tool_calls"))
-                results[key]=dict(verified=verified,usage=usage,reasoning_returned=bool(msg.get("reasoning_content") or msg.get("reasoning")))
+                msg, usage, _ = client.request(
+                    tier,
+                    [{"role": "user", "content": instruction}],
+                    {"stage": "probe", "tier": tier, "mode": mode},
+                    tools=[tool] if mode == "tools" else None,
+                    cap=512,
+                )
+                verified = (
+                    json.loads(msg["content"]).get("value") == 7
+                    if mode == "json"
+                    else bool(msg.get("tool_calls"))
+                )
+                results[key] = dict(
+                    verified=verified,
+                    usage=usage,
+                    reasoning_returned=bool(msg.get("reasoning_content") or msg.get("reasoning")),
+                )
             except QuotaExceeded as e:
-                results.update(progress="quota_exhausted",service_error=str(e),pending=key)
-                dump(file,results)
+                results.update(progress="quota_exhausted", service_error=str(e), pending=key)
+                dump(file, results)
                 raise
-            dump(file,results)
-    results["progress"]="finished"
-    dump(file,results)
+            dump(file, results)
+    results["progress"] = "finished"
+    dump(file, results)
 
 
-if __name__=="__main__":
-    probe(load_config(),Path("runs/capabilities"))
+if __name__ == "__main__":
+    probe(load_config(), Path("runs/capabilities"))

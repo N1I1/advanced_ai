@@ -1,0 +1,1 @@
+Independently assess the final review against the research questions, original task, original abstracts, cited metadata and rubric. Score each named dimension from 0 to 1. Explain concrete evidence and errors with paper IDs, including material omissions or unsupported inferences. Do not infer unreported results. Return a JSON object conforming to the schema. You have no tools.
