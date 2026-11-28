@@ -6,6 +6,7 @@ from pathlib import Path
 from src.data_processing.common import records
 
 from .agents import execute
+from .data import check_review
 
 
 class Evaluator:
@@ -63,6 +64,9 @@ class Evaluator:
             requirements=b.rules,
             papers=list(b.papers.values()),
             review=draft["review"],
+            measured_compliance=check_review(
+                draft["review"], draft["cited_paper_ids"], set(b.papers), b.rules
+            ),
             cited_metadata=[
                 {k: v for k, v in b.papers[i].items() if k != "abstract"}
                 for i in draft["cited_paper_ids"]

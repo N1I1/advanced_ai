@@ -19,9 +19,11 @@ from .provider import CONFIG, QuotaExceeded, dump, load_config
 def run(args):
     cfg = load_config(args.config)
     if args.smoke:
-        cfg["dqn"].update(batch=2, warmup=2, sync=4, steps=12)
-    if args.steps:
+        cfg["dqn"].update(cfg["smoke_dqn"])
+    if args.steps is not None:
         cfg["dqn"]["steps"] = args.steps
+    if args.episodes < 1 or cfg["dqn"]["steps"] < 1 or args.index < 0:
+        raise ValueError("Invalid episode count, step limit or starting index")
     root = Path(cfg["runs"]) / args.run
     root.mkdir(parents=True, exist_ok=True)
     with (root / "run.lock").open("a") as lock:

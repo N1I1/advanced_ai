@@ -29,6 +29,27 @@ def load_config(path: Path = CONFIG) -> dict:
         or abs(sum(cfg["weights"].values()) - 1) > 1e-8
     ):
         raise ValueError("Invalid action registry or judge weights")
+    api = cfg["api"]
+    d = cfg["dqn"]
+    if (
+        not 0 < cfg["word_tolerance"] < 1
+        or cfg["max_steps"] < 1
+        or cfg["max_rework"] < 0
+        or not 0 < cfg["ema"] <= 1
+        or len(cfg["reward"]["progress"]) != 4
+        or abs(sum(cfg["reward"]["progress"]) - 1) > 1e-8
+        or cfg["reward"]["token_reference"] <= 0
+        or not 1 <= d["batch"] <= d["capacity"]
+        or d["decay"] < 1
+        or d["sync"] < 1
+        or not 0 <= d["epsilon_end"] <= d["epsilon_start"] <= 1
+        or not 0 <= d["gamma"] <= 1
+        or not 0 <= api["max_tool_rounds"] < api["max_calls"]
+        or min(api["timeout"], api["concurrency"], api["max_tokens"]) <= 0
+        or min(cfg["weights"].values()) < 0
+        or cfg["judge"] not in cfg["models"]
+    ):
+        raise ValueError("Invalid workflow limits, reward weights or DQN hyperparameters")
     return cfg
 
 
