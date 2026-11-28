@@ -150,6 +150,7 @@ class RealEnvironment:
                 raise
             except ValueError as err:
                 e.update(valid=False, error=str(err))
+                b.validation_errors[role, tuple(ids)] = str(err)
             except RuntimeError as err:
                 e.update(valid=False, service_error=str(err))
                 b.reason = "service_error"

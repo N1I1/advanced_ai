@@ -22,6 +22,7 @@ class Blackboard:
         self.reason = None
         self.history = []
         self.sims = []
+        self.validation_errors = {}
 
     def payload(self, key):
         item = self.items.get(key, {})
@@ -42,7 +43,12 @@ class Blackboard:
             status="current",
             payload=value,
         )
-        self.checks.pop(key, None)
+        old_check = self.checks.pop(key, None)
+        if old_check:
+            old_check["status"] = "stale"
+            for sibling in old_check["parent_artifact_ids"]:
+                if self.checks.get(sibling) is old_check:
+                    self.checks.pop(sibling)
         if (
             key in self.papers
             and "review" in self.items
@@ -164,6 +170,9 @@ class Blackboard:
                 feedback=self.feedback("review"),
                 checks=self.compliance(),
             )
+        error = getattr(self, "validation_errors", {}).get((role, tuple(ids)))
+        if error:
+            context["previous_output_validation_error"] = error
         return context
 
     def count_attempt(self, role, ids):
