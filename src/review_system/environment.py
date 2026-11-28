@@ -10,7 +10,7 @@ from src.data_processing.common import records
 
 from .agents import execute
 from .board import Blackboard
-from .data import task_data
+from .data import configure_task, task_data
 from .evaluation import Evaluator, progress, reward
 from .provider import Client, Journal, QuotaExceeded, dump
 from .state import features, similarities, update_memory
@@ -75,6 +75,7 @@ class RealEnvironment:
     def reset(self, index):
         root = Path(self.cfg["dataset"])
         task, papers = task_data(root, self.split, index)
+        task = configure_task(task, self.cfg.get("requirement_overrides", {}))
         self.board = Blackboard(task, papers, self.cfg)
         self.board.episode_id = self.id
         self.board.sims = similarities(self.board)

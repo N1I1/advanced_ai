@@ -78,3 +78,31 @@ def check_review(review: str, ids: list, allowed: set, rules: dict) -> dict:
 
 def compliant(result: dict) -> bool:
     return all(result[k] for k in ("word_count_ok", "citations_ok", "english", "body_only"))
+
+
+def configure_task(task: dict, overrides: dict) -> dict:
+    """Apply explicit protocol variants to a copy of a released English task and its instruction."""
+    import copy
+
+    if not overrides:
+        return task
+    allowed = {"target_length", "min_citations", "max_selected_papers", "summary_group_size"}
+    if set(overrides) - allowed or any(type(v) is not int or v < 1 for v in overrides.values()):
+        raise ValueError("Unsupported protocol override")
+    out = copy.deepcopy(task)
+    old = task["requirements"]
+    r = out["requirements"]
+    r.update(overrides)
+    if not r["min_citations"] <= r["max_selected_papers"] <= len(task["candidate_paper_ids"]):
+        raise ValueError("Invalid citation bounds")
+    for before, after in [
+        (f"{old['target_length']:,} words", f"{r['target_length']:,} words"),
+        (
+            f"{old['min_citations']} to {old['max_selected_papers']} relevant papers",
+            f"{r['min_citations']} to {r['max_selected_papers']} relevant papers",
+        ),
+    ]:
+        if before not in out["instruction"]:
+            raise ValueError("Unknown instruction version")
+        out["instruction"] = out["instruction"].replace(before, after)
+    return out

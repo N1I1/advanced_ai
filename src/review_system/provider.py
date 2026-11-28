@@ -88,6 +88,9 @@ class Client:
         ]
         safe_payload = dict(payload, messages=safe_messages)
         for attempt in range(min(self.api["retries"] + 1, allowance or self.api["max_calls"])):
+            quota_file = Path(self.cfg["runs"]) / "tongji-quota.json"
+            if quota_file.exists():
+                raise QuotaExceeded(json.loads(quota_file.read_text())["error"])
             start = time.monotonic()
             try:
                 req = urllib.request.Request(
@@ -97,6 +100,11 @@ class Client:
                 )
                 with self.limit, urllib.request.urlopen(req, timeout=self.api["timeout"]) as resp:
                     result = json.load(resp)
+                if not result.get("choices"):
+                    problem = json.dumps(
+                        result.get("error", "Missing completion choices"), ensure_ascii=False
+                    )
+                    raise ValueError(problem)
             except (OSError, ValueError) as e:
                 status = getattr(e, "code", None)
                 msg = e.read().decode(errors="replace") if isinstance(e, urllib.error.HTTPError) else str(e)
@@ -112,6 +120,10 @@ class Client:
                 )
                 self.journal.log("api_calls", **fields)
                 if is_quota(status, msg):
+                    dump(
+                        quota_file,
+                        dict(error=msg, status=status, run=str(self.journal.root), time=time.time()),
+                    )
                     raise QuotaExceeded(msg) from None
                 if (status and status not in (429, 500, 502, 503, 504)) or attempt + 1 >= min(
                     self.api["retries"] + 1, allowance or self.api["max_calls"]
