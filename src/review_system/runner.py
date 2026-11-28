@@ -135,6 +135,18 @@ def _run(args, cfg, root):
         if not cp.exists():
             policy.save(cp, progress)
         saved["device"] = str(policy.device)
+    previous_commit = saved.get("runtime_git_commit", saved["git_commit"])
+    if params["git_commit"] != previous_commit:
+        saved.setdefault("code_revisions", []).append(
+            dict(
+                previous=previous_commit,
+                current=params["git_commit"],
+                after_committed_steps=progress["steps"],
+                after_completed_episodes=progress["episode"],
+            )
+        )
+    saved["runtime_git_commit"] = params["git_commit"]
+    dump(manifest, saved)
     tasks = list(records(Path(cfg["dataset"]) / "tasks" / f"{args.split}_tasks.jsonl"))
     try:
         while progress["episode"] < args.episodes:
@@ -218,6 +230,12 @@ def _run(args, cfg, root):
                     dump(manifest, saved)
                     return
                 if e["done"]:
+                    maintenance = root / "stop-after-episode"
+                    if maintenance.exists() and progress["episode"] < args.episodes:
+                        saved["status"] = "maintenance_boundary"
+                        dump(manifest, saved)
+                        maintenance.rename(root / f"maintenance-after-{progress['episode']:04d}.txt")
+                        return
                     break
         saved["status"] = "complete"
         dump(manifest, saved)

@@ -28,6 +28,12 @@ class WorkflowTests(unittest.TestCase):
         b.put("review", {"review": "The body", "cited_paper_ids": []}, "writing", self.ids)
         b.put(self.ids[0], {"claims": []}, "summary", ["selection"])
         self.assertEqual(b.items["review"]["status"], "stale")
+        revision = b.context("writing", ["review"])
+        self.assertEqual(revision["checks"]["words"], 2)
+        self.assertEqual(revision["checks"]["words_below_min"], 1348)
+        self.assertTrue(revision["previous_status"].startswith("stale"))
+        self.assertEqual(b.compliance(), {})
+        self.assertFalse(b.passed("review"))
 
     def test_reordered_action_registry(self):
         from src.review_system.actions import AgentRole, AgentTier, dispatch

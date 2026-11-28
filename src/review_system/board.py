@@ -162,14 +162,22 @@ class Blackboard:
             )
         if role == "writing":
             summaries = {i: s for i, s in self.summaries().items() if not self.bad(i)}
+            prior = self.items.get("review", {})
+            previous = prior.get("payload")
             context.update(
                 summaries=summaries,
                 verified_ids=[i for i in summaries if self.passed(i)],
                 metadata={i: {k: v for k, v in self.papers[i].items() if k != "abstract"} for i in summaries},
-                previous=self.items.get("review", {}).get("payload"),
+                previous=previous,
                 feedback=self.feedback("review"),
-                checks=self.compliance(),
+                checks=check_review(
+                    previous["review"], previous["cited_paper_ids"], set(summaries), self.rules
+                )
+                if previous
+                else {},
             )
+            if prior.get("status") == "stale":
+                context["previous_status"] = "stale: recheck all claims against the current summaries"
         error = getattr(self, "validation_errors", {}).get((role, tuple(ids)))
         if error:
             context["previous_output_validation_error"] = error
