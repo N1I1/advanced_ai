@@ -1,0 +1,61 @@
+# arXiv 文献综述任务数据集
+
+本项目为高级人工智能课程的多智能体调度实验准备论文与综述任务。正式数据包括 9,600 篇实验论文、20 个一级主题、80 个子主题和 400 个中文综述任务。训练、验证、测试分别包含 280、60、60 个任务。每个任务有 30 篇候选论文，五种指令各 80 条。
+
+**相关性标注是可追溯的自动弱标签。** 每条判断附有原摘要摘录。小样本复核用于发现规则错误，四级相关性仍待独立人工或模型审核。公开输入目录仅包含任务和对应划分的论文目录。预算默认为空，输入长度估算采用标题和摘要字符数除以四后向上取整。
+
+## 读取数据
+
+|用途|本地路径|
+|---|---|
+|提供给后续系统的任务|[训练](dataset/full/tasks/train_tasks.jsonl)、[验证](dataset/full/tasks/val_tasks.jsonl)、[测试](dataset/full/tasks/test_tasks.jsonl)|
+|按 ID 获取相应划分的标题、摘要和元数据|[论文目录](dataset/full/catalog/)|
+|离线评价使用的指令相关性与难度|[独立标注目录](dataset/full/annotations/)|
+|带版本、分组和主题标签的实验池|[Parquet](dataset/full/processed/papers.parquet)、[JSONL](dataset/full/processed/papers.jsonl)|
+|召回候选的细粒度分类和三个分数|[Parquet](dataset/full/topics/classification.parquet)、[JSONL](dataset/full/classification.jsonl)|
+|分层抽查及高相似度待定样本|[审核队列](dataset/full/review/)|
+|预留的 2026 年时间泛化数据|[时间留出库](dataset/temporal_holdout/papers.jsonl)|
+|先导实验、质量检查及构建身份|[先导数据](dataset/pilot/)、[全量检查](dataset/full/quality.json)、[Manifest](dataset/dataset_manifest.json)|
+
+使用同一划分的任务和目录，通过 `candidate_paper_ids` 关联。每个划分的 annotations 按不透明的 `task_id` 与任务关联，保留原始 0–3 分、逐篇来源、证据句、正负样本集合和评价规则。公开和评估记录均有机器可读的字段约束。[Task Schema](schemas/task.json) · [Annotation Schema](schemas/annotation.json)
+
+数据、模型和缓存保留在本地，由 Git 管理代码、锁文件、配置、测试、轻量报告及发布清单。用全量集开展独立论文实验时，三个划分应来自同一次全量构建。先导集和全量集来自相同快照，两者可能共享论文。
+
+## 用 uv 复现
+
+在本仓库根目录运行，准备 Python 3.12 和含 FTS5 的 SQLite。当前环境已经包含原始 JSONL 和小型英文编码器。下面的模型准备命令校验本地文件，缺失时从固定版本下载约 91 MB 权重。可以在配置中换成本地兼容的 Hugging Face 编码器。所有推理均在本机执行。
+
+```sh
+uv sync --locked
+uv run python -m src.data_processing.pipeline prepare-model
+uv run python -m src.data_processing.pipeline ingest --dry-run
+uv run python -m src.data_processing.pipeline ingest --limit 8000
+uv run python -m src.data_processing.pipeline ingest
+uv run python -m src.data_processing.pipeline benchmark
+uv run python -m src.data_processing.pipeline build --mode pilot
+uv run python -m src.data_processing.pipeline build --mode full
+uv run python -m src.data_processing.pipeline verify --mode pilot
+uv run python -m src.data_processing.pipeline verify --mode full
+uv run python -m scripts.verify_release
+uv run python -m unittest discover -s tests
+```
+
+`--limit` 表示累计原始行数，后续 ingest 从已提交的字节偏移继续。单独运行 `classify`、`pool`、`tasks`、`validate`、`report` 可复用已完成的上游阶段。每次复用会验证阶段身份和输出哈希。CLI 返回非零退出码表示有前置条件、完整性或质量检查失败。输入快照或清洗规则变更时使用新的 output 目录。`--config` 指向替代 JSON 配置，`--workers` 可覆盖并行度。复现发布版请保留锁定依赖、模型、配置及随机种子。跨设备浮点运算可能改变非常接近的排序。
+
+## 处理与采样决策
+
+1. 原始层以二进制逐行读取 JSONL。记录、搜索索引、异常和偏移在同一 SQLite 事务中提交。保留原文件，以快照哈希和 `raw_byte_offset` 回读原始行。所有分类标签参与粗筛，年份取 v1，最新修订日期和全部版本另存。明确撤回声明、空文本、少于 50 个英文词的摘要按规则过滤。调查和综述通过标题标记，采样设置上限。
+2. 十个 arXiv 领域标签只用于初筛。独立主题配置给出五个 Domain、20 个 Topic 和 80 个 Subtopic，包括双语名称、研究问题、关键词、纳入排除边界和相邻主题。多智能体协作覆盖传统多智能体系统及语言智能体，年份从 2015 起；语言 Agent 专题从 2022 起。常规最早年份为 2013，支持在 `classic_exceptions` 中按论文 ID 配置更早经典工作的保留理由。[主题定义](configs/topics.json)
+3. 共享 FTS5 索引合并标题短语命中、带主题上下文的 BM25 和父主题召回。BM25 使用 FTS5 原生参数及可配标题／摘要权重。默认每条召回查询取前 500，四个样本稀少的主题扩至 1,200。排序采用批量归一化向量余弦、词项和 BM25。模型为 all-MiniLM-L6-v2，最多编码 256 个模型 token。长摘要可能在向量阶段截断，指令相关性规则仍检查完整摘要。每个论文可有多条关联，只有待定关联的论文可保持未分类。[检索与采样配置](configs/pipeline.json)
+4. 按 DOI、规范化标题、摘要五词 shingle Jaccard ≥ 0.80 对召回全集建立传递重复组。前缀过滤生成候选对，计算集合交并比确认。实验池每组保留一个代表。语义改写、翻译等低字面重叠重复仍可能漏检。实验池按子主题轮转和年份缺口采样，年份目标服从证据充足性。
+5. 先对实验论文分组划分，再在划分内分配指令和难度。稀少的指令证据优先集中到训练分层，允许部分子主题在评估划分中缺席。分配算法在固定的划分与难度名额之间匹配能够支撑指令的论文数量。每个子主题的五种任务分别要求概括、分类、可比性分析、问题分析和综合证据矩阵。
+6. 正例要求主题证据、子主题证据、贡献句和与指令类型匹配的摘要信号。标签 3 要求标题命中且有直接证据，标签 2 表示可用研究证据。负例要求找到其他研究贡献，可能同时满足目标主题的论文优先弃判。困难负例考虑父主题或相邻主题及召回证据。等级 1 表示可作背景，0 表示缺少当前指令要求的证据。这些是启发式判断，初筛分数不充作真值。[证据规则](configs/evidence.json) · [指令定义](configs/instructions.json)
+7. 在论文划分内随机打乱候选，兼顾正例研究信号、论文复用次数、年份、摘要长度和主分类。每条指令要求撰写约 2,000 字中文综述，引用 10–15 篇论文。Easy、Medium、Hard 分别有 25／20／15 个弱标注正例。预算接口接受后续先导实验校准的设置。任务的预设检索难度仅用于评估。
+
+## 实测与限制
+
+[全量统计与图表](reports/full/report.md) · [先导统计与图表](reports/pilot/report.md) · [并行性能](reports/performance.md) · [质量与抽查](reports/quality.md)
+
+第一次全量尝试缺 38 个任务，主要涉及 Agent 记忆、规划及工具调用。检查摘要后补充真实用词、扩展相关召回，再依据固定论文池中的稀少证据调整分层，保留全部难度配额。第一轮、扩展轮和定向召回的失败原因均已保存。[初次缺口](reports/initial_full_shortages.json) · [扩展后缺口](reports/expanded_shortages.json) · [定向召回后缺口](reports/targeted_shortages.json)
+
+本次使用本地压缩包成员时间标记快照日期。历史 v1 摘要不可从当前元数据恢复。2026 年论文独立保存，开展严格时间实验还需核对后续修改及跨时间近重复。跨 Topic／Subtopic 的泛化实验也需要另建划分。当前交付的常规实验条件是同主题、未见论文。

@@ -1,0 +1,173 @@
+{
+  "annotation": {
+    "model": null,
+    "prompt_version": null,
+    "rule_version": "abstract-evidence-v1",
+    "source": "automatic_abstract_rule",
+    "spot_check": "reports/pilot_review.json",
+    "status": "provisional"
+  },
+  "code_hashes": {
+    "/Users/hh/cs/courses/school/Advanced_artificial_intelligence/tmp/src/data_processing/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/Users/hh/cs/courses/school/Advanced_artificial_intelligence/tmp/src/data_processing/bench.py": "9e60164db562e60788cbbf4d98c378602b1832caee033f394139260838aa8a2f",
+    "/Users/hh/cs/courses/school/Advanced_artificial_intelligence/tmp/src/data_processing/classification.py": "ee4f7cb9e05cddb21518028ea29daf976cff5166070df7156732c9ef65b39f28",
+    "/Users/hh/cs/courses/school/Advanced_artificial_intelligence/tmp/src/data_processing/common.py": "b33a134d732dee14f140ffb07be13425e162e81d913cf724951519f9bb872afa",
+    "/Users/hh/cs/courses/school/Advanced_artificial_intelligence/tmp/src/data_processing/diagnostics.py": "7434ab504914ba7038f6541653251f1c1d92d2530148fec5b241847c12bdd5d9",
+    "/Users/hh/cs/courses/school/Advanced_artificial_intelligence/tmp/src/data_processing/embedding.py": "7f5ae342fe981f1cb050e52cd24e8627c8ac7dbf21ad76bc04cfff8489ed5a5e",
+    "/Users/hh/cs/courses/school/Advanced_artificial_intelligence/tmp/src/data_processing/ingestion.py": "b94421f8b25161c1e2b1f8a052be7e3778a45e9602784735b2d2956fd4bd77af",
+    "/Users/hh/cs/courses/school/Advanced_artificial_intelligence/tmp/src/data_processing/parallel.py": "00902f08b7f837ecf00b71ebbe89b20ac5795710dcf1eca3864edcd00855c574",
+    "/Users/hh/cs/courses/school/Advanced_artificial_intelligence/tmp/src/data_processing/pipeline.py": "783a4d5297c67d9a6f622e54ca5176eb5145f5b665b7f8386dd8de5dd3970cb0",
+    "/Users/hh/cs/courses/school/Advanced_artificial_intelligence/tmp/src/data_processing/pool.py": "9769745101e04d8582e15eca1e9bf6ed42f525298a16a1d5388c8d12df72e9a8",
+    "/Users/hh/cs/courses/school/Advanced_artificial_intelligence/tmp/src/data_processing/registry.py": "c68cd09a933dda553cbdf1c93c4ad0222cdd8714e76c3ceb1b11803582f96c13",
+    "/Users/hh/cs/courses/school/Advanced_artificial_intelligence/tmp/src/data_processing/relevance.py": "a0f05839de020d1d0f04091d4d5e7500d1b9b16471407f366db0945a5327be57",
+    "/Users/hh/cs/courses/school/Advanced_artificial_intelligence/tmp/src/data_processing/reporting.py": "d221818022d0f0c1fe73fc47b163065a13aa93fa12f1e12c5d2bacb418a0b0f8",
+    "/Users/hh/cs/courses/school/Advanced_artificial_intelligence/tmp/src/data_processing/retrieval.py": "ca7a04764101d4978fe3e688522c8ebe217177a27ef5e9b698fc873ddc185a1d",
+    "/Users/hh/cs/courses/school/Advanced_artificial_intelligence/tmp/src/data_processing/tasks.py": "ee874638ccdf5689cba0fc83d848de9fb66ee172f56379064837fd9a289987d5",
+    "/Users/hh/cs/courses/school/Advanced_artificial_intelligence/tmp/src/data_processing/validation.py": "b37f9bd957b4a8657acdd501e100d04222e543a182ce81d68b416c1b7e7235dc"
+  },
+  "commit": "d7dd1edb4cc1bf3ff8da674be6fc24864bf116a5",
+  "config_hashes": {
+    "configs/evidence.json": "a039c41dea645fb50fa29591bbd8099ec1331aa2ed2c6f3a5ac087a9d6744c2b",
+    "configs/instructions.json": "8ac0ded302d9f82c4153c172d1ea437e9680eccfa29dd8a4168079aa1089b9f9",
+    "configs/model.json": "0f9def3cb56e981169afc44f9ed8c05b8a5ef27b402347e3510e715a5ec12f72",
+    "configs/pipeline.json": "51530d123a1a74c46106b5b1dbb0611b5693c1617972ea5639ef9a21ea08875c",
+    "configs/topics.json": "b06e4ece86ebdf94c23e8371b89c904301574e2309988cedbe712b802fd17117",
+    "schemas/annotation.json": "28ca923fb1cfb96a78387886670845eb460e96ea468177f5fbdef47f13c6fb0f",
+    "schemas/task.json": "932b6d44522da0a36f865bc12d994044d54f9214bac980e6fe9c9dbcffbe4358",
+    "uv.lock": "4e689437cb266ad5b4b53cf30eb52ed907cf5726e27ee9053b512722552d3afc"
+  },
+  "counts": {
+    "experiment_pool": 2400,
+    "ingestion": {
+      "category": 2551796,
+      "lines": 3261651,
+      "regular": 550603,
+      "short": 2116,
+      "temporal": 141684,
+      "withdrawn": 603,
+      "year": 14849
+    },
+    "pairs": 15567,
+    "recalled": 9043,
+    "tasks": {
+      "test": 4,
+      "train": 21,
+      "val": 5
+    }
+  },
+  "created_utc": "2026-11-28T14:30:48.255091+00:00",
+  "embedding": {
+    "cached": 9058,
+    "device": "mps",
+    "encoded": 0,
+    "model_version": "4a607a29570e83a7e52f2d9c7adcb9be37d9f1a3913f9f5c9f76934c7984a034",
+    "path": "dataset/models/minilm",
+    "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+  },
+  "filter_rules": {
+    "categories": [
+      "cs.AI",
+      "cs.LG",
+      "cs.CL",
+      "cs.MA",
+      "cs.CV",
+      "cs.NE",
+      "cs.IR",
+      "stat.ML",
+      "cs.RO",
+      "cs.GT"
+    ],
+    "classic_exceptions": {},
+    "min_words": 50,
+    "near_duplicate_jaccard": 0.8,
+    "temporal_year": 2026,
+    "year_weights": {
+      "2020-22": 0.3,
+      "2023-24": 0.35,
+      "2025": 0.25,
+      "early": 0.1
+    },
+    "years": [
+      2013,
+      2025
+    ]
+  },
+  "mode": "pilot",
+  "output_sha256": {
+    "dataset/benchmark.json": "5c0bdeb709582bce8dad606ba3b91b3d7fba12d0e359435a7e7cbcd2c3412f66",
+    "dataset/corpus.sqlite": "d16946e4274d584cbc0b7692c86636570ddbbe8ae597d9109815ecf0c46984f5",
+    "dataset/cpu_benchmark.json": "dbcfd86dcd5c07764d9d039a155f837ca3e966d54eb799ab9b723acd181b17ca",
+    "dataset/ingestion.json": "483f0c414f07b885ba674a00a1ab6c6bfa874407234c6d7aa913df55e06774b9",
+    "dataset/logs/ingestion_errors.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "dataset/pilot/annotations/test.jsonl": "14b2affec04e2dfede66d6af90990bb65b65b7b23d958347de0d4e4167dcd575",
+    "dataset/pilot/annotations/train.jsonl": "c05891e83b35308509aed16d4d6d731e89e50a663388c8800d03b642c4b01d50",
+    "dataset/pilot/annotations/val.jsonl": "d41a773143544ea61c011739626204a3065e2e44e01da8e9559d1804feb3f369",
+    "dataset/pilot/catalog/test_papers.jsonl": "eb061d29b211aaf514532732bc7353490e80f4fc05f03f941356d7f2794e8ee4",
+    "dataset/pilot/catalog/train_papers.jsonl": "4b159f0e27864efc8f1cddd5cc09227e71e0cc3ee4b3e5dba736d2b4a0266e45",
+    "dataset/pilot/catalog/val_papers.jsonl": "845a0f68c24b596c9a95b137719210289ccf0512558756130ec345e29cc86bcd",
+    "dataset/pilot/classification.jsonl": "606cf0da25e287b492e224d4f715807aaaac00e50586b29d1d85b49e23f05260",
+    "dataset/pilot/classification_stats.json": "9f0a455437de2719c638178e350c0908f54554c906309dee1f24939ddbf235da",
+    "dataset/pilot/duplicate_groups.jsonl": "a035ae302a6c23dd736163268b2f45ba5e02b412e0dc85e16624b83f607e976d",
+    "dataset/pilot/processed/papers.jsonl": "669b0251ae17fdef5ea0dc437efcdf06d172be5e2c3fb31dc32ab8df9a47e94b",
+    "dataset/pilot/processed/papers.parquet": "a0f2a93915fad99f2df60b9df370fea4588b049ce3e6fe6c56ab46b8514c9420",
+    "dataset/pilot/quality.json": "be3503befbc07c53c272230b9176bc0cee621b318da629405c974d4257f6e972",
+    "dataset/pilot/review/classification_sample.jsonl": "c22149be4203a7c0efaeca44e403fc606c6a5bef16ee2219a5089b247d4fdf11",
+    "dataset/pilot/review/relevance_sample.jsonl": "6210702f1ab6ee11c4dd7e8a24da7431406a073ee3167753bafd19f4c0d07c4f",
+    "dataset/pilot/sampling_failures.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "dataset/pilot/tasks/test_tasks.jsonl": "101d1b3253387ba605ea416c35fceeb8923c74ece1b12b26e7f18edd588badba",
+    "dataset/pilot/tasks/train_tasks.jsonl": "ab319066960a8ecb864060c4f07621d5ce223e70d8defcf182337a6b4c4fe8f8",
+    "dataset/pilot/tasks/val_tasks.jsonl": "bbbd5e4e05dad1110b83002be8ae4a98b3bf04e96ba2081c0e2dddcb1f6b4ff8",
+    "dataset/pilot/topics/classification.parquet": "0d2f1a92cf4d64111740d88c5e87d199f2aeb111e7dd923df9468976a5896e34",
+    "dataset/temporal_holdout/papers.jsonl": "24d51b6e54270cca95acdb54aa946116eb825474f89fa963aa48d44225180f36",
+    "reports/pilot/corpus.png": "0cdb0701a594a4648abb5cee07c912c999ebe161c57c35caf4fc80f5fa4d16e4",
+    "reports/pilot/report.md": "ab5727a0368c4bfc46e1f49ab4b73cb176c6c0142881e8c4684af599bacea9cd",
+    "reports/pilot/sampling.png": "74d1f0f7a5ae1d9acc54021bc54e72e21274067de0da3785c2da33068febb529",
+    "reports/pilot/statistics.json": "5a2ea1e4f926cfbc46e2f172f9c3c3c60788a01ad25820ad8e5e30c719097e68",
+    "reports/pilot/subtopics.png": "fd8861ed48f8f5867c2b856a132b15e77982d8ef42d04bf70e700d20c4a83ef9"
+  },
+  "raw_file": "arxiv-metadata-oai-snapshot.json",
+  "raw_sha256": "0772e291efde0d6fd594583845fee2de7a11dace2a5afa352a82f01a739360c0",
+  "seed": 42,
+  "snapshot_date_source": "local archive member timestamp; publisher cutoff unknown",
+  "source_snapshot_date": "2026-11-21",
+  "split_method": "Pre-task strata by representative facet, shuffled distinct DOI/title/5-shingle groups; configured seed",
+  "stages": {
+    "classify": {
+      "driver_cpu_seconds": 1.844891,
+      "finished_utc": "2026-11-28T14:30:44.256718+00:00",
+      "peak_tree_rss_mib": 718.28125,
+      "seconds": 2.765458875335753,
+      "started_utc": "2026-11-28T14:30:41.491264+00:00"
+    },
+    "pool": {
+      "driver_cpu_seconds": 1.656637,
+      "finished_utc": "2026-11-28T14:30:45.917670+00:00",
+      "peak_tree_rss_mib": 600.609375,
+      "seconds": 1.6570301661267877,
+      "started_utc": "2026-11-28T14:30:44.260645+00:00"
+    },
+    "report": {
+      "driver_cpu_seconds": 0.5596730000000001,
+      "finished_utc": "2026-11-28T14:30:48.252064+00:00",
+      "peak_tree_rss_mib": 668.8125,
+      "seconds": 0.5854207910597324,
+      "started_utc": "2026-11-28T14:30:47.666647+00:00"
+    },
+    "tasks": {
+      "driver_cpu_seconds": 1.1561880000000002,
+      "finished_utc": "2026-11-28T14:30:47.079226+00:00",
+      "peak_tree_rss_mib": 612.125,
+      "seconds": 1.1590586248785257,
+      "started_utc": "2026-11-28T14:30:45.920170+00:00"
+    },
+    "validate": {
+      "driver_cpu_seconds": 0.5855610000000002,
+      "finished_utc": "2026-11-28T14:30:47.665849+00:00",
+      "peak_tree_rss_mib": 636.828125,
+      "seconds": 0.5856282915920019,
+      "started_utc": "2026-11-28T14:30:47.080223+00:00"
+    }
+  },
+  "status": "weak_labels_structurally_valid",
+  "taxonomy_version": "1.2"
+}

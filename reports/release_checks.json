@@ -1,0 +1,13 @@
+{
+  "full": {
+    "catalog_membership": "pass",
+    "parquet_classification_pairs": 102986,
+    "parquet_papers": 9600
+  },
+  "pilot": {
+    "byte_identical_replayed_files": 6,
+    "catalog_membership": "pass",
+    "parquet_classification_pairs": 15567,
+    "parquet_papers": 2400
+  }
+}

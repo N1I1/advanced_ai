@@ -1,0 +1,14 @@
+{
+  "cached": 0,
+  "device": "mps",
+  "driver_cpu_seconds": 1.5975519999999999,
+  "encoded": 256,
+  "finished_utc": "2026-11-28T14:31:11.234611+00:00",
+  "model_version": "4a607a29570e83a7e52f2d9c7adcb9be37d9f1a3913f9f5c9f76934c7984a034",
+  "mps_driver_allocated_mib_at_return": 1048.703125,
+  "papers": 256,
+  "papers_per_second": 102.83979779436203,
+  "peak_tree_rss_mib": 518.578125,
+  "seconds": 2.489308667369187,
+  "started_utc": "2026-11-28T14:31:08.745309+00:00"
+}
