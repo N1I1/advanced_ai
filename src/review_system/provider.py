@@ -38,7 +38,7 @@ class QuotaExceeded(RuntimeError):
 def is_quota(status: int, message: str) -> bool:
     return status == 402 or bool(
         re.search(
-            r"insufficient.quota|insufficient.balance|quota exceeded|exceeded your current quota|credit balance|out of credits|余额不足|积分不足|额度不足|配额耗尽|额度已用完",
+            r"insufficient.quota|insufficient.balance|quota exceeded|exceeded your current quota|credit balance|out of credits|insufficient (?:credits?|points?|funds)|余额不足|(?:积分|余额|额度|配额|可用点数).{0,12}(?:不足|耗尽|用完|用尽|超限)|balance is not enough",
             message,
             re.I,
         )
@@ -64,7 +64,9 @@ class Client:
         self.journal = journal
         self.limit = BoundedSemaphore(self.api["concurrency"])
 
-    def request(self, tier: str, messages: list, tags: dict, *, tools=None, cap=None, allowance=None):
+    def request(
+        self, tier: str, messages: list, tags: dict, *, tools=None, cap=None, allowance=None, force_tool=False
+    ):
         """Log each HTTP attempt, omit authentication and hidden reasoning text."""
         payload = dict(
             self.cfg["models"][tier],
@@ -74,6 +76,12 @@ class Client:
         )
         if tools:
             payload["tools"] = tools
+            if force_tool:
+                payload.pop("response_format")
+                payload["tool_choice"] = {
+                    "type": "function",
+                    "function": {"name": tools[0]["function"]["name"]},
+                }
         key = os.environ[self.api["key_env"]]
         safe_messages = [
             {k: v for k, v in m.items() if k not in {"reasoning_content", "reasoning"}} for m in messages
@@ -155,7 +163,7 @@ def probe(cfg: dict, path: Path):
         },
     }
     for tier in cfg["models"]:
-        for mode in ("json", "tools"):
+        for mode in ("json", "tools", "forced_tool"):
             key = tier + "." + mode
             if key in results:
                 continue
@@ -169,7 +177,8 @@ def probe(cfg: dict, path: Path):
                     tier,
                     [{"role": "user", "content": instruction}],
                     {"stage": "probe", "tier": tier, "mode": mode},
-                    tools=[tool] if mode == "tools" else None,
+                    tools=[tool] if mode != "json" else None,
+                    force_tool=mode == "forced_tool",
                     cap=512,
                 )
                 verified = (
@@ -186,6 +195,8 @@ def probe(cfg: dict, path: Path):
                 results.update(progress="quota_exhausted", service_error=str(e), pending=key)
                 dump(file, results)
                 raise
+            except RuntimeError as err:
+                results[key] = dict(verified=False, service_error=str(err))
             dump(file, results)
     results["progress"] = "finished"
     dump(file, results)

@@ -136,6 +136,16 @@ class Blackboard:
         if role == "verification":
             tid, ver, kind = self.target(ids)
             sources = self.summaries().keys() if kind == "review" else ids
+            if kind == "summary":
+                context.pop("requirements")
+                context["review_assignment_for_context_only"] = context.pop("instruction")
+                context["current_assignment"] = (
+                    "Audit each structured paper summary in artifacts against its own abstract. Scope is the accuracy and evidence of these per-paper summaries. Word count, citation count, and review sections apply only to the later review. Pass a faithful summary that marks unreported details as unknown."
+                )
+            else:
+                context["current_assignment"] = (
+                    "Audit the full review body against the original source abstracts and the supplied numerical checks."
+                )
             context.update(
                 target_id=tid,
                 target_version=ver,
