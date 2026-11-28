@@ -252,7 +252,14 @@ def validate(cfg: dict, topics: list, folder: Path, count: int) -> dict:
             for r in picks
         ),
     )
+    from .diagnostics import shortcut_auc
+
+    category_auc = shortcut_auc(folder, papers, cfg["splits"])
+    for split, auc in category_auc.items():
+        if auc > cfg.get("category_auc_warning", 0.75):
+            warnings.append(f"High category-only AUC in {split}: {auc:.3f}")
     report = dict(
+        heldout_primary_category_auc=category_auc,
         structural_pass=not errors,
         errors=errors,
         warnings=warnings,

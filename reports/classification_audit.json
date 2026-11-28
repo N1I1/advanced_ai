@@ -1,0 +1,167 @@
+{
+  "pairs": [
+    {
+      "embedding_cosine": 0.497733,
+      "judgment": "background",
+      "note": "核心方法是主动 DPO，RLHF 用于引入背景。",
+      "paper_id": "2402.08114",
+      "subtopic_id": "alignment.rlhf",
+      "title": "Active Preference Learning for Large Language Models"
+    },
+    {
+      "embedding_cosine": 0.463579,
+      "judgment": "supported",
+      "note": null,
+      "paper_id": "2410.02506",
+      "subtopic_id": "collaboration.communication",
+      "title": "Cut the Crap: An Economical Communication Pipeline for LLM-based Multi-Agent Systems"
+    },
+    {
+      "embedding_cosine": 0.556156,
+      "judgment": "supported",
+      "note": null,
+      "paper_id": "2211.15736",
+      "subtopic_id": "compression.ptq",
+      "title": "Post-training Quantization on Diffusion Models"
+    },
+    {
+      "embedding_cosine": 0.599951,
+      "judgment": "supported",
+      "note": null,
+      "paper_id": "2312.17044",
+      "subtopic_id": "context.position",
+      "title": "Length Extrapolation of Transformers: A Survey from the Perspective of Positional Encoding"
+    },
+    {
+      "embedding_cosine": 0.3505,
+      "judgment": "supported",
+      "note": null,
+      "paper_id": "2303.06628",
+      "subtopic_id": "continual.incremental",
+      "title": "Preventing Zero-Shot Transfer Degradation in Continual Learning of Vision-Language Models"
+    },
+    {
+      "embedding_cosine": 0.158408,
+      "judgment": "supported",
+      "note": null,
+      "paper_id": "2503.13836",
+      "subtopic_id": "diffusion.latent",
+      "title": "SALAD: Skeleton-aware Latent Diffusion for Text-driven Motion Generation and Editing"
+    },
+    {
+      "embedding_cosine": 0.288916,
+      "judgment": "supported",
+      "note": null,
+      "paper_id": "2510.06638",
+      "subtopic_id": "distill.llm",
+      "title": "StaR-KVQA: Structured Reasoning Traces for Implicit-Knowledge Visual Question Answering"
+    },
+    {
+      "embedding_cosine": 0.524787,
+      "judgment": "supported",
+      "note": null,
+      "paper_id": "1707.00524",
+      "subtopic_id": "drl.explore",
+      "title": "Hashing over Predicted Future Frames for Informed Exploration of Deep Reinforcement Learning"
+    },
+    {
+      "embedding_cosine": 0.391866,
+      "judgment": "background",
+      "note": "通信成本出现在动机中，摘要的主要贡献是适配与异构推断。",
+      "paper_id": "2212.04084",
+      "subtopic_id": "federated.communication",
+      "title": "Federated Learning for Inference at Anytime and Anywhere"
+    },
+    {
+      "embedding_cosine": 0.534481,
+      "judgment": "supported",
+      "note": null,
+      "paper_id": "2506.00088",
+      "subtopic_id": "hallucination.detect",
+      "title": "HD-NDEs: Neural Differential Equations for Hallucination Detection in LLMs"
+    },
+    {
+      "embedding_cosine": 0.465559,
+      "judgment": "supported",
+      "note": null,
+      "paper_id": "2305.16145",
+      "subtopic_id": "marl.central",
+      "title": "SocialLight: Distributed Cooperation Learning towards Network-Wide Traffic Signal Control"
+    },
+    {
+      "embedding_cosine": 0.280356,
+      "judgment": "uncertain",
+      "note": "存在按历史情境检索经验的机制，语言智能体的研究边界不明确。",
+      "paper_id": "2512.02720",
+      "subtopic_id": "memory.retrieve",
+      "title": "StockMem: An Event-Reflection Memory Framework for Stock Forecasting"
+    },
+    {
+      "embedding_cosine": 0.61477,
+      "judgment": "supported",
+      "note": null,
+      "paper_id": "2503.00930",
+      "subtopic_id": "offline.behavior",
+      "title": "Behavior Preference Regression for Offline Reinforcement Learning"
+    },
+    {
+      "embedding_cosine": 0.355136,
+      "judgment": "supported",
+      "note": null,
+      "paper_id": "2408.06577",
+      "subtopic_id": "peft.prompt",
+      "title": "Prompt Tuning as User Inherent Profile Inference Machine"
+    },
+    {
+      "embedding_cosine": 0.151431,
+      "judgment": "mismatch",
+      "note": "论文列出音乐检索的子任务，没有让 Agent 分解目标。",
+      "paper_id": "2305.14072",
+      "subtopic_id": "planning.decompose",
+      "title": "When the Music Stops: Tip-of-the-Tongue Retrieval for Music"
+    },
+    {
+      "embedding_cosine": 0.431694,
+      "judgment": "adjacent",
+      "note": "摘要集中于是否检索外部知识的决策，对知识如何融合交代不足。",
+      "paper_id": "2502.01142",
+      "subtopic_id": "rag.fusion",
+      "title": "DeepRAG: Thinking to Retrieve Step by Step for Large Language Models"
+    },
+    {
+      "embedding_cosine": 0.472779,
+      "judgment": "supported",
+      "note": null,
+      "paper_id": "2412.08819",
+      "subtopic_id": "reasoning.math",
+      "title": "HARP: A challenging human-annotated math reasoning benchmark"
+    },
+    {
+      "embedding_cosine": 0.240696,
+      "judgment": "supported",
+      "note": null,
+      "paper_id": "2406.18518",
+      "subtopic_id": "tools.reliability",
+      "title": "APIGen: Automated Pipeline for Generating Verifiable and Diverse Function-Calling Datasets"
+    },
+    {
+      "embedding_cosine": 0.538587,
+      "judgment": "supported",
+      "note": null,
+      "paper_id": "2508.09584",
+      "subtopic_id": "vlm.hallucinate",
+      "title": "SHALE: A Scalable Benchmark for Fine-grained Hallucination Evaluation in LVLMs"
+    },
+    {
+      "embedding_cosine": 0.538803,
+      "judgment": "uncertain",
+      "note": "将特征归因思想迁移到论证归因，属于子主题边界。",
+      "paper_id": "2307.13582",
+      "subtopic_id": "xai.attribution",
+      "title": "Argument Attribution Explanations in Quantitative Bipolar Argumentation Frameworks (Technical Report)"
+    }
+  ],
+  "reviewer": "Codex, qualitative review of titles and abstracts",
+  "sampling": "one uniform proposed pair per parent topic from taxonomy 1.2, grouped in sorted topic order",
+  "seed": 142
+}

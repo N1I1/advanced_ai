@@ -183,11 +183,25 @@ def run(cfg: dict, cp: Path, mode: str, request: str, workers: int | None) -> bo
     topics = registry(Path(cfg.get("taxonomy", "configs/topics.json")))
     if mode == "pilot":
         topics = [t for t in topics if t["id"] in cfg["pilot_topics"]]
-    elif (
-        not (root / "pilot/quality.json").is_file()
-        or not read(root / "pilot/quality.json")["structural_pass"]
-    ):
-        raise ValueError("Run a passing pilot build before the full build")
+    else:
+        pilot_file = root / "pilot/dataset_manifest.json"
+        pilot = read(pilot_file) if pilot_file.is_file() else {}
+        compatible = (
+            pilot.get("status") == "weak_labels_structurally_valid"
+            and all(
+                Path(k).is_file() and file_hash(Path(k)) == h
+                for k, h in (pilot.get("config_hashes", {}) | pilot.get("code_hashes", {})).items()
+            )
+            and pilot.get("output_sha256", {}).get(str(root / "pilot/quality.json"))
+            == (
+                file_hash(root / "pilot/quality.json")
+                if (root / "pilot/quality.json").exists()
+                else "missing"
+            )
+        )
+        if not compatible:
+            if request != "build" or not run(cfg, cp, "pilot", "build", workers):
+                raise ValueError("A current passing pilot is required before the full build")
     count = cfg["pilot_tasks"] if mode == "pilot" else cfg["tasks"]
     size = cfg["pilot_pool_size"] if mode == "pilot" else cfg["pool_size"]
     report_dir = Path(cfg.get("report_directory", "reports")) / mode
@@ -200,7 +214,9 @@ def run(cfg: dict, cp: Path, mode: str, request: str, workers: int | None) -> bo
     ]
     quality = f / "quality.json"
     rawstats = read(root / "ingestion.json")
-    if not rawstats.get("complete"):
+    from .ingestion import ingest
+
+    if not ingest(cfg, limit=1).get("complete") or not rawstats.get("complete"):
         raise ValueError("Ingestion must finish before classification")
     signatures = {}
     # Invalidate descendants when actual input contents or relevant code/config change.
@@ -209,6 +225,7 @@ def run(cfg: dict, cp: Path, mode: str, request: str, workers: int | None) -> bo
     signatures["classify"] = digest(
         [
             rawstats["raw_sha256"],
+            rawstats["signature"],
             topics,
             cfg["rank_weights"],
             {k: v for k, v in cfg.items() if k.startswith(("embedding", "bm25", "recall"))},
@@ -237,7 +254,12 @@ def run(cfg: dict, cp: Path, mode: str, request: str, workers: int | None) -> bo
     )
     signatures["tasks"] = digest([signatures["pool"], count, cfg, file_hash(SOURCE / "tasks.py")])
     signatures["validate"] = digest(
-        [signatures["tasks"], file_hash(SOURCE / "validation.py"), hashes(Path("schemas").glob("*.json"))]
+        [
+            signatures["tasks"],
+            file_hash(SOURCE / "validation.py"),
+            file_hash(SOURCE / "diagnostics.py"),
+            hashes(Path("schemas").glob("*.json")),
+        ]
     )
     signatures["report"] = digest([signatures["validate"], file_hash(SOURCE / "reporting.py")])
 
