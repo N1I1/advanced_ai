@@ -42,6 +42,7 @@ def summarize(root: Path) -> dict:
     observed_episodes = 0
     successful = []
     seen = []
+    scored = []
     last = progress["last"]
     for folder in sorted((root / "trajectories").glob("episode-*")):
         number = int(folder.name.split("-")[-1])
@@ -62,7 +63,10 @@ def summarize(root: Path) -> dict:
                 updates += row["loss"] is not None
         for row in read_jsonl(folder / "rewards.jsonl"):
             if last and (number, row["step_id"]) <= (last["episode"], last["step"]):
-                missing_rewards += row["total_reward"] is None
+                if row["total_reward"] is None:
+                    missing_rewards += 1
+                else:
+                    scored.append((row["episode_id"], row["step_id"]))
         contacted = False
         for row in read_jsonl(folder / "api_calls.jsonl"):
             stage = row["stage"]
@@ -85,7 +89,14 @@ def summarize(root: Path) -> dict:
         or committed != progress["steps"]
     ):
         raise ValueError("Checkpoint does not reconcile with durable episode and training events")
-    complete = observed_episodes == len(order) and len(seen) == len(order) and updates > 0
+    replay = [(row["episode_id"], row["step_id"]) for row in checkpoint["replay"]]
+    capacity = manifest["config"]["dqn"]["capacity"]
+    if replay != scored[-capacity:]:
+        raise ValueError("Replay identities differ from the scored training transitions")
+    contributing_tasks = len({eid for eid, _ in scored})
+    complete = (
+        observed_episodes == len(order) and len(seen) == contributing_tasks == len(order) and updates > 0
+    )
     if manifest["status"] == "complete" and not complete:
         raise ValueError("Missing coverage or optimizer updates in completed run")
     return dict(
@@ -96,6 +107,7 @@ def summarize(root: Path) -> dict:
         scheduled=len(order),
         tasks_with_responses=len(seen),
         terminal_tasks=observed_episodes,
+        tasks_contributing_transitions=contributing_tasks,
         accepted_reviews=len(successful),
         remaining=len(order) - observed_episodes,
         termination_reasons=dict(outcomes),
