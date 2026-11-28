@@ -12,7 +12,7 @@ from pathlib import Path
 
 import torch
 
-from scripts.full_training_status import read_jsonl
+from scripts.full_training_status import read_jsonl, save_handoff, summarize
 from src.review_system.provider import dump
 
 
@@ -144,6 +144,8 @@ def main():
                     + "\n"
                 )
         previous = held
+        if not report["runner_live"]:
+            save_handoff(args.run, summarize(args.run))
         if not args.watch or not report["runner_live"]:
             print(json.dumps(report, ensure_ascii=False))
             break

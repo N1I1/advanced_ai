@@ -115,6 +115,55 @@ def summarize(root: Path) -> dict:
     )
 
 
+def save_handoff(root: Path, result: dict) -> None:
+    """Persist the audited end state, including a partial checkpoint after a service stop."""
+    import datetime
+
+    from src.data_processing.common import file_hash, write_lines
+
+    dump(root / "status.json", result)
+    heading = "全量 Train 训练完成" if result["all_tasks_processed"] else "Train 训练中断记录"
+    api = result["api"]
+    lines = [
+        f"# {heading}",
+        "",
+        f"核对时间 {datetime.datetime.now().astimezone().isoformat(timespec='seconds')}。",
+        f"状态为 `{result['status']}`。覆盖 {result['terminal_tasks']}／{result['scheduled']} 个已终止任务，验收通过 {result['accepted_reviews']} 个，剩余 {result['remaining']} 个。",
+        f"已提交 {result['committed_steps']} 个调度步，回放含 {result['replay_size']} 条经验，实际梯度更新 {result['gradient_updates']} 次。未取得数值奖励的步骤有 {result['unscored_steps']} 个。",
+        "",
+        "|调用类型|请求数|服务端已报告 Token|用量未知请求|",
+        "|---|---:|---:|---:|",
+    ]
+    for stage, row in api.items():
+        lines.append(f"|{stage}|{row['requests']}|{row['reported_tokens']:,}|{row['unknown_usage']}|")
+    lines.extend(
+        ["", f"模型 checkpoint 为 `{root}/checkpoint.pt`，SHA-256 为 `{file_hash(root / 'checkpoint.pt')}`。"]
+    )
+    if result["quota_interruption"]:
+        q = result["quota_interruption"]
+        lines.extend(
+            [
+                "",
+                f"同济返回积分不足。当前任务为 `{q['task_id']}`，中断在 {q['episode']} 的第 {q['pending_step']} 步，执行者为 `{q['pending_action']}`，阶段为 `{q['pending_stage']}`。",
+                f"黑板和待执行动作保存在 `{q['environment_checkpoint']}`。账户剩余积分未知。",
+            ]
+        )
+    if not result["all_tasks_processed"]:
+        if result["gradient_updates"] == 0:
+            lines.append("当前网络尚未发生梯度更新。已收集的真实经验保留在回放中，可用于接续预热。")
+        lines.extend(
+            [
+                "",
+                "确认服务恢复后，使用原运行目录和原配置接续。积分停止标记在确认额度恢复后归档。",
+                "",
+                "```sh",
+                f"uv run --locked python -m src.review_system.runner --scheduler dqn --split train --full-split --run {root.name}",
+                "```",
+            ]
+        )
+    write_lines(root / "training-handoff.md", lines)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run", type=Path)
