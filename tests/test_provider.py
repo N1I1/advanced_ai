@@ -50,3 +50,26 @@ class ReceiptTests(unittest.TestCase):
                 recorded = (log.root / "api_calls.jsonl").read_text()
                 self.assertNotIn("fixture-only", recorded)
                 self.assertNotIn("private", recorded)
+
+    def test_quota_stops_new_requests(self):
+        import io
+        import tempfile
+        from pathlib import Path
+        from unittest.mock import patch
+        from urllib.error import HTTPError
+
+        from src.review_system.provider import Client, Journal, QuotaExceeded
+
+        with (
+            tempfile.TemporaryDirectory() as folder,
+            patch.dict("os.environ", {"TONGJI_AGI_API_KEY": "fixture-only"}),
+        ):
+            cfg = load_config()
+            cfg["runs"] = folder
+            error = HTTPError("https://example.invalid", 403, "denied", {}, io.BytesIO("积分不足".encode()))
+            with patch("urllib.request.urlopen", side_effect=error) as call:
+                for name in ("first", "second"):
+                    with self.assertRaises(QuotaExceeded):
+                        Client(cfg, Journal(Path(folder) / name)).request("weak", [], {})
+                self.assertEqual(call.call_count, 1)
+                self.assertTrue((Path(folder) / "tongji-quota.json").is_file())

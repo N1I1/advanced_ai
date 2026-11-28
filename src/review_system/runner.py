@@ -12,7 +12,7 @@ from src.data_processing.common import digest, file_hash, records
 
 from .agents import PROMPTS
 from .board import fixed
-from .environment import RealEnvironment, entries
+from .environment import RealEnvironment, entries, usage
 from .provider import CONFIG, QuotaExceeded, dump, load_config
 
 
@@ -154,6 +154,26 @@ def _run(args, cfg, root):
             status="quota_exhausted", error=str(err), pending_episode=env.id, pending_step=env.board.step
         )
         dump(manifest, saved)
+        interrupted = env.pending or {}
+        calls = entries(root / "api_calls.jsonl")
+        report = dict(
+            service_error=str(err),
+            task_id=env.board.task["task_id"],
+            episode=env.id,
+            pending_step=env.board.step,
+            pending_action=interrupted.get("agent"),
+            pending_stage="judge" if interrupted.get("done") else "agent",
+            committed_steps=progress["steps"],
+            completed_episodes=progress["episode"],
+            model_checkpoint=str(cp) if cp.exists() else None,
+            environment_checkpoint=str(env.active),
+            approved_workflow_usage=usage([r for r in calls if r.get("stage") == "agent" and r.get("usage")]),
+            unknown_usage_calls=sum(r.get("usage") is None for r in calls),
+        )
+        dump(root / "quota_summary.json", report)
+        draft = env.board.items.get("review", {}).get("payload")
+        if draft:
+            dump(root / "interrupted-draft.json", draft)
         raise SystemExit("Tongji quota exhausted; progress and pending action checkpointed.") from None
 
 
