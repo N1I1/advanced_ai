@@ -67,3 +67,5 @@ uv run python -m unittest discover -s tests
 运行系统读取正式英文任务，支持 All-Weak、All-Strong 和真实环境 DQN。四类 Agent 共用版本化黑板，输出带原摘要依据的中间产物和英文综述。DQN 支持 Apple MPS、CUDA 和 CPU，真实 API 消耗与本地更新耗时单独记录。
 
 [系统架构、uv 命令、配置优先级和断点恢复](reports/workflow-design.md)
+
+[真实先导结果与训练曲线](reports/workflow/pilot.md) · [特征蒸馏综述样例](reports/workflow/feature-distillation-review.md)

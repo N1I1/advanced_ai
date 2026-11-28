@@ -1,0 +1,473 @@
+{
+  "weak-pilot": {
+    "status": "complete",
+    "split": "train",
+    "git_commit": "63388345d0f9e143f5e52055a3e656ad61eecfe7",
+    "steps": 18,
+    "actions": {
+      "retrieval.weak": 3,
+      "summary.weak": 9,
+      "verification.weak": 6
+    },
+    "workflow": {
+      "prompt_tokens": 174945,
+      "completion_tokens": 18404,
+      "reasoning_tokens": 0,
+      "answer_tokens": 18404,
+      "total_tokens": 193349,
+      "cached_tokens": null,
+      "api_calls": 26,
+      "latency": 301.9916675006971
+    },
+    "judge": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "answer_tokens": 0,
+      "total_tokens": 0,
+      "cached_tokens": 0,
+      "api_calls": 0,
+      "latency": 0
+    },
+    "episodes": [
+      {
+        "time": 1795884585.502344,
+        "episode_id": "episode-0000",
+        "task_id": "0a6ea2c1236fdb1a07ba",
+        "dataset_split": "train",
+        "start_time": 1795884283.1165261,
+        "end_time": 1795884585.501722,
+        "total_steps": 18,
+        "workflow": {
+          "prompt_tokens": 174945,
+          "completion_tokens": 18404,
+          "reasoning_tokens": 0,
+          "answer_tokens": 18404,
+          "total_tokens": 193349,
+          "cached_tokens": null,
+          "api_calls": 26,
+          "latency": 301.9916675006971
+        },
+        "judge": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "reasoning_tokens": 0,
+          "answer_tokens": 0,
+          "total_tokens": 0,
+          "cached_tokens": 0,
+          "api_calls": 0,
+          "latency": 0
+        },
+        "total_tool_calls": 8,
+        "rework_count": 32,
+        "mismatch_count": 5,
+        "evaluated_dispatch_count": 5,
+        "evaluated_fraction": 0.2777777777777778,
+        "total_reward": -8.493725,
+        "final_quality": 0.0,
+        "success": false,
+        "termination_reason": "no_legal_action"
+      }
+    ],
+    "tool_calls": 8,
+    "training_updates": 0,
+    "target_syncs": 0,
+    "train_seconds": 0,
+    "audit": "pass",
+    "mismatch_evaluated": 5
+  },
+  "weak-scoped-pilot": {
+    "status": "complete",
+    "split": "train",
+    "git_commit": "d994fd608a6782236afb8c4d573fa4122837750a",
+    "steps": 23,
+    "actions": {
+      "retrieval.weak": 3,
+      "summary.weak": 6,
+      "verification.weak": 11,
+      "writing.weak": 3
+    },
+    "workflow": {
+      "prompt_tokens": 400312,
+      "completion_tokens": 37941,
+      "reasoning_tokens": 0,
+      "answer_tokens": 37941,
+      "total_tokens": 438253,
+      "cached_tokens": null,
+      "api_calls": 56,
+      "latency": 627.6676955400035
+    },
+    "judge": {
+      "prompt_tokens": 33987,
+      "completion_tokens": 14455,
+      "reasoning_tokens": 12407,
+      "answer_tokens": 2048,
+      "total_tokens": 48442,
+      "cached_tokens": 16640,
+      "api_calls": 2,
+      "latency": 73.91373425070196
+    },
+    "episodes": [
+      {
+        "time": 1795885509.3952398,
+        "episode_id": "episode-0000",
+        "task_id": "0a6ea2c1236fdb1a07ba",
+        "dataset_split": "train",
+        "start_time": 1795884807.20346,
+        "end_time": 1795885509.3945448,
+        "total_steps": 23,
+        "workflow": {
+          "prompt_tokens": 400312,
+          "completion_tokens": 37941,
+          "reasoning_tokens": 0,
+          "answer_tokens": 37941,
+          "total_tokens": 438253,
+          "cached_tokens": null,
+          "api_calls": 56,
+          "latency": 627.6676955400035
+        },
+        "judge": {
+          "prompt_tokens": 33987,
+          "completion_tokens": 14455,
+          "reasoning_tokens": 12407,
+          "answer_tokens": 2048,
+          "total_tokens": 48442,
+          "cached_tokens": 16640,
+          "api_calls": 2,
+          "latency": 73.91373425070196
+        },
+        "total_tool_calls": 31,
+        "rework_count": 39,
+        "mismatch_count": 11,
+        "evaluated_dispatch_count": 11,
+        "evaluated_fraction": 0.4782608695652174,
+        "total_reward": -13.491325,
+        "final_quality": 0.815,
+        "success": false,
+        "termination_reason": "no_legal_action"
+      }
+    ],
+    "tool_calls": 31,
+    "training_updates": 0,
+    "target_syncs": 0,
+    "train_seconds": 0,
+    "audit": "pass",
+    "mismatch_evaluated": 11
+  },
+  "strong-pilot": {
+    "status": "complete",
+    "split": "train",
+    "git_commit": "92a675854b4120013087f42d497c246aef4a6abf",
+    "steps": 9,
+    "actions": {
+      "retrieval.strong": 1,
+      "summary.strong": 3,
+      "verification.strong": 4,
+      "writing.strong": 1
+    },
+    "workflow": {
+      "prompt_tokens": 71505,
+      "completion_tokens": 66585,
+      "reasoning_tokens": 51522,
+      "answer_tokens": 15063,
+      "total_tokens": 138090,
+      "cached_tokens": 22272,
+      "api_calls": 11,
+      "latency": 320.04558433406055
+    },
+    "judge": {
+      "prompt_tokens": 33329,
+      "completion_tokens": 15678,
+      "reasoning_tokens": 13749,
+      "answer_tokens": 1929,
+      "total_tokens": 49007,
+      "cached_tokens": 16384,
+      "api_calls": 2,
+      "latency": 67.81083045806736
+    },
+    "episodes": [
+      {
+        "time": 1795884981.9481401,
+        "episode_id": "episode-0000",
+        "task_id": "0a6ea2c1236fdb1a07ba",
+        "dataset_split": "train",
+        "start_time": 1795884593.951568,
+        "end_time": 1795884981.947882,
+        "total_steps": 9,
+        "workflow": {
+          "prompt_tokens": 71505,
+          "completion_tokens": 66585,
+          "reasoning_tokens": 51522,
+          "answer_tokens": 15063,
+          "total_tokens": 138090,
+          "cached_tokens": 22272,
+          "api_calls": 11,
+          "latency": 320.04558433406055
+        },
+        "judge": {
+          "prompt_tokens": 33329,
+          "completion_tokens": 15678,
+          "reasoning_tokens": 13749,
+          "answer_tokens": 1929,
+          "total_tokens": 49007,
+          "cached_tokens": 16384,
+          "api_calls": 2,
+          "latency": 67.81083045806736
+        },
+        "total_tool_calls": 0,
+        "rework_count": 0,
+        "mismatch_count": 0,
+        "evaluated_dispatch_count": 0,
+        "evaluated_fraction": 0.0,
+        "total_reward": 0.08274999999999975,
+        "final_quality": 0.905,
+        "success": true,
+        "termination_reason": "completed"
+      }
+    ],
+    "tool_calls": 0,
+    "training_updates": 0,
+    "target_syncs": 0,
+    "train_seconds": 0,
+    "audit": "pass",
+    "mismatch_evaluated": 0
+  },
+  "dqn-mps-pilot": {
+    "status": "complete",
+    "split": "train",
+    "git_commit": "1743e5a3773d6d9b1766eb39e4e889e0caf2ba52",
+    "steps": 17,
+    "actions": {
+      "retrieval.strong": 3,
+      "summary.weak": 1,
+      "verification.strong": 1,
+      "summary.strong": 5,
+      "verification.weak": 6,
+      "writing.weak": 1
+    },
+    "workflow": {
+      "prompt_tokens": 178349,
+      "completion_tokens": 60827,
+      "reasoning_tokens": 36939,
+      "answer_tokens": 23888,
+      "total_tokens": 239176,
+      "cached_tokens": null,
+      "api_calls": 25,
+      "latency": 419.97623091284186
+    },
+    "judge": {
+      "prompt_tokens": 47193,
+      "completion_tokens": 22813,
+      "reasoning_tokens": 20817,
+      "answer_tokens": 1996,
+      "total_tokens": 70006,
+      "cached_tokens": 30720,
+      "api_calls": 3,
+      "latency": 104.10200091544539
+    },
+    "episodes": [
+      {
+        "time": 1795884916.594847,
+        "episode_id": "episode-0000",
+        "task_id": "0a6ea2c1236fdb1a07ba",
+        "dataset_split": "train",
+        "start_time": 1795884390.65627,
+        "end_time": 1795884916.594534,
+        "total_steps": 17,
+        "workflow": {
+          "prompt_tokens": 178349,
+          "completion_tokens": 60827,
+          "reasoning_tokens": 36939,
+          "answer_tokens": 23888,
+          "total_tokens": 239176,
+          "cached_tokens": null,
+          "api_calls": 25,
+          "latency": 419.97623091284186
+        },
+        "judge": {
+          "prompt_tokens": 47193,
+          "completion_tokens": 22813,
+          "reasoning_tokens": 20817,
+          "answer_tokens": 1996,
+          "total_tokens": 70006,
+          "cached_tokens": 30720,
+          "api_calls": 3,
+          "latency": 104.10200091544539
+        },
+        "total_tool_calls": 7,
+        "rework_count": 22,
+        "mismatch_count": 2,
+        "evaluated_dispatch_count": 2,
+        "evaluated_fraction": 0.11764705882352941,
+        "total_reward": -3.9660666666666664,
+        "final_quality": 0.715,
+        "success": true,
+        "termination_reason": "completed"
+      }
+    ],
+    "tool_calls": 7,
+    "training_updates": 16,
+    "target_syncs": 4,
+    "train_seconds": 1.0730135394260287,
+    "audit": "pass",
+    "mismatch_evaluated": 2,
+    "checkpoint": {
+      "steps": 17,
+      "replay": 17,
+      "features": 80,
+      "actions": 8,
+      "device": "mps"
+    },
+    "device_benchmark": {
+      "source": "runs/dqn-mps-pilot",
+      "sample_count": 2,
+      "updates": 50,
+      "platform": "macOS-27.0-arm64-arm-64bit",
+      "torch": "2.15.0",
+      "devices": {
+        "cpu": {
+          "batch": 2,
+          "median_ms": 0.2674371935427189,
+          "elapsed_s": 0.014183877035975456,
+          "updates_per_second": 3525.129262837084
+        },
+        "mps": {
+          "batch": 2,
+          "median_ms": 1.9449167884886265,
+          "elapsed_s": 0.1083732470870018,
+          "updates_per_second": 461.36847740531493
+        }
+      }
+    }
+  },
+  "val-mps-pilot": {
+    "status": "complete",
+    "split": "val",
+    "git_commit": "1743e5a3773d6d9b1766eb39e4e889e0caf2ba52",
+    "steps": 11,
+    "actions": {
+      "retrieval.weak": 3,
+      "summary.weak": 5,
+      "writing.strong": 2,
+      "verification.weak": 1
+    },
+    "workflow": {
+      "prompt_tokens": 115453,
+      "completion_tokens": 33932,
+      "reasoning_tokens": 13834,
+      "answer_tokens": 20098,
+      "total_tokens": 149385,
+      "cached_tokens": null,
+      "api_calls": 20,
+      "latency": 284.4945985013619
+    },
+    "judge": {
+      "prompt_tokens": 31101,
+      "completion_tokens": 15768,
+      "reasoning_tokens": 13928,
+      "answer_tokens": 1840,
+      "total_tokens": 46869,
+      "cached_tokens": 15360,
+      "api_calls": 2,
+      "latency": 82.69767654128373
+    },
+    "episodes": [
+      {
+        "time": 1795885293.1245482,
+        "episode_id": "episode-0000",
+        "task_id": "f1992956f21b79bc1ca9",
+        "dataset_split": "val",
+        "start_time": 1795884925.511459,
+        "end_time": 1795885293.124091,
+        "total_steps": 11,
+        "workflow": {
+          "prompt_tokens": 115453,
+          "completion_tokens": 33932,
+          "reasoning_tokens": 13834,
+          "answer_tokens": 20098,
+          "total_tokens": 149385,
+          "cached_tokens": null,
+          "api_calls": 20,
+          "latency": 284.4945985013619
+        },
+        "judge": {
+          "prompt_tokens": 31101,
+          "completion_tokens": 15768,
+          "reasoning_tokens": 13928,
+          "answer_tokens": 1840,
+          "total_tokens": 46869,
+          "cached_tokens": 15360,
+          "api_calls": 2,
+          "latency": 82.69767654128373
+        },
+        "total_tool_calls": 8,
+        "rework_count": 10,
+        "mismatch_count": 3,
+        "evaluated_dispatch_count": 3,
+        "evaluated_fraction": 0.2727272727272727,
+        "total_reward": -1.247625,
+        "final_quality": 0.894,
+        "success": true,
+        "termination_reason": "completed"
+      }
+    ],
+    "tool_calls": 8,
+    "training_updates": 0,
+    "target_syncs": 0,
+    "train_seconds": 0,
+    "audit": "pass",
+    "mismatch_evaluated": 3,
+    "checkpoint": {
+      "steps": 0,
+      "replay": 0,
+      "features": 80,
+      "actions": 8,
+      "device": "mps"
+    }
+  },
+  "release-mps-check": {
+    "status": "step_budget",
+    "split": "train",
+    "git_commit": "514717197089eb25e490cfc9a6a3cfc544a53a48",
+    "steps": 3,
+    "actions": {
+      "retrieval.strong": 1,
+      "summary.strong": 1,
+      "retrieval.weak": 1
+    },
+    "workflow": {
+      "prompt_tokens": 28158,
+      "completion_tokens": 11963,
+      "reasoning_tokens": 7131,
+      "answer_tokens": 4832,
+      "total_tokens": 40121,
+      "cached_tokens": 24128,
+      "api_calls": 3,
+      "latency": 80.46139749977738
+    },
+    "judge": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "reasoning_tokens": 0,
+      "answer_tokens": 0,
+      "total_tokens": 0,
+      "cached_tokens": 0,
+      "api_calls": 0,
+      "latency": 0
+    },
+    "episodes": [],
+    "tool_calls": 0,
+    "training_updates": 2,
+    "target_syncs": 0,
+    "train_seconds": 0.1582376668229699,
+    "audit": "pass",
+    "mismatch_evaluated": 0,
+    "checkpoint": {
+      "steps": 3,
+      "replay": 3,
+      "features": 80,
+      "actions": 8,
+      "device": "mps"
+    }
+  }
+}

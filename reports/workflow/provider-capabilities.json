@@ -1,0 +1,111 @@
+{
+  "model_catalog": [
+    {
+      "id": "DeepSeek-V4.1-Flash",
+      "object": "model",
+      "created": 1789372454,
+      "owned_by": "tongji",
+      "permission": null,
+      "root": "DeepSeek-V4.1-Flash",
+      "parent": null
+    },
+    {
+      "id": "Qwen3.8-27B",
+      "object": "model",
+      "created": 1789608636,
+      "owned_by": "tongji",
+      "permission": null,
+      "root": "Qwen3.8-27B",
+      "parent": null
+    }
+  ],
+  "context_window": "unknown",
+  "maximum_output_limit": "unknown",
+  "progress": "finished",
+  "weak.json": {
+    "verified": true,
+    "usage": {
+      "prompt_tokens": 20,
+      "total_tokens": 26,
+      "completion_tokens": 6,
+      "prompt_tokens_details": null,
+      "reasoning_tokens": 0
+    },
+    "reasoning_returned": false
+  },
+  "weak.tools": {
+    "verified": false,
+    "usage": {
+      "prompt_tokens": 281,
+      "total_tokens": 294,
+      "completion_tokens": 13,
+      "prompt_tokens_details": null,
+      "reasoning_tokens": 0
+    },
+    "reasoning_returned": false
+  },
+  "strong.json": {
+    "verified": true,
+    "usage": {
+      "prompt_tokens": 38,
+      "total_tokens": 58,
+      "completion_tokens": 20,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "created_cache_tokens": 0,
+        "multimodal_tokens": null
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 13
+      }
+    },
+    "reasoning_returned": true
+  },
+  "strong.tools": {
+    "verified": false,
+    "usage": {
+      "prompt_tokens": 289,
+      "total_tokens": 319,
+      "completion_tokens": 30,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "created_cache_tokens": 0,
+        "multimodal_tokens": null
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 26
+      }
+    },
+    "reasoning_returned": true
+  },
+  "weak.forced_tool": {
+    "verified": true,
+    "usage": {
+      "prompt_tokens": 281,
+      "total_tokens": 309,
+      "completion_tokens": 28,
+      "prompt_tokens_details": {
+        "cached_tokens": 256
+      },
+      "reasoning_tokens": 0
+    },
+    "reasoning_returned": false
+  },
+  "strong.forced_tool": {
+    "verified": true,
+    "usage": {
+      "prompt_tokens": 289,
+      "total_tokens": 327,
+      "completion_tokens": 38,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "created_cache_tokens": 0,
+        "multimodal_tokens": null
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 15
+      }
+    },
+    "reasoning_returned": true
+  }
+}

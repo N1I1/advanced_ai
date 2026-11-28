@@ -15,12 +15,12 @@ uv run python -m src.review_system.runner --scheduler strong --run strong-exampl
 uv run python -m src.review_system.runner --scheduler dqn --smoke --steps 25 --run train-example
 uv run python -m src.review_system.runner --scheduler dqn --smoke --split val --from-checkpoint runs/train-example/checkpoint.pt --run val-example
 uv run python -m scripts.audit_workflows runs/train-example runs/val-example
-uv run python -m scripts.benchmark_dqn_device runs/train-example
+uv run python -m scripts.benchmark_dqn_device runs/train-example --transitions 2
 ```
 
 默认读取正式 Train 的第一条任务，--index 可指定从零开始的索引。--episodes 控制任务数，后续任务按种子采样。--steps 是训练环境步数上限，先达到任务数或步数上限即结束。--smoke 将 batch 和 warm-up 调为 2，target 网络每 4 个环境步同步一次，默认 12 步。正式参数由 configs/workflow.json 给出。验证模式只载入权重，使用独立黑板与性能记忆，选择贪心动作，不写训练经验或更新权重。开发阶段保留 Test。
 
-同一实验目录只允许一个写入进程。中断后使用同一命令恢复。active.pkl 保存黑板与待提交动作，checkpoint.pt 保存在线网络、目标网络、Adam、回放、步数和随机状态。仅载入本机可信实验生成的 checkpoint。API 明确返回积分不足时，记录错误并保留中断位置。新版本同时写 runs/tongji-quota.json，后续请求读取同一个停止标记。确认积分恢复后将该标记归档改名，再执行原命令。支持从执行日志重放已收到的响应。网络中断发生在服务端处理与本地收到回执之间时，服务端实际消耗可能无法确认。若任何已执行调用缺少用量，费用及依赖它的数值奖励记录为未知，该步不加入回放。
+同一实验目录只允许一个写入进程。中断后使用同一命令恢复。达到采样上限后可在同一运行名下提高 --steps 和 --episodes，保留回放、优化器、当前任务与随机状态。Manifest 记录历次扩展。active.pkl 保存黑板与待提交动作，checkpoint.pt 保存在线网络、目标网络、Adam、回放、步数和随机状态。仅载入本机可信实验生成的 checkpoint。API 明确返回积分不足时，记录错误并保留中断位置。新版本同时写 runs/tongji-quota.json，后续请求读取同一个停止标记。确认积分恢复后将该标记归档改名，再执行原命令。支持从执行日志重放已收到的响应。网络中断发生在服务端处理与本地收到回执之间时，服务端实际消耗可能无法确认。若任何已执行调用缺少用量，费用及依赖它的数值奖励记录为未知，该步不加入回放。
 
 ## 调度与证据
 
@@ -41,7 +41,7 @@ uv run python -m scripts.benchmark_dqn_device runs/train-example
 
 ## 轨迹与奖励
 
-运行目录中，steps.jsonl 的 episode_id 和 step_id 关联 api_calls、tool_calls、rewards、evaluations 及 training 事件。steps 含具体输入、版本、动作掩码、Q 值、输出、状态变化、终止原因；api_calls 含渲染后的提示词和服务端原始 usage。episodes.jsonl 分开汇总工作流和 Judge，Markdown 文件给出调度过程及带参考文献的综述。无草稿的失败保留轨迹。以每个 Episode 的 success 判断任务验收，manifest 的 complete 仅表示该实验进程已结束。
+运行目录中，steps.jsonl 的 episode_id 和 step_id 关联 api_calls、tool_calls、rewards、evaluations 及 training 事件。steps 含具体输入、版本、动作掩码、Q 值、输出、状态变化、终止原因；api_calls 含渲染后的提示词和服务端原始 usage。answer_tokens 用 completion 减 reasoning 得到，包含非推理的工具请求文本；字段缺失时保留 null。episodes.jsonl 分开汇总工作流和 Judge，Markdown 文件给出调度过程及带参考文献的综述。无草稿的失败保留轨迹。以每个 Episode 的 success 判断任务验收，manifest 的 complete 仅表示该实验进程已结束。
 
 默认进展量按已选论文、具有原文证据的总结、有效校验覆盖、草稿合规程度加权，权重为 0.20、0.35、0.15、0.30。单步奖励为进展增量减去 Token/40,000、已确认错配的 0.3 和步惩罚 0.02。末步额外加入 Judge 质量的 3 倍，失败扣 2。无草稿时没有 Judge 评分，零代表其最终质量奖励贡献。日志中的 success 指工作流终止条件通过，句子级语义正确性仍需独立研判。
 
