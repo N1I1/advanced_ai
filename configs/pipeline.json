@@ -47,7 +47,7 @@
   ],
   "pilot_tasks": 30,
   "tasks": 400,
-  "pool_size": 8000,
+  "pool_size": 9600,
   "pilot_pool_size": 2400,
   "splits": {
     "train": 0.7,
@@ -89,5 +89,12 @@
   ],
   "embedding_revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
   "embedding_max_tokens": 256,
-  "embedding_device": "auto"
+  "embedding_device": "auto",
+  "recall_expanded_topics": [
+    "memory",
+    "planning",
+    "tools",
+    "peft"
+  ],
+  "recall_workers": 4
 }

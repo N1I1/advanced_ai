@@ -1,0 +1,686 @@
+[
+  {
+    "available": [
+      12,
+      64,
+      160
+    ],
+    "difficulty": "Hard",
+    "instruction_type": "Overview",
+    "reason": "insufficient distinct eligible papers after survey/combination constraints",
+    "required": [
+      15,
+      12,
+      3
+    ],
+    "split": "train",
+    "subtopic": "planning.decompose",
+    "task_id": "d87fa8b65a19344933fe"
+  },
+  {
+    "available": [
+      2,
+      32,
+      160
+    ],
+    "difficulty": "Hard",
+    "instruction_type": "Problem-oriented",
+    "reason": "insufficient distinct eligible papers after survey/combination constraints",
+    "required": [
+      15,
+      12,
+      3
+    ],
+    "split": "train",
+    "subtopic": "memory.long",
+    "task_id": "df4ff35e74ce31ce1e4c"
+  },
+  {
+    "available": [
+      4,
+      56,
+      160
+    ],
+    "difficulty": "Hard",
+    "instruction_type": "Overview",
+    "reason": "insufficient distinct eligible papers after survey/combination constraints",
+    "required": [
+      15,
+      12,
+      3
+    ],
+    "split": "train",
+    "subtopic": "memory.short",
+    "task_id": "55e6c26a1b9cce1a50aa"
+  },
+  {
+    "available": [
+      4,
+      64,
+      160
+    ],
+    "difficulty": "Hard",
+    "instruction_type": "Taxonomy",
+    "reason": "insufficient distinct eligible papers after survey/combination constraints",
+    "required": [
+      15,
+      12,
+      3
+    ],
+    "split": "train",
+    "subtopic": "planning.replan",
+    "task_id": "8ed63d1d84a31c19e363"
+  },
+  {
+    "available": [
+      3,
+      52,
+      160
+    ],
+    "difficulty": "Hard",
+    "instruction_type": "Comparison",
+    "reason": "insufficient distinct eligible papers after survey/combination constraints",
+    "required": [
+      15,
+      12,
+      3
+    ],
+    "split": "train",
+    "subtopic": "memory.retrieve",
+    "task_id": "c369442fad5e3da641f6"
+  },
+  {
+    "available": [
+      4,
+      64,
+      160
+    ],
+    "difficulty": "Hard",
+    "instruction_type": "Taxonomy",
+    "reason": "insufficient distinct eligible papers after survey/combination constraints",
+    "required": [
+      15,
+      12,
+      3
+    ],
+    "split": "train",
+    "subtopic": "tools.reliability",
+    "task_id": "342b5b7bd6254bc125d9"
+  },
+  {
+    "available": [
+      6,
+      49,
+      160
+    ],
+    "difficulty": "Hard",
+    "instruction_type": "Comparison",
+    "reason": "insufficient distinct eligible papers after survey/combination constraints",
+    "required": [
+      15,
+      12,
+      3
+    ],
+    "split": "train",
+    "subtopic": "memory.update",
+    "task_id": "6b762bcf2e27ad1ea0e2"
+  },
+  {
+    "available": [
+      9,
+      64,
+      160
+    ],
+    "difficulty": "Hard",
+    "instruction_type": "Problem-oriented",
+    "reason": "insufficient distinct eligible papers after survey/combination constraints",
+    "required": [
+      15,
+      12,
+      3
+    ],
+    "split": "train",
+    "subtopic": "planning.reflect",
+    "task_id": "c09a181757e24719c2c4"
+  },
+  {
+    "available": [
+      12,
+      64,
+      160
+    ],
+    "difficulty": "Hard",
+    "instruction_type": "Taxonomy",
+    "reason": "insufficient distinct eligible papers after survey/combination constraints",
+    "required": [
+      15,
+      12,
+      3
+    ],
+    "split": "train",
+    "subtopic": "planning.decompose",
+    "task_id": "0ef5ee0d2c9d7ed21f9d"
+  },
+  {
+    "available": [
+      3,
+      52,
+      160
+    ],
+    "difficulty": "Hard",
+    "instruction_type": "Comprehensive",
+    "reason": "insufficient distinct eligible papers after survey/combination constraints",
+    "required": [
+      15,
+      12,
+      3
+    ],
+    "split": "train",
+    "subtopic": "memory.long",
+    "task_id": "ece4ebb71f97cce611aa"
+  },
+  {
+    "available": [
+      4,
+      54,
+      160
+    ],
+    "difficulty": "Hard",
+    "instruction_type": "Taxonomy",
+    "reason": "insufficient distinct eligible papers after survey/combination constraints",
+    "required": [
+      15,
+      12,
+      3
+    ],
+    "split": "train",
+    "subtopic": "memory.short",
+    "task_id": "9d2f3c57a2716e647b13"
+  },
+  {
+    "available": [
+      3,
+      64,
+      160
+    ],
+    "difficulty": "Hard",
+    "instruction_type": "Comparison",
+    "reason": "insufficient distinct eligible papers after survey/combination constraints",
+    "required": [
+      15,
+      12,
+      3
+    ],
+    "split": "train",
+    "subtopic": "planning.replan",
+    "task_id": "51795d2ce59b8123050f"
+  },
+  {
+    "available": [
+      7,
+      64,
+      160
+    ],
+    "difficulty": "Hard",
+    "instruction_type": "Problem-oriented",
+    "reason": "insufficient distinct eligible papers after survey/combination constraints",
+    "required": [
+      15,
+      12,
+      3
+    ],
+    "split": "train",
+    "subtopic": "peft.prefix",
+    "task_id": "dcdc7715305165714d2a"
+  },
+  {
+    "available": [
+      2,
+      32,
+      160
+    ],
+    "difficulty": "Hard",
+    "instruction_type": "Problem-oriented",
+    "reason": "insufficient distinct eligible papers after survey/combination constraints",
+    "required": [
+      15,
+      12,
+      3
+    ],
+    "split": "train",
+    "subtopic": "memory.retrieve",
+    "task_id": "5b7865ddd1fb48762bbe"
+  },
+  {
+    "available": [
+      4,
+      64,
+      160
+    ],
+    "difficulty": "Hard",
+    "instruction_type": "Comparison",
+    "reason": "insufficient distinct eligible papers after survey/combination constraints",
+    "required": [
+      15,
+      12,
+      3
+    ],
+    "split": "train",
+    "subtopic": "tools.reliability",
+    "task_id": "d7e9c989208a10411b3e"
+  },
+  {
+    "available": [
+      3,
+      31,
+      160
+    ],
+    "difficulty": "Hard",
+    "instruction_type": "Problem-oriented",
+    "reason": "insufficient distinct eligible papers after survey/combination constraints",
+    "required": [
+      15,
+      12,
+      3
+    ],
+    "split": "train",
+    "subtopic": "memory.update",
+    "task_id": "c15b32a2d6d23bbce85e"
+  },
+  {
+    "available": [
+      12,
+      64,
+      160
+    ],
+    "difficulty": "Hard",
+    "instruction_type": "Comparison",
+    "reason": "insufficient distinct eligible papers after survey/combination constraints",
+    "required": [
+      15,
+      12,
+      3
+    ],
+    "split": "train",
+    "subtopic": "planning.decompose",
+    "task_id": "35cf38b712ea2cab5e01"
+  },
+  {
+    "available": [
+      4,
+      55,
+      160
+    ],
+    "difficulty": "Hard",
+    "instruction_type": "Overview",
+    "reason": "insufficient distinct eligible papers after survey/combination constraints",
+    "required": [
+      15,
+      12,
+      3
+    ],
+    "split": "train",
+    "subtopic": "memory.long",
+    "task_id": "946e4ca8372c372af251"
+  },
+  {
+    "available": [
+      2,
+      52,
+      160
+    ],
+    "difficulty": "Hard",
+    "instruction_type": "Comparison",
+    "reason": "insufficient distinct eligible papers after survey/combination constraints",
+    "required": [
+      15,
+      12,
+      3
+    ],
+    "split": "train",
+    "subtopic": "memory.short",
+    "task_id": "41e450b91cf2846d5f43"
+  },
+  {
+    "available": [
+      1,
+      64,
+      160
+    ],
+    "difficulty": "Hard",
+    "instruction_type": "Problem-oriented",
+    "reason": "insufficient distinct eligible papers after survey/combination constraints",
+    "required": [
+      15,
+      12,
+      3
+    ],
+    "split": "train",
+    "subtopic": "planning.replan",
+    "task_id": "9ba5299aebdfaafea0df"
+  },
+  {
+    "available": [
+      3,
+      54,
+      160
+    ],
+    "difficulty": "Hard",
+    "instruction_type": "Comprehensive",
+    "reason": "insufficient distinct eligible papers after survey/combination constraints",
+    "required": [
+      15,
+      12,
+      3
+    ],
+    "split": "train",
+    "subtopic": "memory.retrieve",
+    "task_id": "e2b7b432107717b42395"
+  },
+  {
+    "available": [
+      3,
+      64,
+      160
+    ],
+    "difficulty": "Hard",
+    "instruction_type": "Problem-oriented",
+    "reason": "insufficient distinct eligible papers after survey/combination constraints",
+    "required": [
+      15,
+      12,
+      3
+    ],
+    "split": "train",
+    "subtopic": "tools.reliability",
+    "task_id": "cf350a5cb0c77e529f26"
+  },
+  {
+    "available": [
+      6,
+      51,
+      160
+    ],
+    "difficulty": "Hard",
+    "instruction_type": "Comprehensive",
+    "reason": "insufficient distinct eligible papers after survey/combination constraints",
+    "required": [
+      15,
+      12,
+      3
+    ],
+    "split": "train",
+    "subtopic": "memory.update",
+    "task_id": "e5169854b625bdb97142"
+  },
+  {
+    "available": [
+      7,
+      64,
+      160
+    ],
+    "difficulty": "Hard",
+    "instruction_type": "Problem-oriented",
+    "reason": "insufficient distinct eligible papers after survey/combination constraints",
+    "required": [
+      15,
+      12,
+      3
+    ],
+    "split": "train",
+    "subtopic": "planning.decompose",
+    "task_id": "eb58753adc498705f656"
+  },
+  {
+    "available": [
+      4,
+      53,
+      160
+    ],
+    "difficulty": "Hard",
+    "instruction_type": "Taxonomy",
+    "reason": "insufficient distinct eligible papers after survey/combination constraints",
+    "required": [
+      15,
+      12,
+      3
+    ],
+    "split": "train",
+    "subtopic": "memory.long",
+    "task_id": "9246ef5c6f1f4abb1488"
+  },
+  {
+    "available": [
+      3,
+      31,
+      160
+    ],
+    "difficulty": "Hard",
+    "instruction_type": "Problem-oriented",
+    "reason": "insufficient distinct eligible papers after survey/combination constraints",
+    "required": [
+      15,
+      12,
+      3
+    ],
+    "split": "train",
+    "subtopic": "memory.short",
+    "task_id": "73f6393326c8f764bf35"
+  },
+  {
+    "available": [
+      3,
+      64,
+      160
+    ],
+    "difficulty": "Hard",
+    "instruction_type": "Comprehensive",
+    "reason": "insufficient distinct eligible papers after survey/combination constraints",
+    "required": [
+      15,
+      12,
+      3
+    ],
+    "split": "train",
+    "subtopic": "planning.replan",
+    "task_id": "498d989a722d11de52f1"
+  },
+  {
+    "available": [
+      11,
+      64,
+      160
+    ],
+    "difficulty": "Hard",
+    "instruction_type": "Problem-oriented",
+    "reason": "insufficient distinct eligible papers after survey/combination constraints",
+    "required": [
+      15,
+      12,
+      3
+    ],
+    "split": "train",
+    "subtopic": "planning.search",
+    "task_id": "a816aa1087b8683192fa"
+  },
+  {
+    "available": [
+      3,
+      58,
+      160
+    ],
+    "difficulty": "Hard",
+    "instruction_type": "Overview",
+    "reason": "insufficient distinct eligible papers after survey/combination constraints",
+    "required": [
+      15,
+      12,
+      3
+    ],
+    "split": "train",
+    "subtopic": "memory.retrieve",
+    "task_id": "5e752f6867588de39bc8"
+  },
+  {
+    "available": [
+      4,
+      64,
+      160
+    ],
+    "difficulty": "Hard",
+    "instruction_type": "Comprehensive",
+    "reason": "insufficient distinct eligible papers after survey/combination constraints",
+    "required": [
+      15,
+      12,
+      3
+    ],
+    "split": "train",
+    "subtopic": "tools.reliability",
+    "task_id": "9340112d3ce9b2b88af4"
+  },
+  {
+    "available": [
+      6,
+      55,
+      160
+    ],
+    "difficulty": "Hard",
+    "instruction_type": "Overview",
+    "reason": "insufficient distinct eligible papers after survey/combination constraints",
+    "required": [
+      15,
+      12,
+      3
+    ],
+    "split": "train",
+    "subtopic": "memory.update",
+    "task_id": "010b114818c6bddd1347"
+  },
+  {
+    "available": [
+      12,
+      64,
+      160
+    ],
+    "difficulty": "Hard",
+    "instruction_type": "Comprehensive",
+    "reason": "insufficient distinct eligible papers after survey/combination constraints",
+    "required": [
+      15,
+      12,
+      3
+    ],
+    "split": "train",
+    "subtopic": "planning.decompose",
+    "task_id": "de81d229767b2980183c"
+  },
+  {
+    "available": [
+      3,
+      50,
+      160
+    ],
+    "difficulty": "Hard",
+    "instruction_type": "Comparison",
+    "reason": "insufficient distinct eligible papers after survey/combination constraints",
+    "required": [
+      15,
+      12,
+      3
+    ],
+    "split": "train",
+    "subtopic": "memory.long",
+    "task_id": "8299afe965dec822034a"
+  },
+  {
+    "available": [
+      3,
+      53,
+      160
+    ],
+    "difficulty": "Hard",
+    "instruction_type": "Comprehensive",
+    "reason": "insufficient distinct eligible papers after survey/combination constraints",
+    "required": [
+      15,
+      12,
+      3
+    ],
+    "split": "train",
+    "subtopic": "memory.short",
+    "task_id": "dbd89466a349cecbfa10"
+  },
+  {
+    "available": [
+      4,
+      64,
+      160
+    ],
+    "difficulty": "Hard",
+    "instruction_type": "Overview",
+    "reason": "insufficient distinct eligible papers after survey/combination constraints",
+    "required": [
+      15,
+      12,
+      3
+    ],
+    "split": "train",
+    "subtopic": "planning.replan",
+    "task_id": "35320f7203957a13ef66"
+  },
+  {
+    "available": [
+      3,
+      56,
+      160
+    ],
+    "difficulty": "Hard",
+    "instruction_type": "Taxonomy",
+    "reason": "insufficient distinct eligible papers after survey/combination constraints",
+    "required": [
+      15,
+      12,
+      3
+    ],
+    "split": "train",
+    "subtopic": "memory.retrieve",
+    "task_id": "c4f4ea98bb33a6b7b151"
+  },
+  {
+    "available": [
+      4,
+      64,
+      160
+    ],
+    "difficulty": "Hard",
+    "instruction_type": "Overview",
+    "reason": "insufficient distinct eligible papers after survey/combination constraints",
+    "required": [
+      15,
+      12,
+      3
+    ],
+    "split": "train",
+    "subtopic": "tools.reliability",
+    "task_id": "4c348ea6b65f8e4b7101"
+  },
+  {
+    "available": [
+      6,
+      53,
+      160
+    ],
+    "difficulty": "Hard",
+    "instruction_type": "Taxonomy",
+    "reason": "insufficient distinct eligible papers after survey/combination constraints",
+    "required": [
+      15,
+      12,
+      3
+    ],
+    "split": "train",
+    "subtopic": "memory.update",
+    "task_id": "def1699eb0a5c7baa7a0"
+  }
+]

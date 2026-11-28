@@ -4,13 +4,20 @@ version = "0.1.0"
 description = "Instruction-conditioned arXiv review corpus"
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "matplotlib>=3.11.2",
     "numpy>=2,<3",
     "psutil>=6,<9",
+    "pyarrow>=26.0.1",
     "safetensors>=0.4",
-    "scikit-learn>=1.5,<2",
+    "scipy>=1.13",
     "torch>=2.5,<3",
     "transformers>=4.45,<5",
 ]
 
 [tool.uv]
 package = false
+
+[dependency-groups]
+dev = [
+    "ruff>=0.17.6",
+]

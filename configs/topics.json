@@ -1,5 +1,5 @@
 {
-  "version": "1.0",
+  "version": "1.1",
   "topics": [
     {
       "categories": [
@@ -983,7 +983,14 @@
         "llm agents",
         "language model agents",
         "agentic",
-        "language agent"
+        "language agent",
+        "language model agent",
+        "llm agent",
+        "LLM based agent",
+        "LLM powered agent",
+        "large language model",
+        "language model based planning",
+        "generative agent"
       ],
       "inclusion": "The abstract studies a method, evaluation or application of language agent planning.",
       "exclusion": "Exclude incidental mentions of language agent planning without a research contribution.",
@@ -1018,7 +1025,13 @@
           "aliases": [
             "subgoal",
             "task breakdown",
-            "decompose tasks"
+            "decompose tasks",
+            "subtasks",
+            "sub goals",
+            "subgoal planning",
+            "hierarchical planning",
+            "decomposing tasks",
+            "task decompositions"
           ],
           "inclusion": "Require abstract evidence about task decomposition in the context of language agent planning.",
           "exclusion": "Exclude uses of task decomposition outside language agent planning and mentions only in related work.",
@@ -1057,7 +1070,13 @@
           "aliases": [
             "tree search",
             "plan search",
-            "state space search"
+            "state space search",
+            "planning tree",
+            "planning with search",
+            "planning via search",
+            "tree of thoughts",
+            "lookahead search",
+            "heuristic search"
           ],
           "inclusion": "Require abstract evidence about planning search in the context of language agent planning.",
           "exclusion": "Exclude uses of planning search outside language agent planning and mentions only in related work.",
@@ -1096,7 +1115,18 @@
           "aliases": [
             "re planning",
             "plan revision",
-            "adaptive planning"
+            "adaptive planning",
+            "plan refinement",
+            "re plan",
+            "plan repair",
+            "closed loop planning",
+            "adjust plans",
+            "planning feedback",
+            "revise plans",
+            "plan adaptation",
+            "plan correction",
+            "update plans",
+            "planning and replanning"
           ],
           "inclusion": "Require abstract evidence about dynamic replanning in the context of language agent planning.",
           "exclusion": "Exclude uses of replanning outside language agent planning and mentions only in related work.",
@@ -1383,7 +1413,13 @@
         "tool calling",
         "tool augmented",
         "function calling",
-        "tool using"
+        "tool using",
+        "function calls",
+        "tool usage",
+        "tool invocation",
+        "external tool",
+        "tool integrated",
+        "tool agent"
       ],
       "inclusion": "The abstract studies a method, evaluation or application of agent tool use.",
       "exclusion": "Exclude incidental mentions of agent tool use without a research contribution.",
@@ -1535,7 +1571,19 @@
           "aliases": [
             "tool failure",
             "execution feedback",
-            "tool reliability"
+            "tool reliability",
+            "tool execution",
+            "tool feedback",
+            "tool use errors",
+            "error handling",
+            "error recovery",
+            "tool misuse",
+            "tool hallucination",
+            "invalid calls",
+            "tool accuracy",
+            "tool use reliability",
+            "function calling errors",
+            "tool use evaluation"
           ],
           "inclusion": "Require abstract evidence about tool reliability in the context of agent tool use.",
           "exclusion": "Exclude uses of tool errors outside agent tool use and mentions only in related work.",
@@ -1578,7 +1626,15 @@
         "language agents",
         "llm agents",
         "agentic memory",
-        "memory augmented agents"
+        "memory augmented agents",
+        "large language model",
+        "language model agent",
+        "LLM agent",
+        "agentic",
+        "generative agent",
+        "conversational agent",
+        "agent memory",
+        "memory augmented agent"
       ],
       "inclusion": "The abstract studies a method, evaluation or application of agent memory.",
       "exclusion": "Exclude incidental mentions of agent memory without a research contribution.",
@@ -1613,7 +1669,15 @@
           "aliases": [
             "short term memory",
             "context buffer",
-            "scratchpad"
+            "scratchpad",
+            "short term",
+            "working context",
+            "interaction history",
+            "in context memory",
+            "context management",
+            "trajectory history",
+            "conversation history",
+            "recent observations"
           ],
           "inclusion": "Require abstract evidence about working memory in the context of agent memory.",
           "exclusion": "Exclude uses of working memory outside agent memory and mentions only in related work.",
@@ -1651,7 +1715,14 @@
           ],
           "aliases": [
             "persistent memory",
-            "episodic memory"
+            "episodic memory",
+            "long term",
+            "long horizon memory",
+            "persistent memories",
+            "lifelong memory",
+            "cross session memory",
+            "longterm memory",
+            "long lasting memory"
           ],
           "inclusion": "Require abstract evidence about long-term memory in the context of agent memory.",
           "exclusion": "Exclude uses of long term memory outside agent memory and mentions only in related work.",
@@ -1690,7 +1761,17 @@
           "aliases": [
             "memory retrieval",
             "retrieving memories",
-            "episodic retrieval"
+            "episodic retrieval",
+            "retrieve memories",
+            "retrieval of memories",
+            "retrieve relevant memories",
+            "retrieval of past",
+            "past experiences",
+            "experience replay",
+            "retrieval of experience",
+            "retrieve relevant experiences",
+            "retrieve past",
+            "memory search"
           ],
           "inclusion": "Require abstract evidence about experience retrieval in the context of agent memory.",
           "exclusion": "Exclude uses of experience retrieval outside agent memory and mentions only in related work.",
@@ -1729,7 +1810,18 @@
           "aliases": [
             "memory consolidation",
             "memory editing",
-            "forgetting"
+            "forgetting",
+            "updating memory",
+            "memory updates",
+            "memory refinement",
+            "update memory",
+            "memory maintenance",
+            "memory evolution",
+            "memory formation",
+            "memory construction",
+            "memory writing",
+            "memory management",
+            "memory compression"
           ],
           "inclusion": "Require abstract evidence about memory updating in the context of agent memory.",
           "exclusion": "Exclude uses of memory update outside agent memory and mentions only in related work.",
@@ -2759,7 +2851,11 @@
       "aliases": [
         "parameter efficient tuning",
         "peft",
-        "low rank adaptation"
+        "low rank adaptation",
+        "parameter efficient",
+        "prefix tuning",
+        "adapter tuning",
+        "prompt tuning"
       ],
       "inclusion": "The abstract studies a method, evaluation or application of parameter-efficient fine-tuning.",
       "exclusion": "Exclude incidental mentions of parameter-efficient fine-tuning without a research contribution.",
@@ -2870,7 +2966,10 @@
           ],
           "aliases": [
             "continuous prefix",
-            "prefix vectors"
+            "prefix vectors",
+            "prefix tokens",
+            "prefix prompts",
+            "trainable prefix"
           ],
           "inclusion": "Require abstract evidence about prefix tuning in the context of parameter-efficient fine-tuning.",
           "exclusion": "Exclude uses of prefix tuning outside parameter-efficient fine-tuning and mentions only in related work.",

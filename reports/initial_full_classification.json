@@ -1,0 +1,21 @@
+{
+  "classified_pairs": 83205,
+  "embedding": {
+    "cached": 9058,
+    "device": "mps",
+    "encoded": 33045,
+    "model_version": "4a607a29570e83a7e52f2d9c7adcb9be37d9f1a3913f9f5c9f76934c7984a034"
+  },
+  "proposed": 29767,
+  "recall": {
+    "cpu_percent": 107.71543337688443,
+    "gpu": "not used (SQLite FTS5)",
+    "papers": 42003,
+    "papers_per_second": 8960.93272430653,
+    "peak_rss_mib": 296.4375,
+    "queries": 180,
+    "seconds": 4.6873468747362494,
+    "workers": 4
+  },
+  "seconds": 99.66618941631168
+}

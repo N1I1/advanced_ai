@@ -76,14 +76,27 @@ def create_tasks(cfg: dict, topics: list, pool: list, rows: list, folder: Path, 
         positive={pid:eligible[sid,kind][pid] for pid in pids if pid in eligible[sid,kind]}
         negatives={"hard":{},"easy":{}}
         neighbors=set(t["adjacent"])
+        # Prefer same-facet neighbors for the hard queue and diverse AI methods for the easy queue.
+        # Examine the full split if either queue has not reached its target capacity.
+        near=[]
+        distant=[]
         for pid in pids:
-            if pid in positive:
-                continue
+            if pid not in positive and alternatives.get((pid,kind)):
+                alts=alternatives[pid,kind]
+                target_queue=near if any(a.split(".")[0] in neighbors|{t["id"]} for a,_ in alts) else distant
+                target_queue.append(pid)
+        rng.shuffle(near)
+        rng.shuffle(distant)
+        scan=near[:160]+distant[:160]+near[160:]+distant[160:]
+        for pid in scan:
+            if min(map(len,negatives.values()))>=64:
+                break
             for alt in alternatives[pid,kind]:
                 verdict=negative(papers[pid],indexed[sid].get(pid),t,s,kind,alt,neighbors)
                 if verdict:
                     bucket,grade,quote=verdict
-                    negatives[bucket][pid]=dict(grade=grade,evidence=quote,alternative=alt[0])
+                    if len(negatives[bucket])<160:
+                        negatives[bucket][pid]=dict(grade=grade,evidence=quote,alternative=alt[0])
                     break
         needed=cfg["difficulty"][diff]
         capacity=[len(positive),len(negatives["hard"]),len(negatives["easy"])]

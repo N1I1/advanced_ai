@@ -35,7 +35,7 @@ def recall(cfg: dict, topics: list[dict], workers: int, cache: bool = True) -> t
     queries = jobs(topics)
     cap = cfg["recall_per_subtopic"]
     weights = cfg["bm25_column_weights"]
-    stamp = digest([read(root/"ingestion.json")["signature"],queries,cap,weights,file_hash(Path(__file__))])
+    stamp = digest([read(root/"ingestion.json")["signature"],queries,cap,cfg.get("recall_expanded_topics"),cfg.get("recall_limit_extended"),weights,file_hash(Path(__file__))])
     folder = root/"cache"/"recall"/stamp
     def execute(job):
         sid,source,q,years = job
@@ -48,7 +48,7 @@ def recall(cfg: dict, topics: list[dict], workers: int, cache: bool = True) -> t
                 SELECT p.paper_id,-bm25(search,?,?) AS score
                 FROM search JOIN papers p ON p.rowid=search.rowid
                 WHERE search MATCH ? AND p.year BETWEEN ? AND ?
-                ORDER BY score DESC,p.paper_id LIMIT ?""",(*weights,q,*years,cap)).fetchall()
+                ORDER BY score DESC,p.paper_id LIMIT ?""",(*weights,q,*years,cfg["recall_limit_extended"] if sid.split(".")[0] in cfg.get("recall_expanded_topics",[]) else cap)).fetchall()
         finally:
             conn.close()
         if cache:

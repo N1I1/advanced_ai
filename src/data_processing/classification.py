@@ -37,6 +37,8 @@ def classify(cfg: dict, topics: list[dict], folder: Path, workers: int) -> tuple
     cosine=np.stack([vectors[k] for k in keys]) @ np.stack([vectors["query:"+n["id"]] for n in nodes]).T
     columns={n["id"]:i for i,n in enumerate(nodes)}
     positions={k:i for i,k in enumerate(keys)}
+    from .parallel import lexical_jobs,score
+    lexical={(pid,sid):(a,f,h) for pid,sid,a,f,h in score(lexical_jobs(topics,recalled,papers),cfg["workers"])}
     results=[]
     for t in topics:
         tid=t["id"]
@@ -51,20 +53,18 @@ def classify(cfg: dict, topics: list[dict], folder: Path, workers: int) -> tuple
             p=papers[pid]
             if not t["years"][0]<=p["year"]<=t["years"][1] and not p["classic_exception_reason"]:
                 continue
-            content=texts[pid]
-            anchors=hits(content,t)
             for s in t["subtopics"]:
                 sid=s["id"]
                 if not s["years"][0]<=p["year"]<=s["years"][1] and not p["classic_exception_reason"]:
                     continue
                 legs=contextual[sid]
                 sources=[leg for leg,entries in legs.items() if pid in entries]
-                evidence=hits(content,s)
+                anchors,evidence,title_hit=lexical[pid,sid]
                 if not sources and not evidence and pid not in parent:
                     continue
                 sub_cos=float(cosine[positions[pid],columns[sid]])
                 top_cos=float(cosine[positions[pid],columns[tid]])
-                lex= min(3,len(evidence))+int(bool(hits(p["title"],s)))+int(bool(anchors))
+                lex= min(3,len(evidence))+int(title_hit)+int(bool(anchors))
                 bm=legs["bm25"].get(pid,0.)
                 status="proposed" if anchors and evidence else "uncertain"
                 results.append(dict(paper_id=pid,topic_id=tid,subtopic_id=sid,
