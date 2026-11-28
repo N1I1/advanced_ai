@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "retrieval_difficulty": {
+      "enum": [
+        "Easy",
+        "Medium",
+        "Hard"
+      ]
+    },
+    "positive_paper_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "hard_negative_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "easy_negative_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true
+    },
+    "relevance_labels": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 3
+      }
+    },
+    "relevance_label_sources": {
+      "type": "object",
+      "additionalProperties": {
+        "const": "automatic_abstract_rule"
+      }
+    },
+    "reference_key_points": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "paper_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "abstract_quote": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "paper_id",
+          "abstract_quote"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "annotation_confidence": {
+      "const": "provisional"
+    },
+    "evaluation_rubric": {
+      "type": "object",
+      "properties": {
+        "evidence": {
+          "type": "string",
+          "minLength": 1
+        },
+        "coverage": {
+          "type": "string",
+          "minLength": 1
+        },
+        "synthesis": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "evidence",
+        "coverage",
+        "synthesis"
+      ],
+      "additionalProperties": false
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "grade": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "grade",
+          "evidence"
+        ],
+        "additionalProperties": true
+      }
+    },
+    "rule_version": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "required": [
+    "task_id",
+    "retrieval_difficulty",
+    "positive_paper_ids",
+    "hard_negative_ids",
+    "easy_negative_ids",
+    "relevance_labels",
+    "relevance_label_sources",
+    "reference_key_points",
+    "annotation_confidence",
+    "evaluation_rubric",
+    "evidence",
+    "rule_version"
+  ],
+  "additionalProperties": false
+}

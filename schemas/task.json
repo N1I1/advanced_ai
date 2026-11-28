@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "topic_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "subtopic_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "instruction": {
+      "type": "string",
+      "minLength": 1
+    },
+    "budget_source": {
+      "type": "string",
+      "minLength": 1
+    },
+    "instruction_type": {
+      "enum": [
+        "Overview",
+        "Taxonomy",
+        "Comparison",
+        "Problem-oriented",
+        "Comprehensive"
+      ]
+    },
+    "focus_points": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "research_questions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "candidate_paper_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "uniqueItems": true,
+      "minItems": 30,
+      "maxItems": 30
+    },
+    "requirements": {
+      "type": "object",
+      "properties": {
+        "language": {
+          "const": "zh"
+        },
+        "target_length": {
+          "const": 2000
+        },
+        "min_citations": {
+          "const": 10
+        },
+        "max_selected_papers": {
+          "const": 15
+        },
+        "summary_group_size": {
+          "const": 5
+        },
+        "require_comparison": {
+          "type": "boolean"
+        },
+        "require_limitations": {
+          "type": "boolean"
+        },
+        "require_evidence": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "language",
+        "target_length",
+        "min_citations",
+        "max_selected_papers",
+        "summary_group_size",
+        "require_comparison",
+        "require_limitations",
+        "require_evidence"
+      ],
+      "additionalProperties": false
+    },
+    "token_budget": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1
+    },
+    "budget_level": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "candidate_input_token_estimate": {
+      "type": "integer",
+      "minimum": 1
+    }
+  },
+  "required": [
+    "task_id",
+    "topic_id",
+    "subtopic_id",
+    "instruction",
+    "budget_source",
+    "instruction_type",
+    "focus_points",
+    "research_questions",
+    "candidate_paper_ids",
+    "requirements",
+    "token_budget",
+    "budget_level",
+    "candidate_input_token_estimate"
+  ],
+  "additionalProperties": false
+}

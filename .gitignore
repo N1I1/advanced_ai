@@ -21,3 +21,14 @@ __pycache__/
 *.safetensors
 *.tmp
 .DS_Store
+*.gguf
+*.pth
+*.onnx
+*.ckpt
+*.log
+*.part
+*.partial
+*.pkl
+*.egg-info/
+build/
+dist/

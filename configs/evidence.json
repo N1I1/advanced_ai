@@ -14,7 +14,7 @@
     "collaboration.conflict": "conflict|collision|negotiat|disagree|deconflict|competing|dispute",
     "collaboration.roles": "role|speciali[sz]|division of labo",
     "collaboration.allocation": "task|assignment|allocate.{0,40}agents|allocating.{0,40}agents",
-    "tools.reliability": "error|fail|reliab|robust|mistake|incorrect|accuracy|evaluat"
+    "tools.reliability": "(?=.*(?:tool|function.call|API))(?=.*(?:error|fail|reliab|robust|mistake|incorrect|accuracy|success rate|benchmark|evaluat))"
   },
   "ambiguity_guards": {
     "rag.retrieval": "rephras|retriev(er|al model)|query (transform|expan|reform)|document select|search (strateg|method)|dense search",

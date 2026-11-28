@@ -1,0 +1,110 @@
+[
+  {
+    "available": [
+      13,
+      64,
+      160
+    ],
+    "difficulty": "Hard",
+    "instruction_type": "Taxonomy",
+    "reason": "insufficient distinct eligible papers after survey/combination constraints",
+    "required": [
+      15,
+      12,
+      3
+    ],
+    "split": "train",
+    "subtopic": "tools.reliability",
+    "task_id": "342b5b7bd6254bc125d9"
+  },
+  {
+    "available": [
+      12,
+      146,
+      64
+    ],
+    "difficulty": "Hard",
+    "instruction_type": "Problem-oriented",
+    "reason": "insufficient distinct eligible papers after survey/combination constraints",
+    "required": [
+      15,
+      12,
+      3
+    ],
+    "split": "train",
+    "subtopic": "memory.retrieve",
+    "task_id": "5b7865ddd1fb48762bbe"
+  },
+  {
+    "available": [
+      13,
+      64,
+      160
+    ],
+    "difficulty": "Hard",
+    "instruction_type": "Comparison",
+    "reason": "insufficient distinct eligible papers after survey/combination constraints",
+    "required": [
+      15,
+      12,
+      3
+    ],
+    "split": "train",
+    "subtopic": "tools.reliability",
+    "task_id": "d7e9c989208a10411b3e"
+  },
+  {
+    "available": [
+      9,
+      64,
+      160
+    ],
+    "difficulty": "Hard",
+    "instruction_type": "Problem-oriented",
+    "reason": "insufficient distinct eligible papers after survey/combination constraints",
+    "required": [
+      15,
+      12,
+      3
+    ],
+    "split": "train",
+    "subtopic": "tools.reliability",
+    "task_id": "cf350a5cb0c77e529f26"
+  },
+  {
+    "available": [
+      14,
+      64,
+      160
+    ],
+    "difficulty": "Hard",
+    "instruction_type": "Comprehensive",
+    "reason": "insufficient distinct eligible papers after survey/combination constraints",
+    "required": [
+      15,
+      12,
+      3
+    ],
+    "split": "train",
+    "subtopic": "tools.reliability",
+    "task_id": "9340112d3ce9b2b88af4"
+  },
+  {
+    "available": [
+      14,
+      64,
+      160
+    ],
+    "difficulty": "Hard",
+    "instruction_type": "Overview",
+    "reason": "insufficient distinct eligible papers after survey/combination constraints",
+    "required": [
+      15,
+      12,
+      3
+    ],
+    "split": "train",
+    "subtopic": "tools.reliability",
+    "task_id": "4c348ea6b65f8e4b7101"
+  }
+]

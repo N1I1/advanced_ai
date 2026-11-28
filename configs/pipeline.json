@@ -96,5 +96,15 @@
     "tools",
     "peft"
   ],
-  "recall_workers": 4
+  "recall_workers": 4,
+  "rank_weights": {
+    "facet_cosine": 0.48,
+    "topic_cosine": 0.18,
+    "keyword": 0.2,
+    "bm25": 0.14
+  },
+  "max_task_jaccard": 0.85,
+  "bias_warning_smd": 0.25,
+  "report_directory": "reports",
+  "taxonomy": "configs/topics.json"
 }

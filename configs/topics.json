@@ -1,5 +1,5 @@
 {
-  "version": "1.1",
+  "version": "1.2",
   "topics": [
     {
       "categories": [
@@ -1419,7 +1419,12 @@
         "tool invocation",
         "external tool",
         "tool integrated",
-        "tool agent"
+        "tool agent",
+        "tool call",
+        "tool calls",
+        "API calling",
+        "tool augmented LLM",
+        "external APIs"
       ],
       "inclusion": "The abstract studies a method, evaluation or application of agent tool use.",
       "exclusion": "Exclude incidental mentions of agent tool use without a research contribution.",
@@ -1583,7 +1588,22 @@
             "tool accuracy",
             "tool use reliability",
             "function calling errors",
-            "tool use evaluation"
+            "tool use evaluation",
+            "success rate",
+            "tool calling errors",
+            "reliability",
+            "robustness",
+            "incorrect",
+            "tool use benchmark",
+            "tool calling benchmark",
+            "execution accuracy",
+            "error detection",
+            "error correction",
+            "tool call success",
+            "argument errors",
+            "faulty tools",
+            "tool evaluation",
+            "robust tool"
           ],
           "inclusion": "Require abstract evidence about tool reliability in the context of agent tool use.",
           "exclusion": "Exclude uses of tool errors outside agent tool use and mentions only in related work.",
@@ -1771,7 +1791,20 @@
             "retrieval of experience",
             "retrieve relevant experiences",
             "retrieve past",
-            "memory search"
+            "memory search",
+            "retrieve experiences",
+            "past trajectories",
+            "retrieving relevant memories",
+            "retrieving relevant experiences",
+            "retrieve relevant",
+            "retrieve previous",
+            "experience bank",
+            "experience library",
+            "experience buffer",
+            "historical trajectories",
+            "relevant experiences",
+            "experiential knowledge",
+            "retrieved memories"
           ],
           "inclusion": "Require abstract evidence about experience retrieval in the context of agent memory.",
           "exclusion": "Exclude uses of experience retrieval outside agent memory and mentions only in related work.",

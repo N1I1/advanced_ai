@@ -1,0 +1,38 @@
+[
+  {
+    "available": [
+      14,
+      98,
+      64
+    ],
+    "difficulty": "Hard",
+    "instruction_type": "Problem-oriented",
+    "reason": "insufficient distinct eligible papers after survey/combination constraints",
+    "required": [
+      15,
+      12,
+      3
+    ],
+    "split": "train",
+    "subtopic": "planning.replan",
+    "task_id": "9ba5299aebdfaafea0df"
+  },
+  {
+    "available": [
+      14,
+      64,
+      160
+    ],
+    "difficulty": "Hard",
+    "instruction_type": "Problem-oriented",
+    "reason": "insufficient distinct eligible papers after survey/combination constraints",
+    "required": [
+      15,
+      12,
+      3
+    ],
+    "split": "train",
+    "subtopic": "marl.communicate",
+    "task_id": "fe42aa28dcb6ec85ae91"
+  }
+]
