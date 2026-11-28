@@ -61,3 +61,9 @@ uv run python -m unittest discover -s tests
 第一次全量尝试缺 38 个任务，主要涉及 Agent 记忆、规划及工具调用。检查摘要后补充真实用词、扩展相关召回，再依据固定论文池中的稀少证据调整分层，保留全部难度配额。第一轮、扩展轮和定向召回的失败原因均已保存。[初次缺口](reports/initial_full_shortages.json) · [扩展后缺口](reports/expanded_shortages.json) · [定向召回后缺口](reports/targeted_shortages.json)
 
 本次使用本地压缩包成员时间标记快照日期。历史 v1 摘要不可从当前元数据恢复。2026 年论文独立保存，开展严格时间实验还需核对后续修改及跨时间近重复。跨 Topic／Subtopic 的泛化实验也需要另建划分。当前交付的常规实验条件是同主题、未见论文。
+
+## 多智能体综述与 DQN
+
+运行系统读取正式英文任务，支持 All-Weak、All-Strong 和真实环境 DQN。四类 Agent 共用版本化黑板，输出带原摘要依据的中间产物和英文综述。DQN 支持 Apple MPS、CUDA 和 CPU，真实 API 消耗与本地更新耗时单独记录。
+
+[系统架构、uv 命令、配置优先级和断点恢复](reports/workflow-design.md)
