@@ -29,3 +29,9 @@ uv run --locked python -m src.review_system.runner --scheduler dqn --split train
 ```sh
 uv run python -m scripts.watch_full_training runs/full-train-epoch-01
 ```
+
+## 已核实的写作反馈缺失
+
+第五个正式任务的三次写作分别产生 1,070、1,174 和 1,771 词的正文。第 16 步写作时，上游总结已更新，上一版综述失效。轨迹显示写作 Agent 收到了 1,174 词的旧稿，checks 却为空。末版超出上限 121 词，返工次数已耗尽，真实终止原因是 no_legal_action。
+
+提交 `54858a5` 为写作上下文重新计算旧稿的机械检查，并按当前有效证据检查其引用。旧稿的历史校验仍然失效。使用原第 16 步输入重放，测得正文为 1,174 词，距离最低要求还差 176 词。此项修复的效果需要从后续实际任务观察，第五个任务原有结果完整保留。运行目录的 draft-feedback-incident.json、maintenance-handoff.json 和 Manifest 的 code_revisions 分别记录复核证据、切换点和代码版本区间。
