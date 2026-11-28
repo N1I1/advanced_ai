@@ -1,0 +1,331 @@
+{
+  "reviewer": "Codex (assistant qualitative spot check; not human gold)",
+  "scope": "binary core vs non-core; inspected titles and abstract excerpts, full abstracts for disputed cases; does not validate individual 0/1 or 2/3 grades",
+  "sample_seed": 43,
+  "judgments": [
+    {
+      "task_id": "a6927873bd2cc5dc0e42",
+      "paper_id": "2305.17653",
+      "subtopic_id": "collaboration.allocation",
+      "group": "easy",
+      "title": "Prompt-Guided Retrieval Augmentation for Non-Knowledge-Intensive Tasks",
+      "decision": "consistent",
+      "note": null
+    },
+    {
+      "task_id": "501b4a730122ff89b15c",
+      "paper_id": "1912.06880",
+      "subtopic_id": "collaboration.allocation",
+      "group": "hard",
+      "title": "Spatial Influence-aware Reinforcement Learning for Intelligent Transportation System",
+      "decision": "consistent",
+      "note": null
+    },
+    {
+      "task_id": "a6927873bd2cc5dc0e42",
+      "paper_id": "2203.07605",
+      "subtopic_id": "collaboration.allocation",
+      "group": "positive",
+      "title": "Online Task Assignment Problems with Reusable Resources",
+      "decision": "consistent",
+      "note": null
+    },
+    {
+      "task_id": "ee3c39d18345e70f9069",
+      "paper_id": "2010.14087",
+      "subtopic_id": "collaboration.communication",
+      "group": "easy",
+      "title": "Hamilton-Jacobi Deep Q-Learning for Deterministic Continuous-Time Systems with Lipschitz Continuous Controls",
+      "decision": "consistent",
+      "note": null
+    },
+    {
+      "task_id": "7d75b3a674e78ac50991",
+      "paper_id": "1907.10360",
+      "subtopic_id": "collaboration.communication",
+      "group": "hard",
+      "title": "An Optimal Algorithm to Solve the Combined Task Allocation and Path Finding Problem",
+      "decision": "consistent",
+      "note": null
+    },
+    {
+      "task_id": "da869c826296c52d8024",
+      "paper_id": "2002.06684",
+      "subtopic_id": "collaboration.communication",
+      "group": "positive",
+      "title": "R-MADDPG for Partially Observable Environments and Limited Communication",
+      "decision": "consistent",
+      "note": null
+    },
+    {
+      "task_id": "a9ab0327f1decc58e6c4",
+      "paper_id": "2303.11634",
+      "subtopic_id": "collaboration.conflict",
+      "group": "easy",
+      "title": "Deep Q-Network Based Decision Making for Autonomous Driving",
+      "decision": "consistent",
+      "note": null
+    },
+    {
+      "task_id": "c7b4d65a9d63d5a67af7",
+      "paper_id": "2501.15695",
+      "subtopic_id": "collaboration.conflict",
+      "group": "hard",
+      "title": "Contextual Knowledge Sharing in Multi-Agent Reinforcement Learning with Decentralized Communication and Coordination",
+      "decision": "consistent",
+      "note": null
+    },
+    {
+      "task_id": "a9ab0327f1decc58e6c4",
+      "paper_id": "2107.00032",
+      "subtopic_id": "collaboration.conflict",
+      "group": "positive",
+      "title": "Agree to Disagree: Subjective Fairness in Privacy-Restricted Decentralised Conflict Resolution",
+      "decision": "consistent",
+      "note": null
+    },
+    {
+      "task_id": "915fe6b995b17f5473eb",
+      "paper_id": "2305.15249",
+      "subtopic_id": "collaboration.roles",
+      "group": "easy",
+      "title": "Decision-Aware Actor-Critic with Function Approximation and Theoretical Guarantees",
+      "decision": "consistent",
+      "note": null
+    },
+    {
+      "task_id": "6f610f9300199693084d",
+      "paper_id": "2512.18604",
+      "subtopic_id": "collaboration.roles",
+      "group": "hard",
+      "title": "Trajectory Planning for UAV-Based Smart Farming Using Imitation-Based Triple Deep Q-Learning",
+      "decision": "consistent",
+      "note": null
+    },
+    {
+      "task_id": "da158fbef03f69a0a489",
+      "paper_id": "2507.21694",
+      "subtopic_id": "collaboration.roles",
+      "group": "positive",
+      "title": "A Multi-Agent Generative AI Framework for IC Module-Level Verification Automation",
+      "decision": "consistent",
+      "note": null
+    },
+    {
+      "task_id": "00005b08340ff4adaff6",
+      "paper_id": "2508.06915",
+      "subtopic_id": "drl.explore",
+      "group": "easy",
+      "title": "QuiZSF: A Retrieval-Augmented Framework for Zero-Shot Time Series Forecasting",
+      "decision": "consistent",
+      "note": null
+    },
+    {
+      "task_id": "9be54ebb0e0663f26bbc",
+      "paper_id": "1907.06884",
+      "subtopic_id": "drl.explore",
+      "group": "hard",
+      "title": "Deep Reinforcement Learning Based Robot Arm Manipulation with Efficient Training Data through Simulation",
+      "decision": "consistent",
+      "note": null
+    },
+    {
+      "task_id": "00005b08340ff4adaff6",
+      "paper_id": "2509.23750",
+      "subtopic_id": "drl.explore",
+      "group": "positive",
+      "title": "An Investigation of Batch Normalization in Off-Policy Actor-Critic Algorithms",
+      "decision": "abstain",
+      "note": "探索仅作为批归一化的次要效果，未阐明探索机制。"
+    },
+    {
+      "task_id": "cdf090e2b3169731847c",
+      "paper_id": "2510.14592",
+      "subtopic_id": "drl.gradient",
+      "group": "easy",
+      "title": "Multimodal RAG for Unstructured Data:Leveraging Modality-Aware Knowledge Graphs with Hybrid Retrieval",
+      "decision": "consistent",
+      "note": null
+    },
+    {
+      "task_id": "16e38438821c699e459e",
+      "paper_id": "2401.15872",
+      "subtopic_id": "drl.gradient",
+      "group": "hard",
+      "title": "A Deep Q-Network Based on Radial Basis Functions for Multi-Echelon Inventory Management",
+      "decision": "consistent",
+      "note": null
+    },
+    {
+      "task_id": "16e38438821c699e459e",
+      "paper_id": "2402.09078",
+      "subtopic_id": "drl.gradient",
+      "group": "positive",
+      "title": "Exploiting Estimation Bias in Clipped Double Q-Learning for Continous Control Reinforcement Learning Tasks",
+      "decision": "abstain",
+      "note": "主要贡献是估计偏差控制，作为策略梯度证据有歧义。"
+    },
+    {
+      "task_id": "b8475cdef13895427562",
+      "paper_id": "2404.00143",
+      "subtopic_id": "drl.replay",
+      "group": "easy",
+      "title": "Accelerating Search-Based Planning for Multi-Robot Manipulation by Leveraging Online-Generated Experiences",
+      "decision": "consistent",
+      "note": null
+    },
+    {
+      "task_id": "d3744334d92bf27a7f7e",
+      "paper_id": "2006.08505",
+      "subtopic_id": "drl.replay",
+      "group": "hard",
+      "title": "Diversity Policy Gradient for Sample Efficient Quality-Diversity Optimization",
+      "decision": "consistent",
+      "note": null
+    },
+    {
+      "task_id": "d3744334d92bf27a7f7e",
+      "paper_id": "1704.04651",
+      "subtopic_id": "drl.replay",
+      "group": "positive",
+      "title": "The Reactor: A fast and sample-efficient Actor-Critic agent for Reinforcement Learning",
+      "decision": "consistent",
+      "note": null
+    },
+    {
+      "task_id": "8995e9d9466489bdd0c5",
+      "paper_id": "2104.03783",
+      "subtopic_id": "drl.value",
+      "group": "easy",
+      "title": "A Scalable Distributed Collision Avoidance Scheme for Multi-agent UAV systems",
+      "decision": "consistent",
+      "note": null
+    },
+    {
+      "task_id": "9ab9293ba98680a8b99b",
+      "paper_id": "2103.02886",
+      "subtopic_id": "drl.value",
+      "group": "hard",
+      "title": "Improving Computational Efficiency in Visual Reinforcement Learning via Stored Embeddings",
+      "decision": "consistent",
+      "note": null
+    },
+    {
+      "task_id": "9ab9293ba98680a8b99b",
+      "paper_id": "1712.07893",
+      "subtopic_id": "drl.value",
+      "group": "positive",
+      "title": "A Deep Policy Inference Q-Network for Multi-Agent Systems",
+      "decision": "consistent",
+      "note": null
+    },
+    {
+      "task_id": "f55da0e88d7b272b46bf",
+      "paper_id": "2506.19209",
+      "subtopic_id": "rag.fusion",
+      "group": "easy",
+      "title": "Augmenting Multi-Agent Communication with State Delta Trajectory",
+      "decision": "consistent",
+      "note": null
+    },
+    {
+      "task_id": "b786bbc205ec9372dda5",
+      "paper_id": "2411.19443",
+      "subtopic_id": "rag.fusion",
+      "group": "hard",
+      "title": "Auto-RAG: Autonomous Retrieval-Augmented Generation for Large Language Models",
+      "decision": "consistent",
+      "note": null
+    },
+    {
+      "task_id": "3f29767aa3854e0a83bb",
+      "paper_id": "2508.00579",
+      "subtopic_id": "rag.fusion",
+      "group": "positive",
+      "title": "MHier-RAG: Multi-Modal RAG for Visual-Rich Document Question-Answering via Hierarchical and Multi-Granularity Reasoning",
+      "decision": "consistent",
+      "note": null
+    },
+    {
+      "task_id": "9907f5990c51fc4efb38",
+      "paper_id": "2509.25550",
+      "subtopic_id": "rag.iterative",
+      "group": "easy",
+      "title": "Unifying Agent Interaction and World Information for Multi-agent Coordination",
+      "decision": "consistent",
+      "note": null
+    },
+    {
+      "task_id": "38ae94ca8222b354ff3e",
+      "paper_id": "2510.17354",
+      "subtopic_id": "rag.iterative",
+      "group": "hard",
+      "title": "Towards Mixed-Modal Retrieval for Universal Retrieval-Augmented Generation",
+      "decision": "consistent",
+      "note": null
+    },
+    {
+      "task_id": "38ae94ca8222b354ff3e",
+      "paper_id": "2408.00727",
+      "subtopic_id": "rag.iterative",
+      "group": "positive",
+      "title": "Improving Retrieval-Augmented Generation in Medicine with Iterative Follow-up Questions",
+      "decision": "consistent",
+      "note": null
+    },
+    {
+      "task_id": "81d4a3c8e40176e61f0a",
+      "paper_id": "2512.00047",
+      "subtopic_id": "rag.rerank",
+      "group": "easy",
+      "title": "Emergent Convergence in Multi-Agent LLM Annotation",
+      "decision": "consistent",
+      "note": null
+    },
+    {
+      "task_id": "81d4a3c8e40176e61f0a",
+      "paper_id": "2508.11386",
+      "subtopic_id": "rag.rerank",
+      "group": "hard",
+      "title": "Retrieval-augmented reasoning with lean language models",
+      "decision": "consistent",
+      "note": null
+    },
+    {
+      "task_id": "d7e8eccbb223dedd4022",
+      "paper_id": "2410.20056",
+      "subtopic_id": "rag.rerank",
+      "group": "positive",
+      "title": "Multi-Field Adaptive Retrieval",
+      "decision": "abstain",
+      "note": "论文评价初次检索的排序质量，缺少召回后的重排阶段。"
+    },
+    {
+      "task_id": "bcac93a0ffe32cddcc7d",
+      "paper_id": "2511.17332",
+      "subtopic_id": "rag.retrieval",
+      "group": "easy",
+      "title": "Agentifying Agentic AI",
+      "decision": "consistent",
+      "note": null
+    },
+    {
+      "task_id": "0985672bca8657ddb156",
+      "paper_id": "2504.15909",
+      "subtopic_id": "rag.retrieval",
+      "group": "hard",
+      "title": "Synergizing RAG and Reasoning: A Systematic Review",
+      "decision": "consistent",
+      "note": null
+    },
+    {
+      "task_id": "0985672bca8657ddb156",
+      "paper_id": "2506.19512",
+      "subtopic_id": "rag.retrieval",
+      "group": "positive",
+      "title": "heiDS at ArchEHR-QA 2025: From Fixed-k to Query-dependent-k for Retrieval Augmented Generation",
+      "decision": "consistent",
+      "note": null
+    }
+  ]
+}

@@ -7,7 +7,11 @@ from .classification import pattern
 from .common import read
 
 FORMATS=read(Path("configs/instructions.json"))
+RULES=read(Path("configs/evidence.json"))
 SOURCE="automatic_abstract_rule"
+
+def scope_match(rule: str, text: str) -> bool:
+    return bool(re.search(rule,text,re.I))
 BACKGROUND=re.compile(r"\b(previous|prior|existing|recent) (?:studies|works?|methods?)\b",re.I)
 ACTION=re.compile(r"\b(we|our|propos\w*|introduc\w*|present\w*|approach|algorithm|framework|method|evaluat\w*|analy[sz]\w*|demonstrat\w*|investigat\w*|study|show\w*|design\w*|develop\w*)\b",re.I)
 
@@ -23,17 +27,24 @@ def cue_patterns(kind: str):
 
 def evidence(paper: dict, row: dict) -> dict:
     """Find verbatim evidence of a facet and the paper's own contribution."""
+    if row.get("subtopic_id","")+"/"+paper.get("paper_id","") in RULES.get("abstain_pairs",[]):
+        return {}
     if row["confidence"]!="proposed":
         return {}
     abstract=paper["abstract"]
     parts=sentences(abstract)
     focus=row["facet_hits"]
     anchor=row["anchor_hits"]
-    subject=re.compile(r"\b(deep|neural|dqn|ddpg|actor[ -]critic|policy gradient|proximal policy|soft actor)\b",re.I)
-    if row["topic_id"]=="drl" and not subject.search(paper["title"]+" "+abstract):
+    full=paper["title"]+" "+abstract
+    context=RULES["topic_context"].get(row["topic_id"])
+    if context and not scope_match(r"\b(?:"+context+r")",full):
+        return {}
+    boundary=RULES["facet_evidence"].get(row.get("subtopic_id"))
+    exclude=RULES.get("facet_exclusions",{}).get(row.get("subtopic_id"))
+    if exclude and scope_match(exclude,full):
         return {}
     title_hit=supports(paper["title"],focus)
-    scoped=[s for s in parts if supports(s,focus)]
+    scoped=[s for s in parts if supports(s,focus) and (not boundary or scope_match(boundary,s+" "+paper["title"]))]
     own=[s for s in parts if ACTION.search(s) and not BACKGROUND.search(s)]
     direct=[s for s in scoped if s in own]
     if not own or not scoped or not (direct or title_hit):
@@ -53,14 +64,19 @@ def evidence(paper: dict, row: dict) -> dict:
 def negative(paper: dict, target, topic, facet, kind: str, alternative: tuple[str,dict], adjacent_topics: set) -> tuple[str,int,str] | None:
     """Require a competing research contribution and abstain on ambiguous target mentions."""
     alt_id,other=alternative
+    if facet["id"]+"/"+paper["paper_id"] in RULES.get("abstain_pairs",[]):
+        return None
     if target and target.get("facet_hits") and target.get("anchor_hits"):
         return None
     words=paper["title"]+" "+paper["abstract"]
     if supports(words,facet["keywords"]+facet["aliases"]):
         return None
+    guard=RULES["ambiguity_guards"].get(facet["id"])
+    if guard and scope_match(guard,words):
+        return None
     in_topic=supports(words,topic["keywords"]+topic["aliases"])
     alt_parent=alt_id.split(".")[0]
-    if in_topic or alt_parent in adjacent_topics:
+    if in_topic or (alt_parent in adjacent_topics and target and target["recall_sources"]):
         return "hard",1 if in_topic else 0,other["evidence"]
     return "easy",0,other["evidence"]
 

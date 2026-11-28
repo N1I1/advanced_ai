@@ -1,0 +1,39 @@
+{
+  "topic_context": {
+    "drl": "deep|neural|DQN|DDPG|proximal policy optimization|soft actor.critic|PPO|SAC",
+    "reasoning": "language model|LLM|language reasoning",
+    "alignment": "language model|LLM|language generation|instruction.tun",
+    "context": "language model|transformer|attention|sequence model",
+    "tools": "language model|LLM|agent",
+    "memory": "language model|LLM|language agent",
+    "planning": "language model|LLM|language agent"
+  },
+  "facet_evidence": {
+    "rag.iterative": "iterativ.{0,50}retriev|retriev.{0,50}iterativ|multi.hop retriev|multi.step retriev|retriev.{0,45}(multiple|additional|next|successive) (steps|rounds|passages)|iterative RAG",
+    "rag.fusion": "integrat(e|es|ing|ion)|fusion|fus(e|es|ing) |incorporat(e|es|ing)|condition(ed|ing) on|aggregat(e|es|ing)|combin(e|es|ing)|synthesi[sz]|inject",
+    "collaboration.conflict": "conflict|collision|negotiat|disagree|deconflict|competing|dispute",
+    "collaboration.roles": "role|speciali[sz]|division of labo",
+    "collaboration.allocation": "task|assignment|allocate.{0,40}agents|allocating.{0,40}agents"
+  },
+  "ambiguity_guards": {
+    "rag.retrieval": "rephras|retriev(er|al model)|query (transform|expan|reform)|document select|search (strateg|method)|dense search",
+    "rag.fusion": "compos.{0,45}(retriev|language model)|combin.{0,45}(retriev|context)|context (select|utiliz)|integrat.{0,50}(knowledge|evidence|passage)",
+    "rag.rerank": "rank(ing|er)|re.order",
+    "rag.iterative": "multi.hop|multiple rounds|iterativ|adaptive search",
+    "drl.value": "q.value|value approximat|action.value|q.function|critic network",
+    "drl.gradient": "actor|policy optimi|gradient ascent",
+    "drl.replay": "buffer|rehearsal|off.policy data",
+    "collaboration.communication": "message|communicat|information exchange",
+    "collaboration.allocation": "assign|allocation|schedul",
+    "collaboration.roles": "speciali[sz]|heterogen|division of labo",
+    "collaboration.conflict": "collision|conflict|negotiat|consensus"
+  },
+  "facet_exclusions": {
+    "drl.replay": "(does not use|without using|dispenses with|eliminates the need for).{0,60}(replay|memory buffer)"
+  },
+  "abstain_pairs": [
+    "drl.explore/2509.23750",
+    "drl.gradient/2402.09078",
+    "rag.rerank/2410.20056"
+  ]
+}

@@ -30,6 +30,24 @@ def design(cfg: dict, topics: list, count: int) -> list:
     splits=expanded(cfg["splits"])
     return list(zip(slots,splits,ds))
 
+def feasible_schedule(plans: list, eligible: dict, papers: dict, cfg: dict) -> list:
+    """Match distinct instructions to split/difficulty slots without moving any papers."""
+    from scipy.optimize import linear_sum_assignment
+    import numpy as np
+    rng=random.Random(cfg["seed"])
+    costs=np.empty((len(plans),len(plans)))
+    counts={key:Counter(papers[p]["split"] for p in labels if not papers[p]["is_survey"])
+            for key,labels in eligible.items()}
+    for i,((_,facet,kind),original_split,original_diff) in enumerate(plans):
+        for j,(_,split,diff) in enumerate(plans):
+            available=counts.get((facet["id"],kind),{}).get(split,0)
+            need=cfg["difficulty"][diff][0]
+            shortage=max(0,need-available)
+            costs[i,j]=10000*bool(shortage)+100*shortage+(original_split!=split)+(original_diff!=diff)+rng.random()*.25
+    left,right=linear_sum_assignment(costs)
+    return [(plans[i][0],*plans[j][1:]) for i,j in zip(left,right,strict=True)]
+
+
 def create_tasks(cfg: dict, topics: list, pool: list, rows: list, folder: Path, count: int) -> dict:
     papers={p["paper_id"]:p for p in pool}
     indexed=defaultdict(dict)
@@ -44,7 +62,7 @@ def create_tasks(cfg: dict, topics: list, pool: list, rows: list, folder: Path, 
         for kind,label in labels.items():
             eligible[sid,kind][pid]=label
             alternatives[pid,kind].append((sid,label))
-    plans=design(cfg,topics,count)
+    plans=feasible_schedule(design(cfg,topics,count),eligible,papers,cfg)
     output=defaultdict(list)
     anns=defaultdict(list)
     failures=[]
