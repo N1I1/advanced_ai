@@ -96,7 +96,7 @@ def tool_call(role, name, args, b, cfg):
 def execute(client, role, tier, context, board, tags):
     cfg = client.cfg
     names = cfg["tools"].get(role, [])
-    messages = render(role, context, names)
+    history = []
     version = hashlib.sha256(templates(role).encode()).hexdigest()
     tags = dict(
         tags,
@@ -110,15 +110,22 @@ def execute(client, role, tier, context, board, tags):
     )
     calls = rounds = 0
     while calls < cfg["api"]["max_calls"]:
+        remaining = cfg["api"]["max_calls"] - calls
+        tools_open = remaining > 1 and rounds < cfg["api"]["max_tool_rounds"]
+        messages = render(role, context, names if tools_open else [])
+        if not tools_open:
+            messages[0]["content"] += (
+                "\nTool requests are closed for this turn. Return the final artifact matching output_schema."
+            )
         call_tags = dict(tags, call_index=calls)
-        msg, _, n = client.request(tier, messages, call_tags, allowance=cfg["api"]["max_calls"] - calls)
+        msg, _, n = client.request(tier, messages + history, call_tags, allowance=remaining)
         calls += n
         content = msg.get("content") or ""
         try:
             data = json.loads(content)
             if isinstance(data, dict) and "tool" in data and names:
-                if rounds >= cfg["api"]["max_tool_rounds"]:
-                    raise ValueError("Tool round limit reached")
+                if not tools_open or calls >= cfg["api"]["max_calls"]:
+                    raise ValueError("Tool unavailable within remaining request budget")
                 rounds += 1
                 try:
                     result = tool_call(role, data["tool"], data.get("arguments", {}), board, cfg)
@@ -133,8 +140,10 @@ def execute(client, role, tier, context, board, tags):
                 return artifact.model_dump()
         except (ValidationError, ValueError, TypeError) as e:
             feedback = "Please correct your JSON output. " + str(e)[:1500]
-        messages = messages + [
-            {"role": "assistant", "content": content},
-            {"role": "user", "content": feedback},
-        ]
+        history.extend(
+            [
+                {"role": "assistant", "content": content},
+                {"role": "user", "content": feedback},
+            ]
+        )
     raise ValueError("Agent exhausted its request limit without a valid artifact")
