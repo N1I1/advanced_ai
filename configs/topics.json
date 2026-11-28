@@ -1,0 +1,3885 @@
+{
+  "version": "1.0",
+  "topics": [
+    {
+      "categories": [
+        "cs.CL",
+        "cs.IR",
+        "cs.AI"
+      ],
+      "years": [
+        2020,
+        2025
+      ],
+      "id": "rag",
+      "zh": "检索增强生成",
+      "en": "Retrieval-augmented generation",
+      "domain": "NLP",
+      "description": "Methods and evaluation of retrieval-augmented generation in AI research, including retrieval strategies, document reranking, evidence fusion, iterative retrieval.",
+      "question": "怎样将外部文献转化为可核查的生成依据？",
+      "keywords": [
+        "retrieval augmented generation"
+      ],
+      "aliases": [
+        "retrieval augmented language",
+        "retrieval enhanced generation",
+        "retrieval augmented",
+        "RAG systems"
+      ],
+      "inclusion": "The abstract studies a method, evaluation or application of retrieval-augmented generation.",
+      "exclusion": "Exclude incidental mentions of retrieval-augmented generation without a research contribution.",
+      "adjacent": [
+        "hallucination",
+        "tools"
+      ],
+      "hard_negative_sources": [
+        "hallucination",
+        "tools"
+      ],
+      "subtopics": [
+        {
+          "categories": [
+            "cs.CL",
+            "cs.IR",
+            "cs.AI"
+          ],
+          "years": [
+            2020,
+            2025
+          ],
+          "id": "rag.retrieval",
+          "zh": "检索策略",
+          "en": "Retrieval strategies",
+          "question": "检索器如何选择或组合证据来源？",
+          "description": "Retrieval strategies within retrieval-augmented generation. Study evidence about dense retrieval, sparse retrieval, hybrid retrieval in this setting.",
+          "keywords": [
+            "dense retrieval"
+          ],
+          "aliases": [
+            "sparse retrieval",
+            "hybrid retrieval",
+            "retriever",
+            "retrieval strategy",
+            "document retrieval",
+            "query rewriting"
+          ],
+          "inclusion": "Require abstract evidence about retrieval strategies in the context of retrieval-augmented generation.",
+          "exclusion": "Exclude uses of dense retrieval outside retrieval-augmented generation and mentions only in related work.",
+          "adjacent": [
+            "rag.rerank",
+            "rag.fusion",
+            "rag.iterative"
+          ],
+          "hard_negative_sources": [
+            "rag.rerank",
+            "rag.fusion",
+            "rag.iterative",
+            "hallucination",
+            "tools"
+          ]
+        },
+        {
+          "categories": [
+            "cs.CL",
+            "cs.IR",
+            "cs.AI"
+          ],
+          "years": [
+            2020,
+            2025
+          ],
+          "id": "rag.rerank",
+          "zh": "文档重排序",
+          "en": "Document reranking",
+          "question": "召回后如何调整证据的先后顺序？",
+          "description": "Document reranking within retrieval-augmented generation. Study evidence about reranking, re ranking, reranker in this setting.",
+          "keywords": [
+            "reranking"
+          ],
+          "aliases": [
+            "re ranking",
+            "reranker",
+            "re ranker",
+            "document ranking",
+            "passage ranking"
+          ],
+          "inclusion": "Require abstract evidence about document reranking in the context of retrieval-augmented generation.",
+          "exclusion": "Exclude uses of reranking outside retrieval-augmented generation and mentions only in related work.",
+          "adjacent": [
+            "rag.retrieval",
+            "rag.fusion",
+            "rag.iterative"
+          ],
+          "hard_negative_sources": [
+            "rag.retrieval",
+            "rag.fusion",
+            "rag.iterative",
+            "hallucination",
+            "tools"
+          ]
+        },
+        {
+          "categories": [
+            "cs.CL",
+            "cs.IR",
+            "cs.AI"
+          ],
+          "years": [
+            2020,
+            2025
+          ],
+          "id": "rag.fusion",
+          "zh": "知识融合",
+          "en": "Evidence fusion",
+          "question": "生成器如何吸收与整合检索到的上下文？",
+          "description": "Evidence fusion within retrieval-augmented generation. Study evidence about knowledge integration, evidence integration, context integration in this setting.",
+          "keywords": [
+            "knowledge integration"
+          ],
+          "aliases": [
+            "evidence integration",
+            "context integration",
+            "knowledge fusion",
+            "fusion in decoder",
+            "external knowledge",
+            "retrieved context",
+            "retrieved documents"
+          ],
+          "inclusion": "Require abstract evidence about evidence fusion in the context of retrieval-augmented generation.",
+          "exclusion": "Exclude uses of knowledge integration outside retrieval-augmented generation and mentions only in related work.",
+          "adjacent": [
+            "rag.retrieval",
+            "rag.rerank",
+            "rag.iterative"
+          ],
+          "hard_negative_sources": [
+            "rag.retrieval",
+            "rag.rerank",
+            "rag.iterative",
+            "hallucination",
+            "tools"
+          ]
+        },
+        {
+          "categories": [
+            "cs.CL",
+            "cs.IR",
+            "cs.AI"
+          ],
+          "years": [
+            2020,
+            2025
+          ],
+          "id": "rag.iterative",
+          "zh": "迭代检索",
+          "en": "Iterative retrieval",
+          "question": "何时发起下一轮检索，如何选择下一跳信息？",
+          "description": "Iterative retrieval within retrieval-augmented generation. Study evidence about iterative retrieval, multi hop retrieval, adaptive retrieval in this setting.",
+          "keywords": [
+            "iterative retrieval"
+          ],
+          "aliases": [
+            "multi hop retrieval",
+            "adaptive retrieval",
+            "active retrieval",
+            "multi step retrieval",
+            "iterative rag",
+            "multi hop",
+            "iteratively retrieve"
+          ],
+          "inclusion": "Require abstract evidence about iterative retrieval in the context of retrieval-augmented generation.",
+          "exclusion": "Exclude uses of iterative retrieval outside retrieval-augmented generation and mentions only in related work.",
+          "adjacent": [
+            "rag.retrieval",
+            "rag.rerank",
+            "rag.fusion"
+          ],
+          "hard_negative_sources": [
+            "rag.retrieval",
+            "rag.rerank",
+            "rag.fusion",
+            "hallucination",
+            "tools"
+          ]
+        }
+      ]
+    },
+    {
+      "categories": [
+        "cs.CL",
+        "cs.IR",
+        "cs.AI"
+      ],
+      "years": [
+        2019,
+        2025
+      ],
+      "id": "hallucination",
+      "zh": "大模型幻觉",
+      "en": "Language model hallucination",
+      "domain": "NLP",
+      "description": "Methods and evaluation of language model hallucination in AI research, including hallucination detection, hallucination mitigation, factual consistency, source attribution.",
+      "question": "如何发现生成陈述与证据的不一致？",
+      "keywords": [
+        "hallucination"
+      ],
+      "aliases": [
+        "hallucinations",
+        "factuality",
+        "factual consistency"
+      ],
+      "inclusion": "The abstract studies a method, evaluation or application of language model hallucination.",
+      "exclusion": "Exclude incidental mentions of language model hallucination without a research contribution.",
+      "adjacent": [
+        "rag",
+        "vlm"
+      ],
+      "hard_negative_sources": [
+        "rag",
+        "vlm"
+      ],
+      "subtopics": [
+        {
+          "categories": [
+            "cs.CL",
+            "cs.IR",
+            "cs.AI"
+          ],
+          "years": [
+            2019,
+            2025
+          ],
+          "id": "hallucination.detect",
+          "zh": "幻觉检测",
+          "en": "Hallucination detection",
+          "question": "检测信号如何定位不可靠陈述？",
+          "description": "Hallucination detection within language model hallucination. Study evidence about hallucination detection, detect hallucinations, hallucination detector in this setting.",
+          "keywords": [
+            "hallucination detection"
+          ],
+          "aliases": [
+            "detect hallucinations",
+            "hallucination detector",
+            "factuality estimation"
+          ],
+          "inclusion": "Require abstract evidence about hallucination detection in the context of language model hallucination.",
+          "exclusion": "Exclude uses of hallucination detection outside language model hallucination and mentions only in related work.",
+          "adjacent": [
+            "hallucination.mitigate",
+            "hallucination.consistency",
+            "hallucination.attribution"
+          ],
+          "hard_negative_sources": [
+            "hallucination.mitigate",
+            "hallucination.consistency",
+            "hallucination.attribution",
+            "rag",
+            "vlm"
+          ]
+        },
+        {
+          "categories": [
+            "cs.CL",
+            "cs.IR",
+            "cs.AI"
+          ],
+          "years": [
+            2019,
+            2025
+          ],
+          "id": "hallucination.mitigate",
+          "zh": "幻觉缓解",
+          "en": "Hallucination mitigation",
+          "question": "哪些干预可以纠正无依据的生成？",
+          "description": "Hallucination mitigation within language model hallucination. Study evidence about hallucination mitigation, reduce hallucinations, mitigating hallucinations in this setting.",
+          "keywords": [
+            "hallucination mitigation"
+          ],
+          "aliases": [
+            "reduce hallucinations",
+            "mitigating hallucinations",
+            "factual correction"
+          ],
+          "inclusion": "Require abstract evidence about hallucination mitigation in the context of language model hallucination.",
+          "exclusion": "Exclude uses of hallucination mitigation outside language model hallucination and mentions only in related work.",
+          "adjacent": [
+            "hallucination.detect",
+            "hallucination.consistency",
+            "hallucination.attribution"
+          ],
+          "hard_negative_sources": [
+            "hallucination.detect",
+            "hallucination.consistency",
+            "hallucination.attribution",
+            "rag",
+            "vlm"
+          ]
+        },
+        {
+          "categories": [
+            "cs.CL",
+            "cs.IR",
+            "cs.AI"
+          ],
+          "years": [
+            2019,
+            2025
+          ],
+          "id": "hallucination.consistency",
+          "zh": "事实一致性",
+          "en": "Factual consistency",
+          "question": "怎样检验输出对来源的忠实程度？",
+          "description": "Factual consistency within language model hallucination. Study evidence about factual consistency, factual accuracy, factual correctness in this setting.",
+          "keywords": [
+            "factual consistency"
+          ],
+          "aliases": [
+            "factual accuracy",
+            "factual correctness",
+            "faithfulness"
+          ],
+          "inclusion": "Require abstract evidence about factual consistency in the context of language model hallucination.",
+          "exclusion": "Exclude uses of factual consistency outside language model hallucination and mentions only in related work.",
+          "adjacent": [
+            "hallucination.detect",
+            "hallucination.mitigate",
+            "hallucination.attribution"
+          ],
+          "hard_negative_sources": [
+            "hallucination.detect",
+            "hallucination.mitigate",
+            "hallucination.attribution",
+            "rag",
+            "vlm"
+          ]
+        },
+        {
+          "categories": [
+            "cs.CL",
+            "cs.IR",
+            "cs.AI"
+          ],
+          "years": [
+            2019,
+            2025
+          ],
+          "id": "hallucination.attribution",
+          "zh": "知识溯源",
+          "en": "Source attribution",
+          "question": "模型如何为生成主张找到可追溯的来源？",
+          "description": "Source attribution within language model hallucination. Study evidence about attribution, source tracing, citation generation in this setting.",
+          "keywords": [
+            "attribution"
+          ],
+          "aliases": [
+            "source tracing",
+            "citation generation",
+            "attributable"
+          ],
+          "inclusion": "Require abstract evidence about source attribution in the context of language model hallucination.",
+          "exclusion": "Exclude uses of attribution outside language model hallucination and mentions only in related work.",
+          "adjacent": [
+            "hallucination.detect",
+            "hallucination.mitigate",
+            "hallucination.consistency"
+          ],
+          "hard_negative_sources": [
+            "hallucination.detect",
+            "hallucination.mitigate",
+            "hallucination.consistency",
+            "rag",
+            "vlm"
+          ]
+        }
+      ]
+    },
+    {
+      "categories": [
+        "cs.CL",
+        "cs.IR",
+        "cs.AI"
+      ],
+      "years": [
+        2019,
+        2025
+      ],
+      "id": "reasoning",
+      "zh": "大模型推理",
+      "en": "Language model reasoning",
+      "domain": "NLP",
+      "description": "Methods and evaluation of language model reasoning in AI research, including chain of thought, search-based reasoning, mathematical reasoning, reasoning optimization.",
+      "question": "什么机制支持可检验的多步推理？",
+      "keywords": [
+        "language model reasoning"
+      ],
+      "aliases": [
+        "large language models",
+        "chain of thought",
+        "reasoning models"
+      ],
+      "inclusion": "The abstract studies a method, evaluation or application of language model reasoning.",
+      "exclusion": "Exclude incidental mentions of language model reasoning without a research contribution.",
+      "adjacent": [
+        "planning",
+        "alignment"
+      ],
+      "hard_negative_sources": [
+        "planning",
+        "alignment"
+      ],
+      "subtopics": [
+        {
+          "categories": [
+            "cs.CL",
+            "cs.IR",
+            "cs.AI"
+          ],
+          "years": [
+            2019,
+            2025
+          ],
+          "id": "reasoning.cot",
+          "zh": "思维链推理",
+          "en": "Chain of thought",
+          "question": "中间推理步骤怎样产生与使用？",
+          "description": "Chain of thought within language model reasoning. Study evidence about chain of thought, reasoning traces, rationale generation in this setting.",
+          "keywords": [
+            "chain of thought"
+          ],
+          "aliases": [
+            "reasoning traces",
+            "rationale generation"
+          ],
+          "inclusion": "Require abstract evidence about chain of thought in the context of language model reasoning.",
+          "exclusion": "Exclude uses of chain of thought outside language model reasoning and mentions only in related work.",
+          "adjacent": [
+            "reasoning.search",
+            "reasoning.math",
+            "reasoning.optimize"
+          ],
+          "hard_negative_sources": [
+            "reasoning.search",
+            "reasoning.math",
+            "reasoning.optimize",
+            "planning",
+            "alignment"
+          ]
+        },
+        {
+          "categories": [
+            "cs.CL",
+            "cs.IR",
+            "cs.AI"
+          ],
+          "years": [
+            2019,
+            2025
+          ],
+          "id": "reasoning.search",
+          "zh": "搜索式推理",
+          "en": "Search-based reasoning",
+          "question": "搜索如何组织和筛选推理路径？",
+          "description": "Search-based reasoning within language model reasoning. Study evidence about tree of thoughts, beam search, monte carlo tree search in this setting.",
+          "keywords": [
+            "tree of thoughts"
+          ],
+          "aliases": [
+            "beam search",
+            "monte carlo tree search",
+            "reasoning search"
+          ],
+          "inclusion": "Require abstract evidence about search-based reasoning in the context of language model reasoning.",
+          "exclusion": "Exclude uses of tree of thoughts outside language model reasoning and mentions only in related work.",
+          "adjacent": [
+            "reasoning.cot",
+            "reasoning.math",
+            "reasoning.optimize"
+          ],
+          "hard_negative_sources": [
+            "reasoning.cot",
+            "reasoning.math",
+            "reasoning.optimize",
+            "planning",
+            "alignment"
+          ]
+        },
+        {
+          "categories": [
+            "cs.CL",
+            "cs.IR",
+            "cs.AI"
+          ],
+          "years": [
+            2019,
+            2025
+          ],
+          "id": "reasoning.math",
+          "zh": "数学推理",
+          "en": "Mathematical reasoning",
+          "question": "数学任务如何检验推理的有效性？",
+          "description": "Mathematical reasoning within language model reasoning. Study evidence about mathematical reasoning, math reasoning, mathematical problem solving in this setting.",
+          "keywords": [
+            "mathematical reasoning"
+          ],
+          "aliases": [
+            "math reasoning",
+            "mathematical problem solving",
+            "theorem proving"
+          ],
+          "inclusion": "Require abstract evidence about mathematical reasoning in the context of language model reasoning.",
+          "exclusion": "Exclude uses of mathematical reasoning outside language model reasoning and mentions only in related work.",
+          "adjacent": [
+            "reasoning.cot",
+            "reasoning.search",
+            "reasoning.optimize"
+          ],
+          "hard_negative_sources": [
+            "reasoning.cot",
+            "reasoning.search",
+            "reasoning.optimize",
+            "planning",
+            "alignment"
+          ]
+        },
+        {
+          "categories": [
+            "cs.CL",
+            "cs.IR",
+            "cs.AI"
+          ],
+          "years": [
+            2019,
+            2025
+          ],
+          "id": "reasoning.optimize",
+          "zh": "推理优化",
+          "en": "Reasoning optimization",
+          "question": "推理预算和求解质量如何权衡？",
+          "description": "Reasoning optimization within language model reasoning. Study evidence about test time scaling, reasoning efficiency, reasoning optimization in this setting.",
+          "keywords": [
+            "test time scaling"
+          ],
+          "aliases": [
+            "reasoning efficiency",
+            "reasoning optimization",
+            "inference time compute"
+          ],
+          "inclusion": "Require abstract evidence about reasoning optimization in the context of language model reasoning.",
+          "exclusion": "Exclude uses of test time scaling outside language model reasoning and mentions only in related work.",
+          "adjacent": [
+            "reasoning.cot",
+            "reasoning.search",
+            "reasoning.math"
+          ],
+          "hard_negative_sources": [
+            "reasoning.cot",
+            "reasoning.search",
+            "reasoning.math",
+            "planning",
+            "alignment"
+          ]
+        }
+      ]
+    },
+    {
+      "categories": [
+        "cs.CL",
+        "cs.IR",
+        "cs.AI"
+      ],
+      "years": [
+        2017,
+        2025
+      ],
+      "id": "alignment",
+      "zh": "大模型对齐",
+      "en": "Language model alignment",
+      "domain": "NLP",
+      "description": "Methods and evaluation of language model alignment in AI research, including rl from human feedback, preference optimization, safety alignment, reward modeling.",
+      "question": "怎样使模型输出符合人的偏好与约束？",
+      "keywords": [
+        "language model alignment"
+      ],
+      "aliases": [
+        "human preferences",
+        "preference optimization",
+        "RLHF",
+        "reward modeling"
+      ],
+      "inclusion": "The abstract studies a method, evaluation or application of language model alignment.",
+      "exclusion": "Exclude incidental mentions of language model alignment without a research contribution.",
+      "adjacent": [
+        "reasoning",
+        "drl"
+      ],
+      "hard_negative_sources": [
+        "reasoning",
+        "drl"
+      ],
+      "subtopics": [
+        {
+          "categories": [
+            "cs.CL",
+            "cs.IR",
+            "cs.AI"
+          ],
+          "years": [
+            2017,
+            2025
+          ],
+          "id": "alignment.rlhf",
+          "zh": "人类反馈强化学习",
+          "en": "RL from human feedback",
+          "question": "人类反馈如何转化为训练信号？",
+          "description": "RL from human feedback within language model alignment. Study evidence about reinforcement learning from human feedback, rlhf, human feedback in this setting.",
+          "keywords": [
+            "reinforcement learning from human feedback"
+          ],
+          "aliases": [
+            "rlhf",
+            "human feedback"
+          ],
+          "inclusion": "Require abstract evidence about rl from human feedback in the context of language model alignment.",
+          "exclusion": "Exclude uses of reinforcement learning from human feedback outside language model alignment and mentions only in related work.",
+          "adjacent": [
+            "alignment.preference",
+            "alignment.safety",
+            "alignment.reward"
+          ],
+          "hard_negative_sources": [
+            "alignment.preference",
+            "alignment.safety",
+            "alignment.reward",
+            "reasoning",
+            "drl"
+          ]
+        },
+        {
+          "categories": [
+            "cs.CL",
+            "cs.IR",
+            "cs.AI"
+          ],
+          "years": [
+            2017,
+            2025
+          ],
+          "id": "alignment.preference",
+          "zh": "偏好优化",
+          "en": "Preference optimization",
+          "question": "成对偏好怎样更新生成策略？",
+          "description": "Preference optimization within language model alignment. Study evidence about direct preference optimization, preference learning, preference optimization in this setting.",
+          "keywords": [
+            "direct preference optimization"
+          ],
+          "aliases": [
+            "preference learning",
+            "preference optimization",
+            "DPO"
+          ],
+          "inclusion": "Require abstract evidence about preference optimization in the context of language model alignment.",
+          "exclusion": "Exclude uses of direct preference optimization outside language model alignment and mentions only in related work.",
+          "adjacent": [
+            "alignment.rlhf",
+            "alignment.safety",
+            "alignment.reward"
+          ],
+          "hard_negative_sources": [
+            "alignment.rlhf",
+            "alignment.safety",
+            "alignment.reward",
+            "reasoning",
+            "drl"
+          ]
+        },
+        {
+          "categories": [
+            "cs.CL",
+            "cs.IR",
+            "cs.AI"
+          ],
+          "years": [
+            2017,
+            2025
+          ],
+          "id": "alignment.safety",
+          "zh": "安全对齐",
+          "en": "Safety alignment",
+          "question": "如何定义与评估安全约束？",
+          "description": "Safety alignment within language model alignment. Study evidence about safety alignment, harmlessness, safety tuning in this setting.",
+          "keywords": [
+            "safety alignment"
+          ],
+          "aliases": [
+            "harmlessness",
+            "safety tuning",
+            "constitutional ai"
+          ],
+          "inclusion": "Require abstract evidence about safety alignment in the context of language model alignment.",
+          "exclusion": "Exclude uses of safety alignment outside language model alignment and mentions only in related work.",
+          "adjacent": [
+            "alignment.rlhf",
+            "alignment.preference",
+            "alignment.reward"
+          ],
+          "hard_negative_sources": [
+            "alignment.rlhf",
+            "alignment.preference",
+            "alignment.reward",
+            "reasoning",
+            "drl"
+          ]
+        },
+        {
+          "categories": [
+            "cs.CL",
+            "cs.IR",
+            "cs.AI"
+          ],
+          "years": [
+            2017,
+            2025
+          ],
+          "id": "alignment.reward",
+          "zh": "奖励建模",
+          "en": "Reward modeling",
+          "question": "奖励信号如何刻画回答质量？",
+          "description": "Reward modeling within language model alignment. Study evidence about reward model, reward modeling, preference model in this setting.",
+          "keywords": [
+            "reward model"
+          ],
+          "aliases": [
+            "reward modeling",
+            "preference model",
+            "process reward"
+          ],
+          "inclusion": "Require abstract evidence about reward modeling in the context of language model alignment.",
+          "exclusion": "Exclude uses of reward model outside language model alignment and mentions only in related work.",
+          "adjacent": [
+            "alignment.rlhf",
+            "alignment.preference",
+            "alignment.safety"
+          ],
+          "hard_negative_sources": [
+            "alignment.rlhf",
+            "alignment.preference",
+            "alignment.safety",
+            "reasoning",
+            "drl"
+          ]
+        }
+      ]
+    },
+    {
+      "categories": [
+        "cs.CL",
+        "cs.IR",
+        "cs.AI"
+      ],
+      "years": [
+        2017,
+        2025
+      ],
+      "id": "context",
+      "zh": "长上下文建模",
+      "en": "Long-context modeling",
+      "domain": "NLP",
+      "description": "Methods and evaluation of long-context modeling in AI research, including long-context attention, context compression, position extrapolation, long-document understanding.",
+      "question": "更长输入怎样影响信息利用？",
+      "keywords": [
+        "long context"
+      ],
+      "aliases": [
+        "long sequence",
+        "long document",
+        "long range dependency"
+      ],
+      "inclusion": "The abstract studies a method, evaluation or application of long-context modeling.",
+      "exclusion": "Exclude incidental mentions of long-context modeling without a research contribution.",
+      "adjacent": [
+        "reasoning",
+        "memory"
+      ],
+      "hard_negative_sources": [
+        "reasoning",
+        "memory"
+      ],
+      "subtopics": [
+        {
+          "categories": [
+            "cs.CL",
+            "cs.IR",
+            "cs.AI"
+          ],
+          "years": [
+            2017,
+            2025
+          ],
+          "id": "context.attention",
+          "zh": "长上下文注意力",
+          "en": "Long-context attention",
+          "question": "注意力连接结构如何影响长距离依赖？",
+          "description": "Long-context attention within long-context modeling. Study evidence about sparse attention, linear attention, sliding window attention in this setting.",
+          "keywords": [
+            "sparse attention"
+          ],
+          "aliases": [
+            "linear attention",
+            "sliding window attention",
+            "efficient attention"
+          ],
+          "inclusion": "Require abstract evidence about long-context attention in the context of long-context modeling.",
+          "exclusion": "Exclude uses of sparse attention outside long-context modeling and mentions only in related work.",
+          "adjacent": [
+            "context.compression",
+            "context.position",
+            "context.understanding"
+          ],
+          "hard_negative_sources": [
+            "context.compression",
+            "context.position",
+            "context.understanding",
+            "reasoning",
+            "memory"
+          ]
+        },
+        {
+          "categories": [
+            "cs.CL",
+            "cs.IR",
+            "cs.AI"
+          ],
+          "years": [
+            2017,
+            2025
+          ],
+          "id": "context.compression",
+          "zh": "上下文压缩",
+          "en": "Context compression",
+          "question": "压缩时如何选择应保留的信息？",
+          "description": "Context compression within long-context modeling. Study evidence about context compression, prompt compression, compressing context in this setting.",
+          "keywords": [
+            "context compression"
+          ],
+          "aliases": [
+            "prompt compression",
+            "compressing context",
+            "context pruning"
+          ],
+          "inclusion": "Require abstract evidence about context compression in the context of long-context modeling.",
+          "exclusion": "Exclude uses of context compression outside long-context modeling and mentions only in related work.",
+          "adjacent": [
+            "context.attention",
+            "context.position",
+            "context.understanding"
+          ],
+          "hard_negative_sources": [
+            "context.attention",
+            "context.position",
+            "context.understanding",
+            "reasoning",
+            "memory"
+          ]
+        },
+        {
+          "categories": [
+            "cs.CL",
+            "cs.IR",
+            "cs.AI"
+          ],
+          "years": [
+            2017,
+            2025
+          ],
+          "id": "context.position",
+          "zh": "位置编码扩展",
+          "en": "Position extrapolation",
+          "question": "位置表示如何扩展到更长序列？",
+          "description": "Position extrapolation within long-context modeling. Study evidence about position interpolation, length extrapolation, rotary position in this setting.",
+          "keywords": [
+            "position interpolation"
+          ],
+          "aliases": [
+            "length extrapolation",
+            "rotary position",
+            "positional encoding"
+          ],
+          "inclusion": "Require abstract evidence about position extrapolation in the context of long-context modeling.",
+          "exclusion": "Exclude uses of position interpolation outside long-context modeling and mentions only in related work.",
+          "adjacent": [
+            "context.attention",
+            "context.compression",
+            "context.understanding"
+          ],
+          "hard_negative_sources": [
+            "context.attention",
+            "context.compression",
+            "context.understanding",
+            "reasoning",
+            "memory"
+          ]
+        },
+        {
+          "categories": [
+            "cs.CL",
+            "cs.IR",
+            "cs.AI"
+          ],
+          "years": [
+            2017,
+            2025
+          ],
+          "id": "context.understanding",
+          "zh": "长文本理解",
+          "en": "Long-document understanding",
+          "question": "评价任务如何测量跨段信息整合？",
+          "description": "Long-document understanding within long-context modeling. Study evidence about long document understanding, long document summarization, long context understanding in this setting.",
+          "keywords": [
+            "long document understanding"
+          ],
+          "aliases": [
+            "long document summarization",
+            "long context understanding",
+            "needle in a haystack"
+          ],
+          "inclusion": "Require abstract evidence about long-document understanding in the context of long-context modeling.",
+          "exclusion": "Exclude uses of long document understanding outside long-context modeling and mentions only in related work.",
+          "adjacent": [
+            "context.attention",
+            "context.compression",
+            "context.position"
+          ],
+          "hard_negative_sources": [
+            "context.attention",
+            "context.compression",
+            "context.position",
+            "reasoning",
+            "memory"
+          ]
+        }
+      ]
+    },
+    {
+      "categories": [
+        "cs.MA",
+        "cs.AI",
+        "cs.CL",
+        "cs.RO"
+      ],
+      "years": [
+        2022,
+        2025
+      ],
+      "id": "planning",
+      "zh": "Agent 任务规划",
+      "en": "Language agent planning",
+      "domain": "Agents",
+      "description": "Methods and evaluation of language agent planning in AI research, including task decomposition, planning search, dynamic replanning, self-reflection.",
+      "question": "语言智能体怎样把目标转化为可执行计划？",
+      "keywords": [
+        "language agents"
+      ],
+      "aliases": [
+        "llm agents",
+        "language model agents",
+        "agentic",
+        "language agent"
+      ],
+      "inclusion": "The abstract studies a method, evaluation or application of language agent planning.",
+      "exclusion": "Exclude incidental mentions of language agent planning without a research contribution.",
+      "adjacent": [
+        "tools",
+        "collaboration"
+      ],
+      "hard_negative_sources": [
+        "tools",
+        "collaboration"
+      ],
+      "subtopics": [
+        {
+          "categories": [
+            "cs.MA",
+            "cs.AI",
+            "cs.CL",
+            "cs.RO"
+          ],
+          "years": [
+            2022,
+            2025
+          ],
+          "id": "planning.decompose",
+          "zh": "任务分解",
+          "en": "Task decomposition",
+          "question": "如何把整体目标分为可验证子目标？",
+          "description": "Task decomposition within language agent planning. Study evidence about task decomposition, subgoal, task breakdown in this setting.",
+          "keywords": [
+            "task decomposition"
+          ],
+          "aliases": [
+            "subgoal",
+            "task breakdown",
+            "decompose tasks"
+          ],
+          "inclusion": "Require abstract evidence about task decomposition in the context of language agent planning.",
+          "exclusion": "Exclude uses of task decomposition outside language agent planning and mentions only in related work.",
+          "adjacent": [
+            "planning.search",
+            "planning.replan",
+            "planning.reflect"
+          ],
+          "hard_negative_sources": [
+            "planning.search",
+            "planning.replan",
+            "planning.reflect",
+            "tools",
+            "collaboration"
+          ]
+        },
+        {
+          "categories": [
+            "cs.MA",
+            "cs.AI",
+            "cs.CL",
+            "cs.RO"
+          ],
+          "years": [
+            2022,
+            2025
+          ],
+          "id": "planning.search",
+          "zh": "规划搜索",
+          "en": "Planning search",
+          "question": "怎样搜索可行计划并筛选分支？",
+          "description": "Planning search within language agent planning. Study evidence about planning search, tree search, plan search in this setting.",
+          "keywords": [
+            "planning search"
+          ],
+          "aliases": [
+            "tree search",
+            "plan search",
+            "state space search"
+          ],
+          "inclusion": "Require abstract evidence about planning search in the context of language agent planning.",
+          "exclusion": "Exclude uses of planning search outside language agent planning and mentions only in related work.",
+          "adjacent": [
+            "planning.decompose",
+            "planning.replan",
+            "planning.reflect"
+          ],
+          "hard_negative_sources": [
+            "planning.decompose",
+            "planning.replan",
+            "planning.reflect",
+            "tools",
+            "collaboration"
+          ]
+        },
+        {
+          "categories": [
+            "cs.MA",
+            "cs.AI",
+            "cs.CL",
+            "cs.RO"
+          ],
+          "years": [
+            2022,
+            2025
+          ],
+          "id": "planning.replan",
+          "zh": "动态重规划",
+          "en": "Dynamic replanning",
+          "question": "执行反馈怎样触发计划修订？",
+          "description": "Dynamic replanning within language agent planning. Study evidence about replanning, re planning, plan revision in this setting.",
+          "keywords": [
+            "replanning"
+          ],
+          "aliases": [
+            "re planning",
+            "plan revision",
+            "adaptive planning"
+          ],
+          "inclusion": "Require abstract evidence about dynamic replanning in the context of language agent planning.",
+          "exclusion": "Exclude uses of replanning outside language agent planning and mentions only in related work.",
+          "adjacent": [
+            "planning.decompose",
+            "planning.search",
+            "planning.reflect"
+          ],
+          "hard_negative_sources": [
+            "planning.decompose",
+            "planning.search",
+            "planning.reflect",
+            "tools",
+            "collaboration"
+          ]
+        },
+        {
+          "categories": [
+            "cs.MA",
+            "cs.AI",
+            "cs.CL",
+            "cs.RO"
+          ],
+          "years": [
+            2022,
+            2025
+          ],
+          "id": "planning.reflect",
+          "zh": "自我反思",
+          "en": "Self-reflection",
+          "question": "反思如何识别错误并改变下一步？",
+          "description": "Self-reflection within language agent planning. Study evidence about self reflection, reflexion, reflective agents in this setting.",
+          "keywords": [
+            "self reflection"
+          ],
+          "aliases": [
+            "reflexion",
+            "reflective agents",
+            "self critique"
+          ],
+          "inclusion": "Require abstract evidence about self-reflection in the context of language agent planning.",
+          "exclusion": "Exclude uses of self reflection outside language agent planning and mentions only in related work.",
+          "adjacent": [
+            "planning.decompose",
+            "planning.search",
+            "planning.replan"
+          ],
+          "hard_negative_sources": [
+            "planning.decompose",
+            "planning.search",
+            "planning.replan",
+            "tools",
+            "collaboration"
+          ]
+        }
+      ]
+    },
+    {
+      "categories": [
+        "cs.MA",
+        "cs.AI",
+        "cs.CL",
+        "cs.RO"
+      ],
+      "years": [
+        2015,
+        2025
+      ],
+      "id": "collaboration",
+      "zh": "多智能体协作",
+      "en": "Multi-agent collaboration",
+      "domain": "Agents",
+      "description": "Methods and evaluation of multi-agent collaboration in AI research, including task allocation, communication mechanisms, role specialization, conflict resolution.",
+      "question": "多个智能体如何协调决策与共同完成任务？",
+      "keywords": [
+        "multi agent"
+      ],
+      "aliases": [
+        "multiagent",
+        "multiple agents",
+        "team of agents"
+      ],
+      "inclusion": "The abstract studies a method, evaluation or application of multi-agent collaboration.",
+      "exclusion": "Exclude incidental mentions of multi-agent collaboration without a research contribution.",
+      "adjacent": [
+        "marl",
+        "planning"
+      ],
+      "hard_negative_sources": [
+        "marl",
+        "planning"
+      ],
+      "subtopics": [
+        {
+          "categories": [
+            "cs.MA",
+            "cs.AI",
+            "cs.CL",
+            "cs.RO"
+          ],
+          "years": [
+            2015,
+            2025
+          ],
+          "id": "collaboration.allocation",
+          "zh": "任务分配",
+          "en": "Task allocation",
+          "question": "任务如何在能力或资源不同的智能体间分配？",
+          "description": "Task allocation within multi-agent collaboration. Study evidence about task allocation, task assignment, task scheduling in this setting.",
+          "keywords": [
+            "task allocation"
+          ],
+          "aliases": [
+            "task assignment",
+            "task scheduling",
+            "multi robot task allocation",
+            "work allocation",
+            "resource allocation"
+          ],
+          "inclusion": "Require abstract evidence about task allocation in the context of multi-agent collaboration.",
+          "exclusion": "Exclude uses of task allocation outside multi-agent collaboration and mentions only in related work.",
+          "adjacent": [
+            "collaboration.communication",
+            "collaboration.roles",
+            "collaboration.conflict"
+          ],
+          "hard_negative_sources": [
+            "collaboration.communication",
+            "collaboration.roles",
+            "collaboration.conflict",
+            "marl",
+            "planning"
+          ]
+        },
+        {
+          "categories": [
+            "cs.MA",
+            "cs.AI",
+            "cs.CL",
+            "cs.RO"
+          ],
+          "years": [
+            2015,
+            2025
+          ],
+          "id": "collaboration.communication",
+          "zh": "通信机制",
+          "en": "Communication mechanisms",
+          "question": "发送哪些信息，谁接收，如何约束通信成本？",
+          "description": "Communication mechanisms within multi-agent collaboration. Study evidence about communication, inter agent communication, message passing in this setting.",
+          "keywords": [
+            "communication"
+          ],
+          "aliases": [
+            "inter agent communication",
+            "message passing",
+            "communication protocol",
+            "information sharing"
+          ],
+          "inclusion": "Require abstract evidence about communication mechanisms in the context of multi-agent collaboration.",
+          "exclusion": "Exclude uses of communication outside multi-agent collaboration and mentions only in related work.",
+          "adjacent": [
+            "collaboration.allocation",
+            "collaboration.roles",
+            "collaboration.conflict"
+          ],
+          "hard_negative_sources": [
+            "collaboration.allocation",
+            "collaboration.roles",
+            "collaboration.conflict",
+            "marl",
+            "planning"
+          ]
+        },
+        {
+          "categories": [
+            "cs.MA",
+            "cs.AI",
+            "cs.CL",
+            "cs.RO"
+          ],
+          "years": [
+            2015,
+            2025
+          ],
+          "id": "collaboration.roles",
+          "zh": "角色分工",
+          "en": "Role specialization",
+          "question": "角色或能力分工怎样影响团队协作？",
+          "description": "Role specialization within multi-agent collaboration. Study evidence about role assignment, role specialization, role based in this setting.",
+          "keywords": [
+            "role assignment"
+          ],
+          "aliases": [
+            "role specialization",
+            "role based",
+            "role playing",
+            "division of labor",
+            "agent roles",
+            "specialized agents",
+            "heterogeneous agents"
+          ],
+          "inclusion": "Require abstract evidence about role specialization in the context of multi-agent collaboration.",
+          "exclusion": "Exclude uses of role assignment outside multi-agent collaboration and mentions only in related work.",
+          "adjacent": [
+            "collaboration.allocation",
+            "collaboration.communication",
+            "collaboration.conflict"
+          ],
+          "hard_negative_sources": [
+            "collaboration.allocation",
+            "collaboration.communication",
+            "collaboration.conflict",
+            "marl",
+            "planning"
+          ]
+        },
+        {
+          "categories": [
+            "cs.MA",
+            "cs.AI",
+            "cs.CL",
+            "cs.RO"
+          ],
+          "years": [
+            2015,
+            2025
+          ],
+          "id": "collaboration.conflict",
+          "zh": "冲突消解",
+          "en": "Conflict resolution",
+          "question": "智能体之间怎样发现并解决动作或目标冲突？",
+          "description": "Conflict resolution within multi-agent collaboration. Study evidence about conflict resolution, conflict based search, negotiation in this setting.",
+          "keywords": [
+            "conflict resolution"
+          ],
+          "aliases": [
+            "conflict based search",
+            "negotiation",
+            "collision avoidance",
+            "deconfliction",
+            "conflict free",
+            "consensus"
+          ],
+          "inclusion": "Require abstract evidence about conflict resolution in the context of multi-agent collaboration.",
+          "exclusion": "Exclude uses of conflict resolution outside multi-agent collaboration and mentions only in related work.",
+          "adjacent": [
+            "collaboration.allocation",
+            "collaboration.communication",
+            "collaboration.roles"
+          ],
+          "hard_negative_sources": [
+            "collaboration.allocation",
+            "collaboration.communication",
+            "collaboration.roles",
+            "marl",
+            "planning"
+          ]
+        }
+      ]
+    },
+    {
+      "categories": [
+        "cs.MA",
+        "cs.AI",
+        "cs.CL",
+        "cs.RO"
+      ],
+      "years": [
+        2022,
+        2025
+      ],
+      "id": "tools",
+      "zh": "Agent 工具调用",
+      "en": "Agent tool use",
+      "domain": "Agents",
+      "description": "Methods and evaluation of agent tool use in AI research, including tool selection, api invocation, learning tool use, tool reliability.",
+      "question": "如何将外部工具接入语言智能体？",
+      "keywords": [
+        "tool use"
+      ],
+      "aliases": [
+        "tool learning",
+        "tool calling",
+        "tool augmented",
+        "function calling",
+        "tool using"
+      ],
+      "inclusion": "The abstract studies a method, evaluation or application of agent tool use.",
+      "exclusion": "Exclude incidental mentions of agent tool use without a research contribution.",
+      "adjacent": [
+        "planning",
+        "rag"
+      ],
+      "hard_negative_sources": [
+        "planning",
+        "rag"
+      ],
+      "subtopics": [
+        {
+          "categories": [
+            "cs.MA",
+            "cs.AI",
+            "cs.CL",
+            "cs.RO"
+          ],
+          "years": [
+            2022,
+            2025
+          ],
+          "id": "tools.select",
+          "zh": "工具选择",
+          "en": "Tool selection",
+          "question": "如何找到适合当前请求的工具？",
+          "description": "Tool selection within agent tool use. Study evidence about tool selection, tool retrieval, tool recommendation in this setting.",
+          "keywords": [
+            "tool selection"
+          ],
+          "aliases": [
+            "tool retrieval",
+            "tool recommendation",
+            "select tools"
+          ],
+          "inclusion": "Require abstract evidence about tool selection in the context of agent tool use.",
+          "exclusion": "Exclude uses of tool selection outside agent tool use and mentions only in related work.",
+          "adjacent": [
+            "tools.api",
+            "tools.learn",
+            "tools.reliability"
+          ],
+          "hard_negative_sources": [
+            "tools.api",
+            "tools.learn",
+            "tools.reliability",
+            "planning",
+            "rag"
+          ]
+        },
+        {
+          "categories": [
+            "cs.MA",
+            "cs.AI",
+            "cs.CL",
+            "cs.RO"
+          ],
+          "years": [
+            2022,
+            2025
+          ],
+          "id": "tools.api",
+          "zh": "API 调用",
+          "en": "API invocation",
+          "question": "怎样形成合规的函数与参数调用？",
+          "description": "API invocation within agent tool use. Study evidence about api calls, api calling, function calling in this setting.",
+          "keywords": [
+            "api calls"
+          ],
+          "aliases": [
+            "api calling",
+            "function calling",
+            "api invocation"
+          ],
+          "inclusion": "Require abstract evidence about api invocation in the context of agent tool use.",
+          "exclusion": "Exclude uses of api calls outside agent tool use and mentions only in related work.",
+          "adjacent": [
+            "tools.select",
+            "tools.learn",
+            "tools.reliability"
+          ],
+          "hard_negative_sources": [
+            "tools.select",
+            "tools.learn",
+            "tools.reliability",
+            "planning",
+            "rag"
+          ]
+        },
+        {
+          "categories": [
+            "cs.MA",
+            "cs.AI",
+            "cs.CL",
+            "cs.RO"
+          ],
+          "years": [
+            2022,
+            2025
+          ],
+          "id": "tools.learn",
+          "zh": "工具学习",
+          "en": "Learning tool use",
+          "question": "模型从哪些示例学习工具使用？",
+          "description": "Learning tool use within agent tool use. Study evidence about tool learning, toolformer, learning to use tools in this setting.",
+          "keywords": [
+            "tool learning"
+          ],
+          "aliases": [
+            "toolformer",
+            "learning to use tools",
+            "tool instruction tuning"
+          ],
+          "inclusion": "Require abstract evidence about learning tool use in the context of agent tool use.",
+          "exclusion": "Exclude uses of tool learning outside agent tool use and mentions only in related work.",
+          "adjacent": [
+            "tools.select",
+            "tools.api",
+            "tools.reliability"
+          ],
+          "hard_negative_sources": [
+            "tools.select",
+            "tools.api",
+            "tools.reliability",
+            "planning",
+            "rag"
+          ]
+        },
+        {
+          "categories": [
+            "cs.MA",
+            "cs.AI",
+            "cs.CL",
+            "cs.RO"
+          ],
+          "years": [
+            2022,
+            2025
+          ],
+          "id": "tools.reliability",
+          "zh": "调用可靠性",
+          "en": "Tool reliability",
+          "question": "如何监测与恢复执行错误？",
+          "description": "Tool reliability within agent tool use. Study evidence about tool errors, tool failure, execution feedback in this setting.",
+          "keywords": [
+            "tool errors"
+          ],
+          "aliases": [
+            "tool failure",
+            "execution feedback",
+            "tool reliability"
+          ],
+          "inclusion": "Require abstract evidence about tool reliability in the context of agent tool use.",
+          "exclusion": "Exclude uses of tool errors outside agent tool use and mentions only in related work.",
+          "adjacent": [
+            "tools.select",
+            "tools.api",
+            "tools.learn"
+          ],
+          "hard_negative_sources": [
+            "tools.select",
+            "tools.api",
+            "tools.learn",
+            "planning",
+            "rag"
+          ]
+        }
+      ]
+    },
+    {
+      "categories": [
+        "cs.MA",
+        "cs.AI",
+        "cs.CL",
+        "cs.RO"
+      ],
+      "years": [
+        2022,
+        2025
+      ],
+      "id": "memory",
+      "zh": "Agent 记忆机制",
+      "en": "Agent memory",
+      "domain": "Agents",
+      "description": "Methods and evaluation of agent memory in AI research, including working memory, long-term memory, experience retrieval, memory updating.",
+      "question": "智能体怎样保存和再次使用经历？",
+      "keywords": [
+        "agent memory"
+      ],
+      "aliases": [
+        "language agents",
+        "llm agents",
+        "agentic memory",
+        "memory augmented agents"
+      ],
+      "inclusion": "The abstract studies a method, evaluation or application of agent memory.",
+      "exclusion": "Exclude incidental mentions of agent memory without a research contribution.",
+      "adjacent": [
+        "context",
+        "planning"
+      ],
+      "hard_negative_sources": [
+        "context",
+        "planning"
+      ],
+      "subtopics": [
+        {
+          "categories": [
+            "cs.MA",
+            "cs.AI",
+            "cs.CL",
+            "cs.RO"
+          ],
+          "years": [
+            2022,
+            2025
+          ],
+          "id": "memory.short",
+          "zh": "短期记忆",
+          "en": "Working memory",
+          "question": "当前任务的中间状态如何保留？",
+          "description": "Working memory within agent memory. Study evidence about working memory, short term memory, context buffer in this setting.",
+          "keywords": [
+            "working memory"
+          ],
+          "aliases": [
+            "short term memory",
+            "context buffer",
+            "scratchpad"
+          ],
+          "inclusion": "Require abstract evidence about working memory in the context of agent memory.",
+          "exclusion": "Exclude uses of working memory outside agent memory and mentions only in related work.",
+          "adjacent": [
+            "memory.long",
+            "memory.retrieve",
+            "memory.update"
+          ],
+          "hard_negative_sources": [
+            "memory.long",
+            "memory.retrieve",
+            "memory.update",
+            "context",
+            "planning"
+          ]
+        },
+        {
+          "categories": [
+            "cs.MA",
+            "cs.AI",
+            "cs.CL",
+            "cs.RO"
+          ],
+          "years": [
+            2022,
+            2025
+          ],
+          "id": "memory.long",
+          "zh": "长期记忆",
+          "en": "Long-term memory",
+          "question": "跨任务信息怎样长期存储？",
+          "description": "Long-term memory within agent memory. Study evidence about long term memory, persistent memory, episodic memory in this setting.",
+          "keywords": [
+            "long term memory"
+          ],
+          "aliases": [
+            "persistent memory",
+            "episodic memory"
+          ],
+          "inclusion": "Require abstract evidence about long-term memory in the context of agent memory.",
+          "exclusion": "Exclude uses of long term memory outside agent memory and mentions only in related work.",
+          "adjacent": [
+            "memory.short",
+            "memory.retrieve",
+            "memory.update"
+          ],
+          "hard_negative_sources": [
+            "memory.short",
+            "memory.retrieve",
+            "memory.update",
+            "context",
+            "planning"
+          ]
+        },
+        {
+          "categories": [
+            "cs.MA",
+            "cs.AI",
+            "cs.CL",
+            "cs.RO"
+          ],
+          "years": [
+            2022,
+            2025
+          ],
+          "id": "memory.retrieve",
+          "zh": "经验检索",
+          "en": "Experience retrieval",
+          "question": "如何选择适用于当前情境的经验？",
+          "description": "Experience retrieval within agent memory. Study evidence about experience retrieval, memory retrieval, retrieving memories in this setting.",
+          "keywords": [
+            "experience retrieval"
+          ],
+          "aliases": [
+            "memory retrieval",
+            "retrieving memories",
+            "episodic retrieval"
+          ],
+          "inclusion": "Require abstract evidence about experience retrieval in the context of agent memory.",
+          "exclusion": "Exclude uses of experience retrieval outside agent memory and mentions only in related work.",
+          "adjacent": [
+            "memory.short",
+            "memory.long",
+            "memory.update"
+          ],
+          "hard_negative_sources": [
+            "memory.short",
+            "memory.long",
+            "memory.update",
+            "context",
+            "planning"
+          ]
+        },
+        {
+          "categories": [
+            "cs.MA",
+            "cs.AI",
+            "cs.CL",
+            "cs.RO"
+          ],
+          "years": [
+            2022,
+            2025
+          ],
+          "id": "memory.update",
+          "zh": "记忆更新",
+          "en": "Memory updating",
+          "question": "新增证据如何改变已有记忆？",
+          "description": "Memory updating within agent memory. Study evidence about memory update, memory consolidation, memory editing in this setting.",
+          "keywords": [
+            "memory update"
+          ],
+          "aliases": [
+            "memory consolidation",
+            "memory editing",
+            "forgetting"
+          ],
+          "inclusion": "Require abstract evidence about memory updating in the context of agent memory.",
+          "exclusion": "Exclude uses of memory update outside agent memory and mentions only in related work.",
+          "adjacent": [
+            "memory.short",
+            "memory.long",
+            "memory.retrieve"
+          ],
+          "hard_negative_sources": [
+            "memory.short",
+            "memory.long",
+            "memory.retrieve",
+            "context",
+            "planning"
+          ]
+        }
+      ]
+    },
+    {
+      "categories": [
+        "cs.LG",
+        "cs.AI",
+        "cs.MA",
+        "stat.ML",
+        "cs.RO"
+      ],
+      "years": [
+        2013,
+        2025
+      ],
+      "id": "drl",
+      "zh": "深度强化学习",
+      "en": "Deep reinforcement learning",
+      "domain": "RL",
+      "description": "Methods and evaluation of deep reinforcement learning in AI research, including value-based reinforcement learning, policy gradients, exploration in reinforcement learning, experience replay.",
+      "question": "策略或价值函数怎样从交互经验学习？",
+      "keywords": [
+        "deep reinforcement learning"
+      ],
+      "aliases": [
+        "deep q learning",
+        "deep q network",
+        "policy gradient",
+        "actor critic",
+        "deep rl",
+        "reinforcement learning"
+      ],
+      "inclusion": "The abstract studies a method, evaluation or application of deep reinforcement learning.",
+      "exclusion": "Exclude incidental mentions of deep reinforcement learning without a research contribution.",
+      "adjacent": [
+        "marl",
+        "offline"
+      ],
+      "hard_negative_sources": [
+        "marl",
+        "offline"
+      ],
+      "subtopics": [
+        {
+          "categories": [
+            "cs.LG",
+            "cs.AI",
+            "cs.MA",
+            "stat.ML",
+            "cs.RO"
+          ],
+          "years": [
+            2013,
+            2025
+          ],
+          "id": "drl.value",
+          "zh": "价值函数方法",
+          "en": "Value-based reinforcement learning",
+          "question": "哪些价值估计与更新策略用于选择动作？",
+          "description": "Value-based reinforcement learning within deep reinforcement learning. Study evidence about q learning, q network, value function in this setting.",
+          "keywords": [
+            "q learning"
+          ],
+          "aliases": [
+            "q network",
+            "value function",
+            "value based",
+            "temporal difference",
+            "bellman",
+            "dqn"
+          ],
+          "inclusion": "Require abstract evidence about value-based reinforcement learning in the context of deep reinforcement learning.",
+          "exclusion": "Exclude uses of q learning outside deep reinforcement learning and mentions only in related work.",
+          "adjacent": [
+            "drl.gradient",
+            "drl.explore",
+            "drl.replay"
+          ],
+          "hard_negative_sources": [
+            "drl.gradient",
+            "drl.explore",
+            "drl.replay",
+            "marl",
+            "offline"
+          ]
+        },
+        {
+          "categories": [
+            "cs.LG",
+            "cs.AI",
+            "cs.MA",
+            "stat.ML",
+            "cs.RO"
+          ],
+          "years": [
+            2013,
+            2025
+          ],
+          "id": "drl.gradient",
+          "zh": "策略梯度",
+          "en": "Policy gradients",
+          "question": "如何估计策略梯度并稳定策略更新？",
+          "description": "Policy gradients within deep reinforcement learning. Study evidence about policy gradient, actor critic, policy optimization in this setting.",
+          "keywords": [
+            "policy gradient"
+          ],
+          "aliases": [
+            "actor critic",
+            "policy optimization",
+            "reinforce algorithm"
+          ],
+          "inclusion": "Require abstract evidence about policy gradients in the context of deep reinforcement learning.",
+          "exclusion": "Exclude uses of policy gradient outside deep reinforcement learning and mentions only in related work.",
+          "adjacent": [
+            "drl.value",
+            "drl.explore",
+            "drl.replay"
+          ],
+          "hard_negative_sources": [
+            "drl.value",
+            "drl.explore",
+            "drl.replay",
+            "marl",
+            "offline"
+          ]
+        },
+        {
+          "categories": [
+            "cs.LG",
+            "cs.AI",
+            "cs.MA",
+            "stat.ML",
+            "cs.RO"
+          ],
+          "years": [
+            2013,
+            2025
+          ],
+          "id": "drl.explore",
+          "zh": "探索机制",
+          "en": "Exploration in reinforcement learning",
+          "question": "如何在不确定环境下引导探索？",
+          "description": "Exploration in reinforcement learning within deep reinforcement learning. Study evidence about exploration, intrinsic motivation, curiosity driven in this setting.",
+          "keywords": [
+            "exploration"
+          ],
+          "aliases": [
+            "intrinsic motivation",
+            "curiosity driven",
+            "exploration bonus",
+            "exploration exploitation"
+          ],
+          "inclusion": "Require abstract evidence about exploration in reinforcement learning in the context of deep reinforcement learning.",
+          "exclusion": "Exclude uses of exploration outside deep reinforcement learning and mentions only in related work.",
+          "adjacent": [
+            "drl.value",
+            "drl.gradient",
+            "drl.replay"
+          ],
+          "hard_negative_sources": [
+            "drl.value",
+            "drl.gradient",
+            "drl.replay",
+            "marl",
+            "offline"
+          ]
+        },
+        {
+          "categories": [
+            "cs.LG",
+            "cs.AI",
+            "cs.MA",
+            "stat.ML",
+            "cs.RO"
+          ],
+          "years": [
+            2013,
+            2025
+          ],
+          "id": "drl.replay",
+          "zh": "经验回放",
+          "en": "Experience replay",
+          "question": "如何存储、选择和复用历史转移？",
+          "description": "Experience replay within deep reinforcement learning. Study evidence about experience replay, replay buffer, replay memory in this setting.",
+          "keywords": [
+            "experience replay"
+          ],
+          "aliases": [
+            "replay buffer",
+            "replay memory",
+            "prioritized replay",
+            "hindsight experience"
+          ],
+          "inclusion": "Require abstract evidence about experience replay in the context of deep reinforcement learning.",
+          "exclusion": "Exclude uses of experience replay outside deep reinforcement learning and mentions only in related work.",
+          "adjacent": [
+            "drl.value",
+            "drl.gradient",
+            "drl.explore"
+          ],
+          "hard_negative_sources": [
+            "drl.value",
+            "drl.gradient",
+            "drl.explore",
+            "marl",
+            "offline"
+          ]
+        }
+      ]
+    },
+    {
+      "categories": [
+        "cs.LG",
+        "cs.AI",
+        "cs.MA",
+        "stat.ML",
+        "cs.RO"
+      ],
+      "years": [
+        2015,
+        2025
+      ],
+      "id": "marl",
+      "zh": "多智能体强化学习",
+      "en": "Multi-agent reinforcement learning",
+      "domain": "RL",
+      "description": "Methods and evaluation of multi-agent reinforcement learning in AI research, including cooperative learning, credit assignment, learned communication, centralized training.",
+      "question": "多智能体如何通过交互反馈学习协作？",
+      "keywords": [
+        "multi agent reinforcement learning"
+      ],
+      "aliases": [
+        "marl",
+        "multiagent reinforcement learning"
+      ],
+      "inclusion": "The abstract studies a method, evaluation or application of multi-agent reinforcement learning.",
+      "exclusion": "Exclude incidental mentions of multi-agent reinforcement learning without a research contribution.",
+      "adjacent": [
+        "drl",
+        "collaboration"
+      ],
+      "hard_negative_sources": [
+        "drl",
+        "collaboration"
+      ],
+      "subtopics": [
+        {
+          "categories": [
+            "cs.LG",
+            "cs.AI",
+            "cs.MA",
+            "stat.ML",
+            "cs.RO"
+          ],
+          "years": [
+            2015,
+            2025
+          ],
+          "id": "marl.cooperate",
+          "zh": "协作学习",
+          "en": "Cooperative learning",
+          "question": "怎样通过联合目标学习合作策略？",
+          "description": "Cooperative learning within multi-agent reinforcement learning. Study evidence about cooperative marl, cooperative multi agent, cooperative learning in this setting.",
+          "keywords": [
+            "cooperative marl"
+          ],
+          "aliases": [
+            "cooperative multi agent",
+            "cooperative learning",
+            "team reward"
+          ],
+          "inclusion": "Require abstract evidence about cooperative learning in the context of multi-agent reinforcement learning.",
+          "exclusion": "Exclude uses of cooperative marl outside multi-agent reinforcement learning and mentions only in related work.",
+          "adjacent": [
+            "marl.credit",
+            "marl.communicate",
+            "marl.central"
+          ],
+          "hard_negative_sources": [
+            "marl.credit",
+            "marl.communicate",
+            "marl.central",
+            "drl",
+            "collaboration"
+          ]
+        },
+        {
+          "categories": [
+            "cs.LG",
+            "cs.AI",
+            "cs.MA",
+            "stat.ML",
+            "cs.RO"
+          ],
+          "years": [
+            2015,
+            2025
+          ],
+          "id": "marl.credit",
+          "zh": "信用分配",
+          "en": "Credit assignment",
+          "question": "共享收益如何归因于单个智能体？",
+          "description": "Credit assignment within multi-agent reinforcement learning. Study evidence about credit assignment, value decomposition, counterfactual baseline in this setting.",
+          "keywords": [
+            "credit assignment"
+          ],
+          "aliases": [
+            "value decomposition",
+            "counterfactual baseline",
+            "mixing network"
+          ],
+          "inclusion": "Require abstract evidence about credit assignment in the context of multi-agent reinforcement learning.",
+          "exclusion": "Exclude uses of credit assignment outside multi-agent reinforcement learning and mentions only in related work.",
+          "adjacent": [
+            "marl.cooperate",
+            "marl.communicate",
+            "marl.central"
+          ],
+          "hard_negative_sources": [
+            "marl.cooperate",
+            "marl.communicate",
+            "marl.central",
+            "drl",
+            "collaboration"
+          ]
+        },
+        {
+          "categories": [
+            "cs.LG",
+            "cs.AI",
+            "cs.MA",
+            "stat.ML",
+            "cs.RO"
+          ],
+          "years": [
+            2015,
+            2025
+          ],
+          "id": "marl.communicate",
+          "zh": "通信学习",
+          "en": "Learned communication",
+          "question": "如何通过学习得到通信内容和协议？",
+          "description": "Learned communication within multi-agent reinforcement learning. Study evidence about learned communication, emergent communication, communication learning in this setting.",
+          "keywords": [
+            "learned communication"
+          ],
+          "aliases": [
+            "emergent communication",
+            "communication learning",
+            "communication protocol"
+          ],
+          "inclusion": "Require abstract evidence about learned communication in the context of multi-agent reinforcement learning.",
+          "exclusion": "Exclude uses of learned communication outside multi-agent reinforcement learning and mentions only in related work.",
+          "adjacent": [
+            "marl.cooperate",
+            "marl.credit",
+            "marl.central"
+          ],
+          "hard_negative_sources": [
+            "marl.cooperate",
+            "marl.credit",
+            "marl.central",
+            "drl",
+            "collaboration"
+          ]
+        },
+        {
+          "categories": [
+            "cs.LG",
+            "cs.AI",
+            "cs.MA",
+            "stat.ML",
+            "cs.RO"
+          ],
+          "years": [
+            2015,
+            2025
+          ],
+          "id": "marl.central",
+          "zh": "集中式训练",
+          "en": "Centralized training",
+          "question": "训练可用的全局信息与执行时的局部信息如何协调？",
+          "description": "Centralized training within multi-agent reinforcement learning. Study evidence about centralized training, centralised training, centralized critic in this setting.",
+          "keywords": [
+            "centralized training"
+          ],
+          "aliases": [
+            "centralised training",
+            "centralized critic",
+            "ctde"
+          ],
+          "inclusion": "Require abstract evidence about centralized training in the context of multi-agent reinforcement learning.",
+          "exclusion": "Exclude uses of centralized training outside multi-agent reinforcement learning and mentions only in related work.",
+          "adjacent": [
+            "marl.cooperate",
+            "marl.credit",
+            "marl.communicate"
+          ],
+          "hard_negative_sources": [
+            "marl.cooperate",
+            "marl.credit",
+            "marl.communicate",
+            "drl",
+            "collaboration"
+          ]
+        }
+      ]
+    },
+    {
+      "categories": [
+        "cs.LG",
+        "cs.AI",
+        "cs.MA",
+        "stat.ML",
+        "cs.RO"
+      ],
+      "years": [
+        2015,
+        2025
+      ],
+      "id": "offline",
+      "zh": "离线强化学习",
+      "en": "Offline reinforcement learning",
+      "domain": "RL",
+      "description": "Methods and evaluation of offline reinforcement learning in AI research, including conservative values, out-of-distribution actions, behavior constraints, offline-to-online learning.",
+      "question": "离线数据如何约束策略学习？",
+      "keywords": [
+        "offline reinforcement learning"
+      ],
+      "aliases": [
+        "offline rl",
+        "batch reinforcement learning"
+      ],
+      "inclusion": "The abstract studies a method, evaluation or application of offline reinforcement learning.",
+      "exclusion": "Exclude incidental mentions of offline reinforcement learning without a research contribution.",
+      "adjacent": [
+        "drl",
+        "marl"
+      ],
+      "hard_negative_sources": [
+        "drl",
+        "marl"
+      ],
+      "subtopics": [
+        {
+          "categories": [
+            "cs.LG",
+            "cs.AI",
+            "cs.MA",
+            "stat.ML",
+            "cs.RO"
+          ],
+          "years": [
+            2015,
+            2025
+          ],
+          "id": "offline.conservative",
+          "zh": "保守价值估计",
+          "en": "Conservative values",
+          "question": "如何通过保守估计控制过高价值？",
+          "description": "Conservative values within offline reinforcement learning. Study evidence about conservative q learning, conservative value, pessimism in this setting.",
+          "keywords": [
+            "conservative q learning"
+          ],
+          "aliases": [
+            "conservative value",
+            "pessimism",
+            "pessimistic"
+          ],
+          "inclusion": "Require abstract evidence about conservative values in the context of offline reinforcement learning.",
+          "exclusion": "Exclude uses of conservative q learning outside offline reinforcement learning and mentions only in related work.",
+          "adjacent": [
+            "offline.ood",
+            "offline.behavior",
+            "offline.online"
+          ],
+          "hard_negative_sources": [
+            "offline.ood",
+            "offline.behavior",
+            "offline.online",
+            "drl",
+            "marl"
+          ]
+        },
+        {
+          "categories": [
+            "cs.LG",
+            "cs.AI",
+            "cs.MA",
+            "stat.ML",
+            "cs.RO"
+          ],
+          "years": [
+            2015,
+            2025
+          ],
+          "id": "offline.ood",
+          "zh": "分布外动作",
+          "en": "Out-of-distribution actions",
+          "question": "怎样识别数据覆盖范围之外的动作？",
+          "description": "Out-of-distribution actions within offline reinforcement learning. Study evidence about out of distribution actions, distribution shift, extrapolation error in this setting.",
+          "keywords": [
+            "out of distribution actions"
+          ],
+          "aliases": [
+            "distribution shift",
+            "extrapolation error",
+            "unsupported actions"
+          ],
+          "inclusion": "Require abstract evidence about out-of-distribution actions in the context of offline reinforcement learning.",
+          "exclusion": "Exclude uses of out of distribution actions outside offline reinforcement learning and mentions only in related work.",
+          "adjacent": [
+            "offline.conservative",
+            "offline.behavior",
+            "offline.online"
+          ],
+          "hard_negative_sources": [
+            "offline.conservative",
+            "offline.behavior",
+            "offline.online",
+            "drl",
+            "marl"
+          ]
+        },
+        {
+          "categories": [
+            "cs.LG",
+            "cs.AI",
+            "cs.MA",
+            "stat.ML",
+            "cs.RO"
+          ],
+          "years": [
+            2015,
+            2025
+          ],
+          "id": "offline.behavior",
+          "zh": "行为约束",
+          "en": "Behavior constraints",
+          "question": "如何限制策略偏离数据生成行为？",
+          "description": "Behavior constraints within offline reinforcement learning. Study evidence about behavior constraint, behavior regularization, behavior cloning in this setting.",
+          "keywords": [
+            "behavior constraint"
+          ],
+          "aliases": [
+            "behavior regularization",
+            "behavior cloning",
+            "behavior policy"
+          ],
+          "inclusion": "Require abstract evidence about behavior constraints in the context of offline reinforcement learning.",
+          "exclusion": "Exclude uses of behavior constraint outside offline reinforcement learning and mentions only in related work.",
+          "adjacent": [
+            "offline.conservative",
+            "offline.ood",
+            "offline.online"
+          ],
+          "hard_negative_sources": [
+            "offline.conservative",
+            "offline.ood",
+            "offline.online",
+            "drl",
+            "marl"
+          ]
+        },
+        {
+          "categories": [
+            "cs.LG",
+            "cs.AI",
+            "cs.MA",
+            "stat.ML",
+            "cs.RO"
+          ],
+          "years": [
+            2015,
+            2025
+          ],
+          "id": "offline.online",
+          "zh": "离线到在线学习",
+          "en": "Offline-to-online learning",
+          "question": "在线交互怎样接续离线训练？",
+          "description": "Offline-to-online learning within offline reinforcement learning. Study evidence about offline to online, online fine tuning, online adaptation in this setting.",
+          "keywords": [
+            "offline to online"
+          ],
+          "aliases": [
+            "online fine tuning",
+            "online adaptation",
+            "online finetuning"
+          ],
+          "inclusion": "Require abstract evidence about offline-to-online learning in the context of offline reinforcement learning.",
+          "exclusion": "Exclude uses of offline to online outside offline reinforcement learning and mentions only in related work.",
+          "adjacent": [
+            "offline.conservative",
+            "offline.ood",
+            "offline.behavior"
+          ],
+          "hard_negative_sources": [
+            "offline.conservative",
+            "offline.ood",
+            "offline.behavior",
+            "drl",
+            "marl"
+          ]
+        }
+      ]
+    },
+    {
+      "categories": [
+        "cs.LG",
+        "stat.ML",
+        "cs.AI",
+        "cs.NE"
+      ],
+      "years": [
+        2015,
+        2025
+      ],
+      "id": "distill",
+      "zh": "知识蒸馏",
+      "en": "Knowledge distillation",
+      "domain": "Learning",
+      "description": "Methods and evaluation of knowledge distillation in AI research, including logit distillation, feature distillation, self-distillation, language model distillation.",
+      "question": "怎样把教师模型的知识传给学生？",
+      "keywords": [
+        "knowledge distillation"
+      ],
+      "aliases": [
+        "teacher student",
+        "self distillation"
+      ],
+      "inclusion": "The abstract studies a method, evaluation or application of knowledge distillation.",
+      "exclusion": "Exclude incidental mentions of knowledge distillation without a research contribution.",
+      "adjacent": [
+        "compression",
+        "peft"
+      ],
+      "hard_negative_sources": [
+        "compression",
+        "peft"
+      ],
+      "subtopics": [
+        {
+          "categories": [
+            "cs.LG",
+            "stat.ML",
+            "cs.AI",
+            "cs.NE"
+          ],
+          "years": [
+            2015,
+            2025
+          ],
+          "id": "distill.logit",
+          "zh": "Logit 蒸馏",
+          "en": "Logit distillation",
+          "question": "输出分布怎样成为监督信号？",
+          "description": "Logit distillation within knowledge distillation. Study evidence about logit distillation, soft targets, soft labels in this setting.",
+          "keywords": [
+            "logit distillation"
+          ],
+          "aliases": [
+            "soft targets",
+            "soft labels",
+            "logits"
+          ],
+          "inclusion": "Require abstract evidence about logit distillation in the context of knowledge distillation.",
+          "exclusion": "Exclude uses of logit distillation outside knowledge distillation and mentions only in related work.",
+          "adjacent": [
+            "distill.feature",
+            "distill.self",
+            "distill.llm"
+          ],
+          "hard_negative_sources": [
+            "distill.feature",
+            "distill.self",
+            "distill.llm",
+            "compression",
+            "peft"
+          ]
+        },
+        {
+          "categories": [
+            "cs.LG",
+            "stat.ML",
+            "cs.AI",
+            "cs.NE"
+          ],
+          "years": [
+            2015,
+            2025
+          ],
+          "id": "distill.feature",
+          "zh": "特征蒸馏",
+          "en": "Feature distillation",
+          "question": "如何选择与匹配中间表示？",
+          "description": "Feature distillation within knowledge distillation. Study evidence about feature distillation, intermediate features, feature transfer in this setting.",
+          "keywords": [
+            "feature distillation"
+          ],
+          "aliases": [
+            "intermediate features",
+            "feature transfer",
+            "feature imitation"
+          ],
+          "inclusion": "Require abstract evidence about feature distillation in the context of knowledge distillation.",
+          "exclusion": "Exclude uses of feature distillation outside knowledge distillation and mentions only in related work.",
+          "adjacent": [
+            "distill.logit",
+            "distill.self",
+            "distill.llm"
+          ],
+          "hard_negative_sources": [
+            "distill.logit",
+            "distill.self",
+            "distill.llm",
+            "compression",
+            "peft"
+          ]
+        },
+        {
+          "categories": [
+            "cs.LG",
+            "stat.ML",
+            "cs.AI",
+            "cs.NE"
+          ],
+          "years": [
+            2015,
+            2025
+          ],
+          "id": "distill.self",
+          "zh": "自蒸馏",
+          "en": "Self-distillation",
+          "question": "模型如何利用自身预测进行蒸馏？",
+          "description": "Self-distillation within knowledge distillation. Study evidence about self distillation, self distilling, born again networks in this setting.",
+          "keywords": [
+            "self distillation"
+          ],
+          "aliases": [
+            "self distilling",
+            "born again networks"
+          ],
+          "inclusion": "Require abstract evidence about self-distillation in the context of knowledge distillation.",
+          "exclusion": "Exclude uses of self distillation outside knowledge distillation and mentions only in related work.",
+          "adjacent": [
+            "distill.logit",
+            "distill.feature",
+            "distill.llm"
+          ],
+          "hard_negative_sources": [
+            "distill.logit",
+            "distill.feature",
+            "distill.llm",
+            "compression",
+            "peft"
+          ]
+        },
+        {
+          "categories": [
+            "cs.LG",
+            "stat.ML",
+            "cs.AI",
+            "cs.NE"
+          ],
+          "years": [
+            2015,
+            2025
+          ],
+          "id": "distill.llm",
+          "zh": "大模型蒸馏",
+          "en": "Language model distillation",
+          "question": "语言模型的生成或推理能力怎样迁移？",
+          "description": "Language model distillation within knowledge distillation. Study evidence about language model distillation, large language model, reasoning distillation in this setting.",
+          "keywords": [
+            "language model distillation"
+          ],
+          "aliases": [
+            "large language model",
+            "reasoning distillation",
+            "distilling llm"
+          ],
+          "inclusion": "Require abstract evidence about language model distillation in the context of knowledge distillation.",
+          "exclusion": "Exclude uses of language model distillation outside knowledge distillation and mentions only in related work.",
+          "adjacent": [
+            "distill.logit",
+            "distill.feature",
+            "distill.self"
+          ],
+          "hard_negative_sources": [
+            "distill.logit",
+            "distill.feature",
+            "distill.self",
+            "compression",
+            "peft"
+          ]
+        }
+      ]
+    },
+    {
+      "categories": [
+        "cs.LG",
+        "stat.ML",
+        "cs.AI",
+        "cs.NE"
+      ],
+      "years": [
+        2015,
+        2025
+      ],
+      "id": "compression",
+      "zh": "模型压缩与量化",
+      "en": "Model compression",
+      "domain": "Learning",
+      "description": "Methods and evaluation of model compression in AI research, including network pruning, post-training quantization, quantization-aware training, low-bit quantization.",
+      "question": "模型资源开销可通过哪些机制降低？",
+      "keywords": [
+        "model compression"
+      ],
+      "aliases": [
+        "network compression",
+        "neural network quantization",
+        "quantization",
+        "network pruning"
+      ],
+      "inclusion": "The abstract studies a method, evaluation or application of model compression.",
+      "exclusion": "Exclude incidental mentions of model compression without a research contribution.",
+      "adjacent": [
+        "distill",
+        "peft"
+      ],
+      "hard_negative_sources": [
+        "distill",
+        "peft"
+      ],
+      "subtopics": [
+        {
+          "categories": [
+            "cs.LG",
+            "stat.ML",
+            "cs.AI",
+            "cs.NE"
+          ],
+          "years": [
+            2015,
+            2025
+          ],
+          "id": "compression.prune",
+          "zh": "模型剪枝",
+          "en": "Network pruning",
+          "question": "怎样识别与移除冗余参数？",
+          "description": "Network pruning within model compression. Study evidence about network pruning, weight pruning, structured pruning in this setting.",
+          "keywords": [
+            "network pruning"
+          ],
+          "aliases": [
+            "weight pruning",
+            "structured pruning",
+            "unstructured pruning"
+          ],
+          "inclusion": "Require abstract evidence about network pruning in the context of model compression.",
+          "exclusion": "Exclude uses of network pruning outside model compression and mentions only in related work.",
+          "adjacent": [
+            "compression.ptq",
+            "compression.qat",
+            "compression.lowbit"
+          ],
+          "hard_negative_sources": [
+            "compression.ptq",
+            "compression.qat",
+            "compression.lowbit",
+            "distill",
+            "peft"
+          ]
+        },
+        {
+          "categories": [
+            "cs.LG",
+            "stat.ML",
+            "cs.AI",
+            "cs.NE"
+          ],
+          "years": [
+            2015,
+            2025
+          ],
+          "id": "compression.ptq",
+          "zh": "训练后量化",
+          "en": "Post-training quantization",
+          "question": "校准数据如何决定量化尺度？",
+          "description": "Post-training quantization within model compression. Study evidence about post training quantization, ptq, calibration data in this setting.",
+          "keywords": [
+            "post training quantization"
+          ],
+          "aliases": [
+            "ptq",
+            "calibration data"
+          ],
+          "inclusion": "Require abstract evidence about post-training quantization in the context of model compression.",
+          "exclusion": "Exclude uses of post training quantization outside model compression and mentions only in related work.",
+          "adjacent": [
+            "compression.prune",
+            "compression.qat",
+            "compression.lowbit"
+          ],
+          "hard_negative_sources": [
+            "compression.prune",
+            "compression.qat",
+            "compression.lowbit",
+            "distill",
+            "peft"
+          ]
+        },
+        {
+          "categories": [
+            "cs.LG",
+            "stat.ML",
+            "cs.AI",
+            "cs.NE"
+          ],
+          "years": [
+            2015,
+            2025
+          ],
+          "id": "compression.qat",
+          "zh": "量化感知训练",
+          "en": "Quantization-aware training",
+          "question": "训练如何纳入离散化误差？",
+          "description": "Quantization-aware training within model compression. Study evidence about quantization aware training, qat, fake quantization in this setting.",
+          "keywords": [
+            "quantization aware training"
+          ],
+          "aliases": [
+            "qat",
+            "fake quantization"
+          ],
+          "inclusion": "Require abstract evidence about quantization-aware training in the context of model compression.",
+          "exclusion": "Exclude uses of quantization aware training outside model compression and mentions only in related work.",
+          "adjacent": [
+            "compression.prune",
+            "compression.ptq",
+            "compression.lowbit"
+          ],
+          "hard_negative_sources": [
+            "compression.prune",
+            "compression.ptq",
+            "compression.lowbit",
+            "distill",
+            "peft"
+          ]
+        },
+        {
+          "categories": [
+            "cs.LG",
+            "stat.ML",
+            "cs.AI",
+            "cs.NE"
+          ],
+          "years": [
+            2015,
+            2025
+          ],
+          "id": "compression.lowbit",
+          "zh": "低比特量化",
+          "en": "Low-bit quantization",
+          "question": "极低精度如何改变表达能力与开销？",
+          "description": "Low-bit quantization within model compression. Study evidence about low bit quantization, binary neural networks, 4 bit in this setting.",
+          "keywords": [
+            "low bit quantization"
+          ],
+          "aliases": [
+            "binary neural networks",
+            "4 bit",
+            "ternary quantization"
+          ],
+          "inclusion": "Require abstract evidence about low-bit quantization in the context of model compression.",
+          "exclusion": "Exclude uses of low bit quantization outside model compression and mentions only in related work.",
+          "adjacent": [
+            "compression.prune",
+            "compression.ptq",
+            "compression.qat"
+          ],
+          "hard_negative_sources": [
+            "compression.prune",
+            "compression.ptq",
+            "compression.qat",
+            "distill",
+            "peft"
+          ]
+        }
+      ]
+    },
+    {
+      "categories": [
+        "cs.LG",
+        "stat.ML",
+        "cs.AI",
+        "cs.NE"
+      ],
+      "years": [
+        2018,
+        2025
+      ],
+      "id": "peft",
+      "zh": "参数高效微调",
+      "en": "Parameter-efficient fine-tuning",
+      "domain": "Learning",
+      "description": "Methods and evaluation of parameter-efficient fine-tuning in AI research, including low-rank adaptation, adapter tuning, prefix tuning, soft prompt tuning.",
+      "question": "怎样用少量可训练参数适配新任务？",
+      "keywords": [
+        "parameter efficient fine tuning"
+      ],
+      "aliases": [
+        "parameter efficient tuning",
+        "peft",
+        "low rank adaptation"
+      ],
+      "inclusion": "The abstract studies a method, evaluation or application of parameter-efficient fine-tuning.",
+      "exclusion": "Exclude incidental mentions of parameter-efficient fine-tuning without a research contribution.",
+      "adjacent": [
+        "compression",
+        "alignment"
+      ],
+      "hard_negative_sources": [
+        "compression",
+        "alignment"
+      ],
+      "subtopics": [
+        {
+          "categories": [
+            "cs.LG",
+            "stat.ML",
+            "cs.AI",
+            "cs.NE"
+          ],
+          "years": [
+            2018,
+            2025
+          ],
+          "id": "peft.lora",
+          "zh": "LoRA",
+          "en": "Low-rank adaptation",
+          "question": "低秩更新怎样分配适配容量？",
+          "description": "Low-rank adaptation within parameter-efficient fine-tuning. Study evidence about low rank adaptation, lora, low rank adapters in this setting.",
+          "keywords": [
+            "low rank adaptation"
+          ],
+          "aliases": [
+            "lora",
+            "low rank adapters"
+          ],
+          "inclusion": "Require abstract evidence about low-rank adaptation in the context of parameter-efficient fine-tuning.",
+          "exclusion": "Exclude uses of low rank adaptation outside parameter-efficient fine-tuning and mentions only in related work.",
+          "adjacent": [
+            "peft.adapter",
+            "peft.prefix",
+            "peft.prompt"
+          ],
+          "hard_negative_sources": [
+            "peft.adapter",
+            "peft.prefix",
+            "peft.prompt",
+            "compression",
+            "alignment"
+          ]
+        },
+        {
+          "categories": [
+            "cs.LG",
+            "stat.ML",
+            "cs.AI",
+            "cs.NE"
+          ],
+          "years": [
+            2018,
+            2025
+          ],
+          "id": "peft.adapter",
+          "zh": "Adapter",
+          "en": "Adapter tuning",
+          "question": "适配模块插在哪里，如何共享？",
+          "description": "Adapter tuning within parameter-efficient fine-tuning. Study evidence about adapter tuning, bottleneck adapters, adapter modules in this setting.",
+          "keywords": [
+            "adapter tuning"
+          ],
+          "aliases": [
+            "bottleneck adapters",
+            "adapter modules",
+            "adapters"
+          ],
+          "inclusion": "Require abstract evidence about adapter tuning in the context of parameter-efficient fine-tuning.",
+          "exclusion": "Exclude uses of adapter tuning outside parameter-efficient fine-tuning and mentions only in related work.",
+          "adjacent": [
+            "peft.lora",
+            "peft.prefix",
+            "peft.prompt"
+          ],
+          "hard_negative_sources": [
+            "peft.lora",
+            "peft.prefix",
+            "peft.prompt",
+            "compression",
+            "alignment"
+          ]
+        },
+        {
+          "categories": [
+            "cs.LG",
+            "stat.ML",
+            "cs.AI",
+            "cs.NE"
+          ],
+          "years": [
+            2018,
+            2025
+          ],
+          "id": "peft.prefix",
+          "zh": "Prefix Tuning",
+          "en": "Prefix tuning",
+          "question": "前缀向量怎样控制各层生成行为？",
+          "description": "Prefix tuning within parameter-efficient fine-tuning. Study evidence about prefix tuning, continuous prefix, prefix vectors in this setting.",
+          "keywords": [
+            "prefix tuning"
+          ],
+          "aliases": [
+            "continuous prefix",
+            "prefix vectors"
+          ],
+          "inclusion": "Require abstract evidence about prefix tuning in the context of parameter-efficient fine-tuning.",
+          "exclusion": "Exclude uses of prefix tuning outside parameter-efficient fine-tuning and mentions only in related work.",
+          "adjacent": [
+            "peft.lora",
+            "peft.adapter",
+            "peft.prompt"
+          ],
+          "hard_negative_sources": [
+            "peft.lora",
+            "peft.adapter",
+            "peft.prompt",
+            "compression",
+            "alignment"
+          ]
+        },
+        {
+          "categories": [
+            "cs.LG",
+            "stat.ML",
+            "cs.AI",
+            "cs.NE"
+          ],
+          "years": [
+            2018,
+            2025
+          ],
+          "id": "peft.prompt",
+          "zh": "Prompt Tuning",
+          "en": "Soft prompt tuning",
+          "question": "可训练提示如何适应目标任务？",
+          "description": "Soft prompt tuning within parameter-efficient fine-tuning. Study evidence about prompt tuning, soft prompts, continuous prompts in this setting.",
+          "keywords": [
+            "prompt tuning"
+          ],
+          "aliases": [
+            "soft prompts",
+            "continuous prompts"
+          ],
+          "inclusion": "Require abstract evidence about soft prompt tuning in the context of parameter-efficient fine-tuning.",
+          "exclusion": "Exclude uses of prompt tuning outside parameter-efficient fine-tuning and mentions only in related work.",
+          "adjacent": [
+            "peft.lora",
+            "peft.adapter",
+            "peft.prefix"
+          ],
+          "hard_negative_sources": [
+            "peft.lora",
+            "peft.adapter",
+            "peft.prefix",
+            "compression",
+            "alignment"
+          ]
+        }
+      ]
+    },
+    {
+      "categories": [
+        "cs.LG",
+        "stat.ML",
+        "cs.AI",
+        "cs.NE"
+      ],
+      "years": [
+        2016,
+        2025
+      ],
+      "id": "federated",
+      "zh": "联邦学习",
+      "en": "Federated learning",
+      "domain": "Learning",
+      "description": "Methods and evaluation of federated learning in AI research, including non-iid data, privacy preservation, communication efficiency, personalized federated learning.",
+      "question": "分布式参与方如何协同训练模型？",
+      "keywords": [
+        "federated learning"
+      ],
+      "aliases": [
+        "federated optimization",
+        "federated training"
+      ],
+      "inclusion": "The abstract studies a method, evaluation or application of federated learning.",
+      "exclusion": "Exclude incidental mentions of federated learning without a research contribution.",
+      "adjacent": [
+        "continual",
+        "compression"
+      ],
+      "hard_negative_sources": [
+        "continual",
+        "compression"
+      ],
+      "subtopics": [
+        {
+          "categories": [
+            "cs.LG",
+            "stat.ML",
+            "cs.AI",
+            "cs.NE"
+          ],
+          "years": [
+            2016,
+            2025
+          ],
+          "id": "federated.heterogeneous",
+          "zh": "非独立同分布",
+          "en": "Non-IID data",
+          "question": "客户端分布差异怎样影响优化？",
+          "description": "Non-IID data within federated learning. Study evidence about non iid, statistical heterogeneity, client drift in this setting.",
+          "keywords": [
+            "non iid"
+          ],
+          "aliases": [
+            "statistical heterogeneity",
+            "client drift",
+            "heterogeneous data"
+          ],
+          "inclusion": "Require abstract evidence about non-iid data in the context of federated learning.",
+          "exclusion": "Exclude uses of non iid outside federated learning and mentions only in related work.",
+          "adjacent": [
+            "federated.privacy",
+            "federated.communication",
+            "federated.personalize"
+          ],
+          "hard_negative_sources": [
+            "federated.privacy",
+            "federated.communication",
+            "federated.personalize",
+            "continual",
+            "compression"
+          ]
+        },
+        {
+          "categories": [
+            "cs.LG",
+            "stat.ML",
+            "cs.AI",
+            "cs.NE"
+          ],
+          "years": [
+            2016,
+            2025
+          ],
+          "id": "federated.privacy",
+          "zh": "隐私保护",
+          "en": "Privacy preservation",
+          "question": "隐私机制如何影响可用性？",
+          "description": "Privacy preservation within federated learning. Study evidence about differential privacy, secure aggregation, privacy preserving in this setting.",
+          "keywords": [
+            "differential privacy"
+          ],
+          "aliases": [
+            "secure aggregation",
+            "privacy preserving",
+            "privacy leakage"
+          ],
+          "inclusion": "Require abstract evidence about privacy preservation in the context of federated learning.",
+          "exclusion": "Exclude uses of differential privacy outside federated learning and mentions only in related work.",
+          "adjacent": [
+            "federated.heterogeneous",
+            "federated.communication",
+            "federated.personalize"
+          ],
+          "hard_negative_sources": [
+            "federated.heterogeneous",
+            "federated.communication",
+            "federated.personalize",
+            "continual",
+            "compression"
+          ]
+        },
+        {
+          "categories": [
+            "cs.LG",
+            "stat.ML",
+            "cs.AI",
+            "cs.NE"
+          ],
+          "years": [
+            2016,
+            2025
+          ],
+          "id": "federated.communication",
+          "zh": "通信效率",
+          "en": "Communication efficiency",
+          "question": "怎样减少客户端与服务器的传输？",
+          "description": "Communication efficiency within federated learning. Study evidence about communication efficiency, communication efficient, communication cost in this setting.",
+          "keywords": [
+            "communication efficiency"
+          ],
+          "aliases": [
+            "communication efficient",
+            "communication cost",
+            "gradient compression"
+          ],
+          "inclusion": "Require abstract evidence about communication efficiency in the context of federated learning.",
+          "exclusion": "Exclude uses of communication efficiency outside federated learning and mentions only in related work.",
+          "adjacent": [
+            "federated.heterogeneous",
+            "federated.privacy",
+            "federated.personalize"
+          ],
+          "hard_negative_sources": [
+            "federated.heterogeneous",
+            "federated.privacy",
+            "federated.personalize",
+            "continual",
+            "compression"
+          ]
+        },
+        {
+          "categories": [
+            "cs.LG",
+            "stat.ML",
+            "cs.AI",
+            "cs.NE"
+          ],
+          "years": [
+            2016,
+            2025
+          ],
+          "id": "federated.personalize",
+          "zh": "个性化学习",
+          "en": "Personalized federated learning",
+          "question": "共享模型如何兼顾本地需求？",
+          "description": "Personalized federated learning within federated learning. Study evidence about personalized federated, personalization, client specific in this setting.",
+          "keywords": [
+            "personalized federated"
+          ],
+          "aliases": [
+            "personalization",
+            "client specific",
+            "local adaptation"
+          ],
+          "inclusion": "Require abstract evidence about personalized federated learning in the context of federated learning.",
+          "exclusion": "Exclude uses of personalized federated outside federated learning and mentions only in related work.",
+          "adjacent": [
+            "federated.heterogeneous",
+            "federated.privacy",
+            "federated.communication"
+          ],
+          "hard_negative_sources": [
+            "federated.heterogeneous",
+            "federated.privacy",
+            "federated.communication",
+            "continual",
+            "compression"
+          ]
+        }
+      ]
+    },
+    {
+      "categories": [
+        "cs.LG",
+        "stat.ML",
+        "cs.AI",
+        "cs.NE"
+      ],
+      "years": [
+        2015,
+        2025
+      ],
+      "id": "continual",
+      "zh": "持续学习",
+      "en": "Continual learning",
+      "domain": "Learning",
+      "description": "Methods and evaluation of continual learning in AI research, including catastrophic forgetting, continual replay, regularization methods, incremental learning.",
+      "question": "学习新任务时如何保留旧知识？",
+      "keywords": [
+        "continual learning"
+      ],
+      "aliases": [
+        "lifelong learning",
+        "incremental learning"
+      ],
+      "inclusion": "The abstract studies a method, evaluation or application of continual learning.",
+      "exclusion": "Exclude incidental mentions of continual learning without a research contribution.",
+      "adjacent": [
+        "federated",
+        "distill"
+      ],
+      "hard_negative_sources": [
+        "federated",
+        "distill"
+      ],
+      "subtopics": [
+        {
+          "categories": [
+            "cs.LG",
+            "stat.ML",
+            "cs.AI",
+            "cs.NE"
+          ],
+          "years": [
+            2015,
+            2025
+          ],
+          "id": "continual.forget",
+          "zh": "灾难性遗忘",
+          "en": "Catastrophic forgetting",
+          "question": "遗忘如何定义并测量？",
+          "description": "Catastrophic forgetting within continual learning. Study evidence about catastrophic forgetting, stability plasticity, forgetting measure in this setting.",
+          "keywords": [
+            "catastrophic forgetting"
+          ],
+          "aliases": [
+            "stability plasticity",
+            "forgetting measure"
+          ],
+          "inclusion": "Require abstract evidence about catastrophic forgetting in the context of continual learning.",
+          "exclusion": "Exclude uses of catastrophic forgetting outside continual learning and mentions only in related work.",
+          "adjacent": [
+            "continual.replay",
+            "continual.regularize",
+            "continual.incremental"
+          ],
+          "hard_negative_sources": [
+            "continual.replay",
+            "continual.regularize",
+            "continual.incremental",
+            "federated",
+            "distill"
+          ]
+        },
+        {
+          "categories": [
+            "cs.LG",
+            "stat.ML",
+            "cs.AI",
+            "cs.NE"
+          ],
+          "years": [
+            2015,
+            2025
+          ],
+          "id": "continual.replay",
+          "zh": "经验回放",
+          "en": "Continual replay",
+          "question": "怎样选择旧样本或生成替代样本？",
+          "description": "Continual replay within continual learning. Study evidence about experience replay, generative replay, rehearsal in this setting.",
+          "keywords": [
+            "experience replay"
+          ],
+          "aliases": [
+            "generative replay",
+            "rehearsal",
+            "episodic memory"
+          ],
+          "inclusion": "Require abstract evidence about continual replay in the context of continual learning.",
+          "exclusion": "Exclude uses of experience replay outside continual learning and mentions only in related work.",
+          "adjacent": [
+            "continual.forget",
+            "continual.regularize",
+            "continual.incremental"
+          ],
+          "hard_negative_sources": [
+            "continual.forget",
+            "continual.regularize",
+            "continual.incremental",
+            "federated",
+            "distill"
+          ]
+        },
+        {
+          "categories": [
+            "cs.LG",
+            "stat.ML",
+            "cs.AI",
+            "cs.NE"
+          ],
+          "years": [
+            2015,
+            2025
+          ],
+          "id": "continual.regularize",
+          "zh": "正则化方法",
+          "en": "Regularization methods",
+          "question": "如何约束重要参数的改变？",
+          "description": "Regularization methods within continual learning. Study evidence about elastic weight consolidation, regularization, synaptic intelligence in this setting.",
+          "keywords": [
+            "elastic weight consolidation"
+          ],
+          "aliases": [
+            "regularization",
+            "synaptic intelligence",
+            "parameter importance"
+          ],
+          "inclusion": "Require abstract evidence about regularization methods in the context of continual learning.",
+          "exclusion": "Exclude uses of elastic weight consolidation outside continual learning and mentions only in related work.",
+          "adjacent": [
+            "continual.forget",
+            "continual.replay",
+            "continual.incremental"
+          ],
+          "hard_negative_sources": [
+            "continual.forget",
+            "continual.replay",
+            "continual.incremental",
+            "federated",
+            "distill"
+          ]
+        },
+        {
+          "categories": [
+            "cs.LG",
+            "stat.ML",
+            "cs.AI",
+            "cs.NE"
+          ],
+          "years": [
+            2015,
+            2025
+          ],
+          "id": "continual.incremental",
+          "zh": "增量学习",
+          "en": "Incremental learning",
+          "question": "任务与类别递增设置有何差异？",
+          "description": "Incremental learning within continual learning. Study evidence about class incremental, task incremental, domain incremental in this setting.",
+          "keywords": [
+            "class incremental"
+          ],
+          "aliases": [
+            "task incremental",
+            "domain incremental",
+            "incremental learning"
+          ],
+          "inclusion": "Require abstract evidence about incremental learning in the context of continual learning.",
+          "exclusion": "Exclude uses of class incremental outside continual learning and mentions only in related work.",
+          "adjacent": [
+            "continual.forget",
+            "continual.replay",
+            "continual.regularize"
+          ],
+          "hard_negative_sources": [
+            "continual.forget",
+            "continual.replay",
+            "continual.regularize",
+            "federated",
+            "distill"
+          ]
+        }
+      ]
+    },
+    {
+      "categories": [
+        "cs.LG",
+        "stat.ML",
+        "cs.AI",
+        "cs.NE"
+      ],
+      "years": [
+        2015,
+        2025
+      ],
+      "id": "xai",
+      "zh": "可解释人工智能",
+      "en": "Explainable AI",
+      "domain": "Learning",
+      "description": "Methods and evaluation of explainable ai in AI research, including feature attribution, counterfactual explanations, interpretable models, explanation reliability.",
+      "question": "如何检验解释与模型行为的关系？",
+      "keywords": [
+        "explainable ai"
+      ],
+      "aliases": [
+        "explainability",
+        "model interpretability",
+        "interpretable machine learning",
+        "model explanations"
+      ],
+      "inclusion": "The abstract studies a method, evaluation or application of explainable ai.",
+      "exclusion": "Exclude incidental mentions of explainable ai without a research contribution.",
+      "adjacent": [
+        "reasoning",
+        "alignment"
+      ],
+      "hard_negative_sources": [
+        "reasoning",
+        "alignment"
+      ],
+      "subtopics": [
+        {
+          "categories": [
+            "cs.LG",
+            "stat.ML",
+            "cs.AI",
+            "cs.NE"
+          ],
+          "years": [
+            2015,
+            2025
+          ],
+          "id": "xai.attribution",
+          "zh": "特征归因",
+          "en": "Feature attribution",
+          "question": "贡献分数怎样分配给特征？",
+          "description": "Feature attribution within explainable ai. Study evidence about feature attribution, shapley values, integrated gradients in this setting.",
+          "keywords": [
+            "feature attribution"
+          ],
+          "aliases": [
+            "shapley values",
+            "integrated gradients",
+            "saliency map"
+          ],
+          "inclusion": "Require abstract evidence about feature attribution in the context of explainable ai.",
+          "exclusion": "Exclude uses of feature attribution outside explainable ai and mentions only in related work.",
+          "adjacent": [
+            "xai.counterfactual",
+            "xai.interpretable",
+            "xai.reliability"
+          ],
+          "hard_negative_sources": [
+            "xai.counterfactual",
+            "xai.interpretable",
+            "xai.reliability",
+            "reasoning",
+            "alignment"
+          ]
+        },
+        {
+          "categories": [
+            "cs.LG",
+            "stat.ML",
+            "cs.AI",
+            "cs.NE"
+          ],
+          "years": [
+            2015,
+            2025
+          ],
+          "id": "xai.counterfactual",
+          "zh": "反事实解释",
+          "en": "Counterfactual explanations",
+          "question": "何种输入变化足以改变决策？",
+          "description": "Counterfactual explanations within explainable ai. Study evidence about counterfactual explanation, algorithmic recourse, counterfactual generation in this setting.",
+          "keywords": [
+            "counterfactual explanation"
+          ],
+          "aliases": [
+            "algorithmic recourse",
+            "counterfactual generation"
+          ],
+          "inclusion": "Require abstract evidence about counterfactual explanations in the context of explainable ai.",
+          "exclusion": "Exclude uses of counterfactual explanation outside explainable ai and mentions only in related work.",
+          "adjacent": [
+            "xai.attribution",
+            "xai.interpretable",
+            "xai.reliability"
+          ],
+          "hard_negative_sources": [
+            "xai.attribution",
+            "xai.interpretable",
+            "xai.reliability",
+            "reasoning",
+            "alignment"
+          ]
+        },
+        {
+          "categories": [
+            "cs.LG",
+            "stat.ML",
+            "cs.AI",
+            "cs.NE"
+          ],
+          "years": [
+            2015,
+            2025
+          ],
+          "id": "xai.interpretable",
+          "zh": "可解释模型",
+          "en": "Interpretable models",
+          "question": "模型结构如何提供可读依据？",
+          "description": "Interpretable models within explainable ai. Study evidence about interpretable model, rule list, interpretable by design in this setting.",
+          "keywords": [
+            "interpretable model"
+          ],
+          "aliases": [
+            "rule list",
+            "interpretable by design",
+            "concept bottleneck"
+          ],
+          "inclusion": "Require abstract evidence about interpretable models in the context of explainable ai.",
+          "exclusion": "Exclude uses of interpretable model outside explainable ai and mentions only in related work.",
+          "adjacent": [
+            "xai.attribution",
+            "xai.counterfactual",
+            "xai.reliability"
+          ],
+          "hard_negative_sources": [
+            "xai.attribution",
+            "xai.counterfactual",
+            "xai.reliability",
+            "reasoning",
+            "alignment"
+          ]
+        },
+        {
+          "categories": [
+            "cs.LG",
+            "stat.ML",
+            "cs.AI",
+            "cs.NE"
+          ],
+          "years": [
+            2015,
+            2025
+          ],
+          "id": "xai.reliability",
+          "zh": "解释可靠性",
+          "en": "Explanation reliability",
+          "question": "怎样检验解释的忠实度与稳定性？",
+          "description": "Explanation reliability within explainable ai. Study evidence about explanation stability, explanation faithfulness, explanation reliability in this setting.",
+          "keywords": [
+            "explanation stability"
+          ],
+          "aliases": [
+            "explanation faithfulness",
+            "explanation reliability",
+            "faithfulness"
+          ],
+          "inclusion": "Require abstract evidence about explanation reliability in the context of explainable ai.",
+          "exclusion": "Exclude uses of explanation stability outside explainable ai and mentions only in related work.",
+          "adjacent": [
+            "xai.attribution",
+            "xai.counterfactual",
+            "xai.interpretable"
+          ],
+          "hard_negative_sources": [
+            "xai.attribution",
+            "xai.counterfactual",
+            "xai.interpretable",
+            "reasoning",
+            "alignment"
+          ]
+        }
+      ]
+    },
+    {
+      "categories": [
+        "cs.CV",
+        "cs.CL",
+        "cs.LG"
+      ],
+      "years": [
+        2015,
+        2025
+      ],
+      "id": "diffusion",
+      "zh": "扩散模型",
+      "en": "Diffusion models",
+      "domain": "Vision",
+      "description": "Methods and evaluation of diffusion models in AI research, including efficient diffusion sampling, conditional generation, latent diffusion, controllable generation.",
+      "question": "去噪过程如何支持可控高效生成？",
+      "keywords": [
+        "diffusion models"
+      ],
+      "aliases": [
+        "denoising diffusion",
+        "score based generative",
+        "diffusion model"
+      ],
+      "inclusion": "The abstract studies a method, evaluation or application of diffusion models.",
+      "exclusion": "Exclude incidental mentions of diffusion models without a research contribution.",
+      "adjacent": [
+        "vlm",
+        "compression"
+      ],
+      "hard_negative_sources": [
+        "vlm",
+        "compression"
+      ],
+      "subtopics": [
+        {
+          "categories": [
+            "cs.CV",
+            "cs.CL",
+            "cs.LG"
+          ],
+          "years": [
+            2015,
+            2025
+          ],
+          "id": "diffusion.sampling",
+          "zh": "扩散采样优化",
+          "en": "Efficient diffusion sampling",
+          "question": "如何压缩采样步数并检验质量？",
+          "description": "Efficient diffusion sampling within diffusion models. Study evidence about diffusion sampling, sampling steps, fast sampling in this setting.",
+          "keywords": [
+            "diffusion sampling"
+          ],
+          "aliases": [
+            "sampling steps",
+            "fast sampling",
+            "diffusion solver"
+          ],
+          "inclusion": "Require abstract evidence about efficient diffusion sampling in the context of diffusion models.",
+          "exclusion": "Exclude uses of diffusion sampling outside diffusion models and mentions only in related work.",
+          "adjacent": [
+            "diffusion.conditional",
+            "diffusion.latent",
+            "diffusion.control"
+          ],
+          "hard_negative_sources": [
+            "diffusion.conditional",
+            "diffusion.latent",
+            "diffusion.control",
+            "vlm",
+            "compression"
+          ]
+        },
+        {
+          "categories": [
+            "cs.CV",
+            "cs.CL",
+            "cs.LG"
+          ],
+          "years": [
+            2015,
+            2025
+          ],
+          "id": "diffusion.conditional",
+          "zh": "条件生成",
+          "en": "Conditional generation",
+          "question": "条件信号怎样进入去噪过程？",
+          "description": "Conditional generation within diffusion models. Study evidence about conditional generation, conditional diffusion, text conditioned in this setting.",
+          "keywords": [
+            "conditional generation"
+          ],
+          "aliases": [
+            "conditional diffusion",
+            "text conditioned",
+            "class conditional"
+          ],
+          "inclusion": "Require abstract evidence about conditional generation in the context of diffusion models.",
+          "exclusion": "Exclude uses of conditional generation outside diffusion models and mentions only in related work.",
+          "adjacent": [
+            "diffusion.sampling",
+            "diffusion.latent",
+            "diffusion.control"
+          ],
+          "hard_negative_sources": [
+            "diffusion.sampling",
+            "diffusion.latent",
+            "diffusion.control",
+            "vlm",
+            "compression"
+          ]
+        },
+        {
+          "categories": [
+            "cs.CV",
+            "cs.CL",
+            "cs.LG"
+          ],
+          "years": [
+            2015,
+            2025
+          ],
+          "id": "diffusion.latent",
+          "zh": "潜空间扩散",
+          "en": "Latent diffusion",
+          "question": "潜表示怎样影响生成质量和复杂度？",
+          "description": "Latent diffusion within diffusion models. Study evidence about latent diffusion, latent space diffusion, latent space in this setting.",
+          "keywords": [
+            "latent diffusion"
+          ],
+          "aliases": [
+            "latent space diffusion",
+            "latent space"
+          ],
+          "inclusion": "Require abstract evidence about latent diffusion in the context of diffusion models.",
+          "exclusion": "Exclude uses of latent diffusion outside diffusion models and mentions only in related work.",
+          "adjacent": [
+            "diffusion.sampling",
+            "diffusion.conditional",
+            "diffusion.control"
+          ],
+          "hard_negative_sources": [
+            "diffusion.sampling",
+            "diffusion.conditional",
+            "diffusion.control",
+            "vlm",
+            "compression"
+          ]
+        },
+        {
+          "categories": [
+            "cs.CV",
+            "cs.CL",
+            "cs.LG"
+          ],
+          "years": [
+            2015,
+            2025
+          ],
+          "id": "diffusion.control",
+          "zh": "可控生成",
+          "en": "Controllable generation",
+          "question": "如何显式控制生成内容或结构？",
+          "description": "Controllable generation within diffusion models. Study evidence about controllable generation, controlnet, controlled diffusion in this setting.",
+          "keywords": [
+            "controllable generation"
+          ],
+          "aliases": [
+            "controlnet",
+            "controlled diffusion",
+            "classifier free guidance"
+          ],
+          "inclusion": "Require abstract evidence about controllable generation in the context of diffusion models.",
+          "exclusion": "Exclude uses of controllable generation outside diffusion models and mentions only in related work.",
+          "adjacent": [
+            "diffusion.sampling",
+            "diffusion.conditional",
+            "diffusion.latent"
+          ],
+          "hard_negative_sources": [
+            "diffusion.sampling",
+            "diffusion.conditional",
+            "diffusion.latent",
+            "vlm",
+            "compression"
+          ]
+        }
+      ]
+    },
+    {
+      "categories": [
+        "cs.CV",
+        "cs.CL",
+        "cs.LG"
+      ],
+      "years": [
+        2021,
+        2025
+      ],
+      "id": "vlm",
+      "zh": "视觉语言模型",
+      "en": "Vision-language models",
+      "domain": "Vision",
+      "description": "Methods and evaluation of vision-language models in AI research, including cross-modal alignment, visual question answering, multimodal reasoning, vision-language hallucination.",
+      "question": "视觉证据与语言输出如何关联？",
+      "keywords": [
+        "vision language models"
+      ],
+      "aliases": [
+        "vision language model",
+        "multimodal large language",
+        "visual language models"
+      ],
+      "inclusion": "The abstract studies a method, evaluation or application of vision-language models.",
+      "exclusion": "Exclude incidental mentions of vision-language models without a research contribution.",
+      "adjacent": [
+        "hallucination",
+        "diffusion"
+      ],
+      "hard_negative_sources": [
+        "hallucination",
+        "diffusion"
+      ],
+      "subtopics": [
+        {
+          "categories": [
+            "cs.CV",
+            "cs.CL",
+            "cs.LG"
+          ],
+          "years": [
+            2021,
+            2025
+          ],
+          "id": "vlm.align",
+          "zh": "跨模态对齐",
+          "en": "Cross-modal alignment",
+          "question": "图像和文本表征怎样对齐？",
+          "description": "Cross-modal alignment within vision-language models. Study evidence about cross modal alignment, image text alignment, contrastive learning in this setting.",
+          "keywords": [
+            "cross modal alignment"
+          ],
+          "aliases": [
+            "image text alignment",
+            "contrastive learning",
+            "vision language alignment"
+          ],
+          "inclusion": "Require abstract evidence about cross-modal alignment in the context of vision-language models.",
+          "exclusion": "Exclude uses of cross modal alignment outside vision-language models and mentions only in related work.",
+          "adjacent": [
+            "vlm.vqa",
+            "vlm.reason",
+            "vlm.hallucinate"
+          ],
+          "hard_negative_sources": [
+            "vlm.vqa",
+            "vlm.reason",
+            "vlm.hallucinate",
+            "hallucination",
+            "diffusion"
+          ]
+        },
+        {
+          "categories": [
+            "cs.CV",
+            "cs.CL",
+            "cs.LG"
+          ],
+          "years": [
+            2021,
+            2025
+          ],
+          "id": "vlm.vqa",
+          "zh": "视觉问答",
+          "en": "Visual question answering",
+          "question": "回答如何依赖图像与问题信息？",
+          "description": "Visual question answering within vision-language models. Study evidence about visual question answering, vqa, visual questions in this setting.",
+          "keywords": [
+            "visual question answering"
+          ],
+          "aliases": [
+            "vqa",
+            "visual questions"
+          ],
+          "inclusion": "Require abstract evidence about visual question answering in the context of vision-language models.",
+          "exclusion": "Exclude uses of visual question answering outside vision-language models and mentions only in related work.",
+          "adjacent": [
+            "vlm.align",
+            "vlm.reason",
+            "vlm.hallucinate"
+          ],
+          "hard_negative_sources": [
+            "vlm.align",
+            "vlm.reason",
+            "vlm.hallucinate",
+            "hallucination",
+            "diffusion"
+          ]
+        },
+        {
+          "categories": [
+            "cs.CV",
+            "cs.CL",
+            "cs.LG"
+          ],
+          "years": [
+            2021,
+            2025
+          ],
+          "id": "vlm.reason",
+          "zh": "多模态推理",
+          "en": "Multimodal reasoning",
+          "question": "模型如何联合图文证据完成推理？",
+          "description": "Multimodal reasoning within vision-language models. Study evidence about multimodal reasoning, visual reasoning, vision language reasoning in this setting.",
+          "keywords": [
+            "multimodal reasoning"
+          ],
+          "aliases": [
+            "visual reasoning",
+            "vision language reasoning"
+          ],
+          "inclusion": "Require abstract evidence about multimodal reasoning in the context of vision-language models.",
+          "exclusion": "Exclude uses of multimodal reasoning outside vision-language models and mentions only in related work.",
+          "adjacent": [
+            "vlm.align",
+            "vlm.vqa",
+            "vlm.hallucinate"
+          ],
+          "hard_negative_sources": [
+            "vlm.align",
+            "vlm.vqa",
+            "vlm.hallucinate",
+            "hallucination",
+            "diffusion"
+          ]
+        },
+        {
+          "categories": [
+            "cs.CV",
+            "cs.CL",
+            "cs.LG"
+          ],
+          "years": [
+            2021,
+            2025
+          ],
+          "id": "vlm.hallucinate",
+          "zh": "视觉语言幻觉",
+          "en": "Vision-language hallucination",
+          "question": "如何识别与画面证据冲突的陈述？",
+          "description": "Vision-language hallucination within vision-language models. Study evidence about object hallucination, visual hallucination, hallucination detection in this setting.",
+          "keywords": [
+            "object hallucination"
+          ],
+          "aliases": [
+            "visual hallucination",
+            "hallucination detection",
+            "hallucinations"
+          ],
+          "inclusion": "Require abstract evidence about vision-language hallucination in the context of vision-language models.",
+          "exclusion": "Exclude uses of object hallucination outside vision-language models and mentions only in related work.",
+          "adjacent": [
+            "vlm.align",
+            "vlm.vqa",
+            "vlm.reason"
+          ],
+          "hard_negative_sources": [
+            "vlm.align",
+            "vlm.vqa",
+            "vlm.reason",
+            "hallucination",
+            "diffusion"
+          ]
+        }
+      ]
+    }
+  ]
+}
