@@ -6,7 +6,7 @@
 
 任务类型为 Taxonomy，检索难度为 Easy。评估标注中有 25 篇正例、2 篇困难负例和 3 篇普通负例。任务键为 `81d4a3c8e40176e61f0a`。
 
-> 围绕2020—2025年检索增强生成研究中的「文档重排序」撰写中文综述。按实现机制建立方法分类，给出分类依据，并讨论至少一个可能跨类的情形。回答“召回后如何调整证据的先后顺序？”和“哪些机制可以区分方法，同一工作可能覆盖哪些类别？”。按“分类维度、方法类别与代表工作、边界案例”组织约 2,000 字正文，从候选集中筛选并引用 10—15 篇相关论文，以 arXiv ID 标注依据。事实陈述须由摘要支持，区分作者报告和跨论文推断。摘要未报告的技术细节、实验结果与比较条件须明确标为未知。
+> Write a literature review in English on Document reranking within Retrieval-augmented generation. Cover papers first submitted from 2020 through 2025. Classify the approaches by how they work. Explain the basis for each category and discuss at least one case that could span categories. Address the following questions. How do rerankers decide which retrieved passages to present first? Which mechanisms distinguish the approaches, and where might one study fit more than one category? Use sections on classification criteria, method families and representative studies, and boundary cases. Aim for approximately 1,500 words in the main text. Select and cite 10 to 15 relevant papers from the candidate set, citing each by its arXiv ID. Support factual claims with the abstracts and distinguish the authors' reported findings from your synthesis across papers. Identify limitations and state when the abstracts do not report a technical detail, experimental result, or condition needed for comparison.
 
 | 候选论文原题 | 首次提交年份 |
 |---|---:|
@@ -45,7 +45,7 @@
 
 任务类型为 Comparison，检索难度为 Hard。评估标注中有 15 篇正例、12 篇困难负例和 3 篇普通负例。任务键为 `c0a71bafac06047f9e18`。
 
-> 围绕2015—2025年多智能体强化学习研究中的「协作学习」撰写中文综述。围绕任务设定、方法假设和评价证据对照不同工作，明确跨实验不可直接比较之处。回答“怎样通过联合目标学习合作策略？”和“哪些方法在相似条件下可比，哪些差异来自任务或评价设定？”。按“比较维度、证据对照表、可比性限制”组织约 2,000 字正文，从候选集中筛选并引用 10—15 篇相关论文，以 arXiv ID 标注依据。事实陈述须由摘要支持，区分作者报告和跨论文推断。摘要未报告的技术细节、实验结果与比较条件须明确标为未知。
+> Write a literature review in English on Cooperative learning within Multi-agent reinforcement learning. Cover papers first submitted from 2015 through 2025. Compare the task settings, assumptions, and evaluation evidence across studies. Identify conditions that limit direct comparisons. Address the following questions. How do agents learn cooperative policies from a joint objective? Which approaches were studied under comparable conditions, and which differences could reflect the task or evaluation setting? Set out the dimensions of comparison, present an evidence comparison table, and discuss limits on comparability. Aim for approximately 1,500 words in the main text. Select and cite 10 to 15 relevant papers from the candidate set, citing each by its arXiv ID. Support factual claims with the abstracts and distinguish the authors' reported findings from your synthesis across papers. Identify limitations and state when the abstracts do not report a technical detail, experimental result, or condition needed for comparison.
 
 | 候选论文原题 | 首次提交年份 |
 |---|---:|
@@ -84,7 +84,7 @@
 
 任务类型为 Comprehensive，检索难度为 Medium。评估标注中有 20 篇正例、6 篇困难负例和 4 篇普通负例。任务键为 `0f2fe78836886aae16c3`。
 
-> 围绕2015—2025年知识蒸馏研究中的「Logit 蒸馏」撰写中文综述。结合方法机制、验证方式和适用边界，建立主张与证据的对应关系。回答“输出分布怎样成为监督信号？”和“综合现有方法与验证证据，可以得到哪些有条件的判断？”。按“方法谱系、证据矩阵、局限与后续问题”组织约 2,000 字正文，从候选集中筛选并引用 10—15 篇相关论文，以 arXiv ID 标注依据。事实陈述须由摘要支持，区分作者报告和跨论文推断。摘要未报告的技术细节、实验结果与比较条件须明确标为未知。
+> Write a literature review in English on Logit distillation within Knowledge distillation. Cover papers first submitted from 2015 through 2025. Connect each claim to its evidence by analyzing how the methods work, how they were evaluated, and where their conclusions apply. Address the following questions. How do output distributions provide supervision for a student model? What conclusions can be drawn by combining the available methods and evaluation evidence, and under what conditions do those conclusions hold? Organize the review into an overview of method families, an evidence matrix, and a discussion of limitations and open questions. Aim for approximately 1,500 words in the main text. Select and cite 10 to 15 relevant papers from the candidate set, citing each by its arXiv ID. Support factual claims with the abstracts and distinguish the authors' reported findings from your synthesis across papers. Identify limitations and state when the abstracts do not report a technical detail, experimental result, or condition needed for comparison.
 
 | 候选论文原题 | 首次提交年份 |
 |---|---:|

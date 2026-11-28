@@ -1,10 +1,10 @@
 # arXiv 综述任务数据集交接报告
 
-本报告供检索、总结、校验、写作 Agent 的实现者、DQN 调度器设计者及离线评估人员使用。核查日期为 2026-11-28。
+本报告供检索、总结、校验、写作 Agent 的实现者、DQN 调度器设计者及离线评估人员使用。英文版核查日期为 2026-11-29。
 
 **交接结论。** 正式版提供 9,600 篇论文、400 条指令、12,000 个任务－论文候选位置。运行时从同一划分的任务和公开论文目录读取数据。评估器通过任务键另外读取四级弱标签与摘要证据。当前数据支持检索排序与证据追溯实验。学习模型选择策略还需要另外采集各 Agent 的真实动作、质量、延迟与 Token 开销。
 
-**版本定位。** 报告编制开始时仓库 HEAD 为 `3b20671fe35c149de40e8e312e3f728bd66f4f2e`，发布数据的 Manifest 记录构建代码为 `d7dd1edb4cc1bf3ff8da674be6fc24864bf116a5`。本报告引用后者生成的数据。已重新核验原始快照、代码、配置及正式版 30 项产物的哈希。[正式版 Manifest](../dataset/full/dataset_manifest.json)
+**版本定位。** 英文 1,500 词版的构建代码为 `886cf03afcf5bbb493a1a6f755666b35292a4ca4`，发布 Manifest 记录了模型、代码、配置与输出哈希。论文池、任务键、候选顺序和证据经逐条比对均与前一版一致。跨版本复用执行结果时应显式记录构建版本。已重新核验原始快照、代码、配置及正式版 30 项产物的哈希。[正式版 Manifest](../dataset/full/dataset_manifest.json)
 
 **阅读导航**　[论文统计](#s1) · [任务分布](#s2) · [字段契约](#s3) · [样例索引](#s4) · [分类与标注](#s5) · [评价数据](#s6) · [质量与局限](#s7) · [读取接口与项目位置](#s8) · [完整原始样例](#appendix)
 
@@ -184,7 +184,7 @@
 | test | 1444 | 1093 | 60 | 1800 | 17／42 |
 | 正式版合计 | 9600 | 7000 | 400 | 12000 | 20／80 |
 
-所有任务各有 30 篇不同候选。每条指令要求中文约 2,000 字，引用 10–15 篇，最多选 15 篇，每组总结 5 篇。下表按落盘的任务与评估记录关联计数。
+所有任务各有 30 篇不同候选。每条英文指令要求综述正文约 1,500 个英文词，引用 10–15 篇，最多选 15 篇，每组总结 5 篇。下表按落盘的任务与评估记录关联计数。
 
 | 指令类型 | Train | Val | Test | Easy | Medium | Hard | 合计 |
 |---|---|---|---|---|---|---|---|
@@ -256,12 +256,12 @@
 | `task_id` | string | 由 [seed, subtopic_id, instruction_type] 稳定序列化并取 SHA-256 前 20 个十六进制字符。用于关联本版标签。 |
 | `topic_id` | string | 来自主题配置的一级主题 ID。 |
 | `subtopic_id` | string | 来自同一父主题的子主题 ID。 |
-| `instruction` | string | 按子主题范围、研究问题、指令类型与统一要求生成的完整中文指令。 |
+| `instruction` | string | 按子主题范围、研究问题、指令类型与统一要求生成的完整英文指令。 |
 | `instruction_type` | 枚举字符串 | Overview、Taxonomy、Comparison、Problem-oriented、Comprehensive 五类之一。 |
-| `focus_points` | string[] | 当前实现写入子主题中文名称和该类型的研究重点。 |
+| `focus_points` | string[] | 当前实现写入子主题英文名称和该类型的英文研究重点。 |
 | `research_questions` | string[] | 子主题研究问题与指令类型研究问题。 |
 | `candidate_paper_ids` | string[30] | 从同一划分抽取 30 个不同 ID，再用任务种子打乱次序。 |
-| `requirements` | object | 以下八个公开约束键，贯穿指令执行。 |
+| `requirements` | object | 以下九个公开约束键，贯穿指令执行。 |
 | `token_budget` | 正整数或 null | 从预算配置复制，本版均为 null。 |
 | `budget_level` | string 或 null | 从预算配置复制，本版均为 null。 |
 | `budget_source` | string | 预算来源标识，本版为 pending_pilot_measurements。 |
@@ -269,8 +269,9 @@
 
 | requirements 子键 | 类型 | 本版取值 | 来源／含义 |
 |---|---|---|---|
-| `language` | string | zh | 综述输出语言。 |
-| `target_length` | integer | 2000 | 目标中文正文字数。 |
+| `language` | string | en | 综述输出语言。 |
+| `target_length` | integer | 1500 | 综述正文的目标长度。 |
+| `target_length_unit` | string | words | 按英文词计数。 |
 | `min_citations` | integer | 10 | 至少引用的相关论文数。 |
 | `max_selected_papers` | integer | 15 | 最终筛选的论文上限。 |
 | `summary_group_size` | integer | 5 | 每组总结的论文数。 |
@@ -317,9 +318,9 @@
 
 | 难度／划分 | 任务键 | 指令类型与研究问题 | 示例论文原题 |
 |---|---|---|---|
-| Easy／train | `4fadb5b01f1ab0d38751` | Taxonomy · 压缩时如何选择应保留的信息？ | In-context Autoencoder for Context Compression in a Large Language Model |
-| Medium／test | `0f2fe78836886aae16c3` | Comprehensive · 输出分布怎样成为监督信号？ | Decoupled Knowledge Distillation |
-| Hard／val | `c0a71bafac06047f9e18` | Comparison · 怎样通过联合目标学习合作策略？ | Bridging Training and Execution via Dynamic Directed Graph-Based Communication in Cooperative Multi-Agent Systems |
+| Easy／train | `4fadb5b01f1ab0d38751` | Taxonomy · How do compression methods decide which information to retain? | In-context Autoencoder for Context Compression in a Large Language Model |
+| Medium／test | `0f2fe78836886aae16c3` | Comprehensive · How do output distributions provide supervision for a student model? | Decoupled Knowledge Distillation |
+| Hard／val | `c0a71bafac06047f9e18` | Comparison · How do agents learn cooperative policies from a joint objective? | Bridging Training and Execution via Dynamic Directed Graph-Based Communication in Cooperative Multi-Agent Systems |
 
 [附录 A](#papers) 给出 3 条完整实验池论文记录。[附录 B](#examples) 给出三条完整 Task、全部候选标题目录与各自完整 Annotation。[附录 C](#all30) 按原候选顺序展示 Medium 任务全部 30 篇的标题、完整摘要和全部实验池元数据。这是供架构设计人员审阅的带标签文档，运行时输入目录见第 8 节。
 
@@ -438,7 +439,7 @@
 | dataset/dataset_manifest.json · dataset/{full,pilot}/dataset_manifest.json | JSON | 本地产物清单与哈希，发布时的轻量副本在 reports/manifests/。 |
 | dataset/pilot/ · dataset/smoke/ · dataset/calibration/ | 独立目录 | 先导产物、真实切片冒烟数据、历史校准样本。 |
 | dataset/benchmark.json · dataset/cpu_benchmark.json | JSON | 并发实测数据，解读见 reports/performance.md。 |
-| configs/{pipeline,topics,evidence,instructions,model}.json | JSON | 参数、双语分类体系 1.2、证据规则、五类指令、模型来源与指纹。 |
+| configs/{pipeline,topics,evidence,instructions,model}.json | JSON | 参数、双语分类体系 1.3、证据规则、五类指令、模型来源与指纹。 |
 | schemas/{task,annotation}.json | JSON Schema | 公开任务和私有标注的格式校验。论文可从 Parquet schema 和第 3 节获得字段契约。 |
 | src/data_processing/ · scripts/ · tests/ | Python | 处理与 CLI、发布复核脚本、单元与小规模集成测试。 |
 | reports/{full,pilot}/ · reports/quality.md · reports/classification_audit.json | Markdown／JSON／PNG | 构建实测统计、图表、定性审核与已知问题。 |
@@ -632,7 +633,7 @@ assert len(candidates) == len({p["paper_id"] for p in candidates}) == 30
 
 ### Easy · context.compression · train
 
-压缩时如何选择应保留的信息？
+How do compression methods decide which information to retain?
 
 **公开 Task 原记录**
 
@@ -640,19 +641,20 @@ assert len(candidates) == len({p["paper_id"] for p in candidates}) == 30
 {
   "topic_id": "context",
   "subtopic_id": "context.compression",
-  "instruction": "围绕2017—2025年长上下文建模研究中的「上下文压缩」撰写中文综述。按实现机制建立方法分类，给出分类依据，并讨论至少一个可能跨类的情形。回答“压缩时如何选择应保留的信息？”和“哪些机制可以区分方法，同一工作可能覆盖哪些类别？”。按“分类维度、方法类别与代表工作、边界案例”组织约 2,000 字正文，从候选集中筛选并引用 10—15 篇相关论文，以 arXiv ID 标注依据。事实陈述须由摘要支持，区分作者报告和跨论文推断。摘要未报告的技术细节、实验结果与比较条件须明确标为未知。",
+  "instruction": "Write a literature review in English on Context compression within Long-context modeling. Cover papers first submitted from 2017 through 2025. Classify the approaches by how they work. Explain the basis for each category and discuss at least one case that could span categories. Address the following questions. How do compression methods decide which information to retain? Which mechanisms distinguish the approaches, and where might one study fit more than one category? Use sections on classification criteria, method families and representative studies, and boundary cases. Aim for approximately 1,500 words in the main text. Select and cite 10 to 15 relevant papers from the candidate set, citing each by its arXiv ID. Support factual claims with the abstracts and distinguish the authors' reported findings from your synthesis across papers. Identify limitations and state when the abstracts do not report a technical detail, experimental result, or condition needed for comparison.",
   "instruction_type": "Taxonomy",
   "focus_points": [
-    "上下文压缩",
-    "按实现机制建立方法分类，给出分类依据，并讨论至少一个可能跨类的情形。"
+    "Context compression",
+    "Classify the approaches by how they work. Explain the basis for each category and discuss at least one case that could span categories."
   ],
   "research_questions": [
-    "压缩时如何选择应保留的信息？",
-    "哪些机制可以区分方法，同一工作可能覆盖哪些类别？"
+    "How do compression methods decide which information to retain?",
+    "Which mechanisms distinguish the approaches, and where might one study fit more than one category?"
   ],
   "requirements": {
-    "language": "zh",
-    "target_length": 2000,
+    "language": "en",
+    "target_length": 1500,
+    "target_length_unit": "words",
     "min_citations": 10,
     "max_selected_papers": 15,
     "summary_group_size": 5,
@@ -1098,16 +1100,16 @@ assert len(candidates) == len({p["paper_id"] for p in candidates}) == 30
   "annotation_confidence": "provisional",
   "rule_version": "abstract-evidence-v1",
   "evaluation_rubric": {
-    "evidence": "事实陈述可追溯到摘要",
-    "coverage": "压缩时如何选择应保留的信息？",
-    "synthesis": "按实现机制建立方法分类，给出分类依据，并讨论至少一个可能跨类的情形。"
+    "evidence": "Each factual claim can be traced to a cited paper's abstract.",
+    "coverage": "How do compression methods decide which information to retain?",
+    "synthesis": "Classify the approaches by how they work. Explain the basis for each category and discuss at least one case that could span categories."
   }
 }
 ~~~
 
 ### Medium · distill.logit · test
 
-输出分布怎样成为监督信号？
+How do output distributions provide supervision for a student model?
 
 **公开 Task 原记录**
 
@@ -1115,19 +1117,20 @@ assert len(candidates) == len({p["paper_id"] for p in candidates}) == 30
 {
   "topic_id": "distill",
   "subtopic_id": "distill.logit",
-  "instruction": "围绕2015—2025年知识蒸馏研究中的「Logit 蒸馏」撰写中文综述。结合方法机制、验证方式和适用边界，建立主张与证据的对应关系。回答“输出分布怎样成为监督信号？”和“综合现有方法与验证证据，可以得到哪些有条件的判断？”。按“方法谱系、证据矩阵、局限与后续问题”组织约 2,000 字正文，从候选集中筛选并引用 10—15 篇相关论文，以 arXiv ID 标注依据。事实陈述须由摘要支持，区分作者报告和跨论文推断。摘要未报告的技术细节、实验结果与比较条件须明确标为未知。",
+  "instruction": "Write a literature review in English on Logit distillation within Knowledge distillation. Cover papers first submitted from 2015 through 2025. Connect each claim to its evidence by analyzing how the methods work, how they were evaluated, and where their conclusions apply. Address the following questions. How do output distributions provide supervision for a student model? What conclusions can be drawn by combining the available methods and evaluation evidence, and under what conditions do those conclusions hold? Organize the review into an overview of method families, an evidence matrix, and a discussion of limitations and open questions. Aim for approximately 1,500 words in the main text. Select and cite 10 to 15 relevant papers from the candidate set, citing each by its arXiv ID. Support factual claims with the abstracts and distinguish the authors' reported findings from your synthesis across papers. Identify limitations and state when the abstracts do not report a technical detail, experimental result, or condition needed for comparison.",
   "instruction_type": "Comprehensive",
   "focus_points": [
-    "Logit 蒸馏",
-    "结合方法机制、验证方式和适用边界，建立主张与证据的对应关系。"
+    "Logit distillation",
+    "Connect each claim to its evidence by analyzing how the methods work, how they were evaluated, and where their conclusions apply."
   ],
   "research_questions": [
-    "输出分布怎样成为监督信号？",
-    "综合现有方法与验证证据，可以得到哪些有条件的判断？"
+    "How do output distributions provide supervision for a student model?",
+    "What conclusions can be drawn by combining the available methods and evaluation evidence, and under what conditions do those conclusions hold?"
   ],
   "requirements": {
-    "language": "zh",
-    "target_length": 2000,
+    "language": "en",
+    "target_length": 1500,
+    "target_length_unit": "words",
     "min_citations": 10,
     "max_selected_papers": 15,
     "summary_group_size": 5,
@@ -1553,16 +1556,16 @@ assert len(candidates) == len({p["paper_id"] for p in candidates}) == 30
   "annotation_confidence": "provisional",
   "rule_version": "abstract-evidence-v1",
   "evaluation_rubric": {
-    "evidence": "事实陈述可追溯到摘要",
-    "coverage": "输出分布怎样成为监督信号？",
-    "synthesis": "结合方法机制、验证方式和适用边界，建立主张与证据的对应关系。"
+    "evidence": "Each factual claim can be traced to a cited paper's abstract.",
+    "coverage": "How do output distributions provide supervision for a student model?",
+    "synthesis": "Connect each claim to its evidence by analyzing how the methods work, how they were evaluated, and where their conclusions apply."
   }
 }
 ~~~
 
 ### Hard · marl.cooperate · val
 
-怎样通过联合目标学习合作策略？
+How do agents learn cooperative policies from a joint objective?
 
 **公开 Task 原记录**
 
@@ -1570,19 +1573,20 @@ assert len(candidates) == len({p["paper_id"] for p in candidates}) == 30
 {
   "topic_id": "marl",
   "subtopic_id": "marl.cooperate",
-  "instruction": "围绕2015—2025年多智能体强化学习研究中的「协作学习」撰写中文综述。围绕任务设定、方法假设和评价证据对照不同工作，明确跨实验不可直接比较之处。回答“怎样通过联合目标学习合作策略？”和“哪些方法在相似条件下可比，哪些差异来自任务或评价设定？”。按“比较维度、证据对照表、可比性限制”组织约 2,000 字正文，从候选集中筛选并引用 10—15 篇相关论文，以 arXiv ID 标注依据。事实陈述须由摘要支持，区分作者报告和跨论文推断。摘要未报告的技术细节、实验结果与比较条件须明确标为未知。",
+  "instruction": "Write a literature review in English on Cooperative learning within Multi-agent reinforcement learning. Cover papers first submitted from 2015 through 2025. Compare the task settings, assumptions, and evaluation evidence across studies. Identify conditions that limit direct comparisons. Address the following questions. How do agents learn cooperative policies from a joint objective? Which approaches were studied under comparable conditions, and which differences could reflect the task or evaluation setting? Set out the dimensions of comparison, present an evidence comparison table, and discuss limits on comparability. Aim for approximately 1,500 words in the main text. Select and cite 10 to 15 relevant papers from the candidate set, citing each by its arXiv ID. Support factual claims with the abstracts and distinguish the authors' reported findings from your synthesis across papers. Identify limitations and state when the abstracts do not report a technical detail, experimental result, or condition needed for comparison.",
   "instruction_type": "Comparison",
   "focus_points": [
-    "协作学习",
-    "围绕任务设定、方法假设和评价证据对照不同工作，明确跨实验不可直接比较之处。"
+    "Cooperative learning",
+    "Compare the task settings, assumptions, and evaluation evidence across studies. Identify conditions that limit direct comparisons."
   ],
   "research_questions": [
-    "怎样通过联合目标学习合作策略？",
-    "哪些方法在相似条件下可比，哪些差异来自任务或评价设定？"
+    "How do agents learn cooperative policies from a joint objective?",
+    "Which approaches were studied under comparable conditions, and which differences could reflect the task or evaluation setting?"
   ],
   "requirements": {
-    "language": "zh",
-    "target_length": 2000,
+    "language": "en",
+    "target_length": 1500,
+    "target_length_unit": "words",
     "min_citations": 10,
     "max_selected_papers": 15,
     "summary_group_size": 5,
@@ -1988,9 +1992,9 @@ assert len(candidates) == len({p["paper_id"] for p in candidates}) == 30
   "annotation_confidence": "provisional",
   "rule_version": "abstract-evidence-v1",
   "evaluation_rubric": {
-    "evidence": "事实陈述可追溯到摘要",
-    "coverage": "怎样通过联合目标学习合作策略？",
-    "synthesis": "围绕任务设定、方法假设和评价证据对照不同工作，明确跨实验不可直接比较之处。"
+    "evidence": "Each factual claim can be traced to a cited paper's abstract.",
+    "coverage": "How do agents learn cooperative policies from a joint objective?",
+    "synthesis": "Compare the task settings, assumptions, and evaluation evidence across studies. Identify conditions that limit direct comparisons."
   }
 }
 ~~~
