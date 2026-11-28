@@ -1,0 +1,21 @@
+{
+  "raw": "arxiv-metadata-oai-snapshot.json",
+  "output": "dataset",
+  "snapshot_date": "2026-11-21",
+  "snapshot_date_source": "local archive member timestamp; publisher cutoff unknown",
+  "categories": ["cs.AI","cs.LG","cs.CL","cs.MA","cs.CV","cs.NE","cs.IR","stat.ML","cs.RO","cs.GT"],
+  "years": [2013,2025], "temporal_year": 2026, "classic_exceptions": {},
+  "year_weights": {"early":0.1,"2020-22":0.3,"2023-24":0.35,"2025":0.25},
+  "min_words": 50, "batch_size": 8000, "workers": 8, "seed":42,
+  "recall_per_subtopic": 500, "recall_limit_extended": 1200,
+  "bm25_column_weights": [4,1], "embedding_model":"corpus-lsa", "embedding_rank":96,
+  "embedding_batch":256, "embedding_cache":"cache/vectors.sqlite",
+  "pilot_topics":["rag","collaboration","drl"], "pilot_tasks":30, "tasks":400,
+  "pool_size":8000, "pilot_pool_size":2400,
+  "splits":{"train":0.7,"val":0.15,"test":0.15},
+  "difficulty":{"Easy":[25,2,3],"Medium":[20,6,4],"Hard":[15,12,3]},
+  "difficulty_weights":[0.25,0.50,0.25], "default_difficulty":"Medium",
+  "survey_fraction":0.15, "near_duplicate_jaccard":0.8,
+  "token_budget":null,"budget_level":null,"budget_source":"pending_pilot_measurements",
+  "relevance_rule_version":"abstract-evidence-v1", "positive_grades":[2,3]
+}
