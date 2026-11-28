@@ -73,6 +73,11 @@ def check_review(review: str, ids: list, allowed: set, rules: dict) -> dict:
     return dict(
         words=words,
         word_count_ok=rules["min_words"] <= words <= rules["max_words"],
+        words_above_max=max(0, words - rules["max_words"]),
+        words_below_min=max(0, rules["min_words"] - words),
+        listed_but_not_cited=sorted(set(ids) - citations),
+        cited_but_not_listed=sorted(citations - set(ids)),
+        cited_outside_evidence=sorted(citations - allowed),
         citation_count=len(citations),
         citations_ok=citations == set(ids)
         and citations <= allowed
