@@ -94,7 +94,7 @@ def _run(args, cfg, root):
             )
             saved.update(params, signature=signature)
         if (
-            saved["status"] in ("usage_unknown", "evaluation_unknown")
+            (schedule is None and saved["status"] in ("usage_unknown", "evaluation_unknown"))
             or saved.get("completed_episodes", 0) >= args.episodes
             or (
                 args.scheduler == "dqn"
@@ -199,7 +199,16 @@ def _run(args, cfg, root):
                 dump(progress_file, progress)
                 saved.update(completed_steps=progress["steps"], completed_episodes=progress["episode"])
                 dump(manifest, saved)
-                if e["reward"] is None or (policy and training and progress["steps"] >= cfg["dqn"]["steps"]):
+                # A denied call keeps its unknown billing. After quota recovery its
+                # resumed step may remain unscored; Policy.observe excludes it from replay.
+                stop_unscored = e["reward"] is None and (schedule is None or "service_error" in e)
+                reached_limit = (
+                    policy
+                    and training
+                    and progress["steps"] >= cfg["dqn"]["steps"]
+                    and progress["episode"] < args.episodes
+                )
+                if stop_unscored or reached_limit:
                     if e["usage"]["total_tokens"] is None:
                         saved["status"] = "usage_unknown"
                     elif e["reward"] is None:

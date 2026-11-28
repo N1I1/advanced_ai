@@ -107,3 +107,10 @@ class RLTests(unittest.TestCase):
         self.assertEqual(schedule, split_schedule(tasks, 42))
         with self.assertRaises(ValueError):
             split_schedule(tasks + [tasks[0]], 42)
+
+    def test_unscored_quota_recovery_does_not_poison_replay(self):
+        event = {"state_feature_names": self.p.names, "action_mask": [True] * 8, "action": 0, "reward": None}
+        metric = self.p.observe(event, 1)
+        self.assertIsNone(metric["loss"])
+        self.assertEqual(metric["replay_size"], 0)
+        self.assertEqual(self.p.steps, 1)
