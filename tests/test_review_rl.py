@@ -96,3 +96,14 @@ class RLTests(unittest.TestCase):
         self.assertTrue(same_protocol(previous, requested))
         requested["config"]["dqn"]["gamma"] = 0.1
         self.assertFalse(same_protocol(previous, requested))
+
+    def test_full_epoch_schedule(self):
+        from src.review_system.runner import split_schedule
+
+        tasks = [{"task_id": str(i)} for i in range(280)]
+        schedule = split_schedule(tasks, 42)
+        self.assertEqual(len(schedule), 280)
+        self.assertEqual(set(schedule), {t["task_id"] for t in tasks})
+        self.assertEqual(schedule, split_schedule(tasks, 42))
+        with self.assertRaises(ValueError):
+            split_schedule(tasks + [tasks[0]], 42)

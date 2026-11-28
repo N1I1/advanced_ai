@@ -17,8 +17,23 @@ from .environment import RealEnvironment, entries, usage
 from .provider import CONFIG, QuotaExceeded, dump, load_config
 
 
+def split_schedule(tasks, seed):
+    """Freeze one seeded pass over distinct task IDs, independent of API completion order."""
+    ids = [t["task_id"] for t in tasks]
+    if not ids or len(set(ids)) != len(ids):
+        raise ValueError("Empty split or repeated task ID")
+    random.Random(seed).shuffle(ids)
+    return ids
+
+
 def run(args):
     cfg = load_config(args.config)
+    if args.full_split:
+        if args.smoke or args.steps is not None or args.index or args.episodes != 1:
+            raise ValueError("--full-split determines its own episode and step limits")
+        tasks = list(records(Path(cfg["dataset"]) / "tasks" / f"{args.split}_tasks.jsonl"))
+        args.episodes = len(tasks)
+        cfg["dqn"]["steps"] = args.episodes * cfg["max_steps"]
     if args.smoke:
         cfg["dqn"].update(cfg["smoke_dqn"])
     if args.steps is not None:
@@ -54,6 +69,11 @@ def _run(args, cfg, root):
         episodes=args.episodes,
         checkpoint_source=str(args.from_checkpoint) if args.from_checkpoint else None,
     )
+    schedule = None
+    if args.full_split:
+        tasks = list(records(Path(cfg["dataset"]) / "tasks" / f"{args.split}_tasks.jsonl"))
+        schedule = split_schedule(tasks, seed)
+        params["task_order_sha256"] = digest(schedule)
     signature = digest({k: v for k, v in params.items() if k != "git_commit"})
     manifest = root / "manifest.json"
     if manifest.exists():
@@ -86,6 +106,8 @@ def _run(args, cfg, root):
     else:
         saved = dict(params, signature=signature, run_id=root.name, status="initialized")
         dump(root / "config_snapshot.json", params)
+        if schedule is not None:
+            dump(root / "task_order.json", schedule)
     saved["status"] = "running"
     dump(manifest, saved)
     progress_file = root / "progress.json"
@@ -119,13 +141,18 @@ def _run(args, cfg, root):
             n = progress["episode"]
             eid = f"episode-{n:04}"
             index = args.index if not n else random.Random(seed + n).randrange(len(tasks))
-            env = RealEnvironment(cfg, root, args.split, eid, progress["memory"])
+            episode_root = root
+            if schedule is not None:
+                index = schedule[n]
+                episode_root = root / "trajectories" / eid
+            env = RealEnvironment(cfg, episode_root, args.split, eid, progress["memory"])
             if env.active.exists():
                 data = pickle.loads(env.active.read_bytes())
                 if (
                     getattr(data[0], "episode_id", None) == eid
                     or (
-                        data[0].task["task_id"] == tasks[index]["task_id"]
+                        data[0].task["task_id"]
+                        == (index if isinstance(index, str) else tasks[index]["task_id"])
                         and (progress["last"] or {}).get("episode") == n
                     )
                     or (data[2] and data[2]["episode_id"] == eid)
@@ -142,7 +169,7 @@ def _run(args, cfg, root):
                 last = progress["last"] or {}
                 ready = [
                     s
-                    for s in entries(root / "steps.jsonl")
+                    for s in entries(episode_root / "steps.jsonl")
                     if s["episode_id"] == eid
                     and s["step_id"] > (last["step"] if last.get("episode") == n else 0)
                 ]
@@ -191,7 +218,7 @@ def _run(args, cfg, root):
         )
         dump(manifest, saved)
         interrupted = env.pending or {}
-        calls = entries(root / "api_calls.jsonl")
+        calls = entries(env.path / "api_calls.jsonl")
         report = dict(
             service_error=str(err),
             task_id=env.board.task["task_id"],
@@ -203,6 +230,7 @@ def _run(args, cfg, root):
             completed_episodes=progress["episode"],
             model_checkpoint=str(cp) if cp.exists() else None,
             environment_checkpoint=str(env.active),
+            usage_scope="interrupted_episode" if schedule is not None else "whole_run",
             approved_workflow_usage=usage([r for r in calls if r.get("stage") == "agent" and r.get("usage")]),
             unknown_usage_calls=sum(r.get("usage") is None for r in calls),
         )
@@ -224,6 +252,11 @@ def main():
     p.add_argument("--steps", type=int)
     p.add_argument("--from-checkpoint", type=Path)
     p.add_argument("--smoke", action="store_true")
+    p.add_argument(
+        "--full-split",
+        action="store_true",
+        help="Visit every task in the split exactly once in seeded order and shard its trace",
+    )
     run(p.parse_args())
 
 
