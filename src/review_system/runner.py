@@ -74,7 +74,7 @@ def _run(args, cfg, root):
             )
             saved.update(params, signature=signature)
         if (
-            saved["status"] == "usage_unknown"
+            saved["status"] in ("usage_unknown", "evaluation_unknown")
             or saved.get("completed_episodes", 0) >= args.episodes
             or (
                 args.scheduler == "dqn"
@@ -172,12 +172,13 @@ def _run(args, cfg, root):
                 dump(progress_file, progress)
                 saved.update(completed_steps=progress["steps"], completed_episodes=progress["episode"])
                 dump(manifest, saved)
-                if (policy and training and progress["steps"] >= cfg["dqn"]["steps"]) or e["usage"][
-                    "total_tokens"
-                ] is None:
-                    saved["status"] = (
-                        "step_budget" if e["usage"]["total_tokens"] is not None else "usage_unknown"
-                    )
+                if e["reward"] is None or (policy and training and progress["steps"] >= cfg["dqn"]["steps"]):
+                    if e["usage"]["total_tokens"] is None:
+                        saved["status"] = "usage_unknown"
+                    elif e["reward"] is None:
+                        saved["status"] = "evaluation_unknown"
+                    else:
+                        saved["status"] = "step_budget"
                     dump(manifest, saved)
                     return
                 if e["done"]:

@@ -81,6 +81,7 @@ class RLTests(unittest.TestCase):
         r = reward(self.c, v, v, 300, None, False, None, False)
         self.assertEqual(r["progress_reward"], 0)
         self.assertEqual(r["terminal_quality_reward"], 0)
+        self.assertIsNone(reward(self.c, v, v, 300, None, True, None, True)["total_reward"])
         self.assertEqual(reward(self.c, v, v, 0, None, True, 0.5, True)["terminal_quality_reward"], 1.5)
 
     def test_extension_only_changes_sampling_horizon(self):

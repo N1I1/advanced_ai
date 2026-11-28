@@ -192,8 +192,13 @@ class RealEnvironment:
             e["done"] = bool(b.reason)
             self.checkpoint()
         if e["done"] and "quality" not in e:
-            verdict, quality = self.evaluator.judge(self.client, b, tags)
-            e.update(judgment=verdict, quality=quality)
+            try:
+                verdict, quality = self.evaluator.judge(self.client, b, tags)
+                e.update(judgment=verdict, quality=quality)
+            except QuotaExceeded:
+                raise
+            except (ValueError, RuntimeError) as err:
+                e.update(judgment=None, quality=None, judgment_error=str(err))
             self.checkpoint()
         e["reward_components"] = reward(
             self.cfg,

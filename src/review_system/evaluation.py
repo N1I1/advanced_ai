@@ -103,7 +103,7 @@ def reward(cfg, before, after, tokens, mismatch, done, quality, success):
         token_penalty=-c["beta"] * tokens / c["token_reference"] if tokens is not None else None,
         mismatch_penalty=-c["mismatch"] * int(mismatch is True),
         step_penalty=-c["step"],
-        terminal_quality_reward=c["final_quality"] * quality if done and quality is not None else 0.0,
+        terminal_quality_reward=(None if quality is None else c["final_quality"] * quality) if done else 0.0,
         terminal_failure_penalty=-c["failure"] * int(done and not success),
     )
     components["total_reward"] = sum(components.values()) if None not in components.values() else None
