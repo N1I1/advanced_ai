@@ -82,3 +82,16 @@ class RLTests(unittest.TestCase):
         self.assertEqual(r["progress_reward"], 0)
         self.assertEqual(r["terminal_quality_reward"], 0)
         self.assertEqual(reward(self.c, v, v, 0, None, True, 0.5, True)["terminal_quality_reward"], 1.5)
+
+    def test_extension_only_changes_sampling_horizon(self):
+        import copy
+
+        from src.review_system.runner import same_protocol
+
+        previous = dict(config=self.c, episodes=1, git_commit="before", dataset_version="unit")
+        requested = copy.deepcopy(previous)
+        requested["config"]["dqn"]["steps"] += 10
+        requested.update(episodes=3, git_commit="after")
+        self.assertTrue(same_protocol(previous, requested))
+        requested["config"]["dqn"]["gamma"] = 0.1
+        self.assertFalse(same_protocol(previous, requested))

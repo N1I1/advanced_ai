@@ -1,6 +1,7 @@
 """Run isolated experiments and commit environment and policy progress after each step."""
 
 import argparse
+import copy
 import fcntl
 import json
 import pickle
@@ -31,6 +32,14 @@ def run(args):
         _run(args, cfg, root)
 
 
+def same_protocol(previous, requested):
+    """A longer sampling horizon can reuse all prior experience and optimizer state."""
+    normalized = copy.deepcopy(requested)
+    normalized.update(episodes=previous["episodes"], git_commit=previous["git_commit"])
+    normalized["config"]["dqn"]["steps"] = previous["config"]["dqn"]["steps"]
+    return all(previous[k] == v for k, v in normalized.items())
+
+
 def _run(args, cfg, root):
     seed = cfg["seed"]
     params = dict(
@@ -50,8 +59,29 @@ def _run(args, cfg, root):
     if manifest.exists():
         saved = json.loads(manifest.read_text())
         if saved["signature"] != signature:
-            raise ValueError("Run configuration, data or prompts changed; select a new run directory")
-        if saved["status"] in ("complete", "step_budget", "usage_unknown"):
+            if (
+                not same_protocol(saved, params)
+                or args.episodes < saved["episodes"]
+                or cfg["dqn"]["steps"] < saved["config"]["dqn"]["steps"]
+            ):
+                raise ValueError("Run protocol changed; select a new run directory")
+            saved.setdefault("extensions", []).append(
+                dict(
+                    previous_steps=saved["config"]["dqn"]["steps"],
+                    previous_episodes=saved["episodes"],
+                    previous_commit=saved["git_commit"],
+                )
+            )
+            saved.update(params, signature=signature)
+        if (
+            saved["status"] == "usage_unknown"
+            or saved.get("completed_episodes", 0) >= args.episodes
+            or (
+                args.scheduler == "dqn"
+                and args.split == "train"
+                and saved.get("completed_steps", 0) >= cfg["dqn"]["steps"]
+            )
+        ):
             return
     else:
         saved = dict(params, signature=signature, run_id=root.name, status="initialized")
@@ -70,7 +100,10 @@ def _run(args, cfg, root):
     if args.scheduler == "dqn":
         from .dqn import Policy
 
-        policy = Policy(cfg, params)
+        # The original checkpoint identity includes its initial horizon. The algorithm
+        # and replay remain identical when only the requested number of samples grows.
+        initial = json.loads((root / "config_snapshot.json").read_text())
+        policy = Policy(initial["config"], params)
         if cp.exists():
             progress = policy.load(cp)
         elif args.from_checkpoint:
