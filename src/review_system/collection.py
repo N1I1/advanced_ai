@@ -207,6 +207,18 @@ def bundle(cfg, root):
     return tasks
 
 
+def active_gate(cfg):
+    """Honor a measured provider account cap independently of the frozen MDP configuration."""
+    limit = cfg["api"]["concurrency"]
+    path = Path(cfg["runs"]) / "transport_limits.json"
+    if path.exists():
+        effective = read(path)["max_concurrent_http_requests"]
+        if type(effective) is not int or not 1 <= effective <= limit:
+            raise ValueError("Invalid operational HTTP concurrency cap")
+        limit = effective
+    return RequestGate(limit)
+
+
 def collect(cfg, mode):
     root = Path(cfg["runs"])
     tasks = bundle(cfg, root)
@@ -223,13 +235,16 @@ def collect(cfg, mode):
         commit=subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
         snapshot_sha256=file_hash(root / "config_snapshot.json"),
         checkpoint_sha256=file_hash(Path(cfg["collection"]["checkpoint"])),
+        transport_override=read(root / "transport_limits.json")
+        if (root / "transport_limits.json").exists()
+        else None,
     )
     path = root / "collection"
     initial = root / "initial_memory.json"
     if not initial.exists():
         dump(initial, initial_memory(cfg))
     memory = read(initial)
-    gate = RequestGate(cfg["api"]["concurrency"])
+    gate = active_gate(cfg)
     policy = frozen_policy(cfg)
     trace = []
     for n, batch in enumerate(batches):

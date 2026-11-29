@@ -114,6 +114,7 @@ def merge(cfg):
             c["step_id"]: profile(c) for c in entries(ep / "api_calls.jsonl") if c["stage"] == "agent"
         }
         prev = None
+        missing_cost_step = None
         for s in steps:
             validate_step(s, prev, cfg)
             if (
@@ -123,6 +124,13 @@ def merge(cfg):
             ):
                 raise ValueError("Invalid step identity")
             prev = s
+            if missing_cost_step is not None:
+                excluded.append(
+                    [ep.name, s["step_id"], f"cumulative usage unknown after step {missing_cost_step}"]
+                )
+                continue
+            if s["usage"]["total_tokens"] is None:
+                missing_cost_step = s["step_id"]
             if s["reward"] is None or s.get("service_error") or s["usage"]["total_tokens"] is None:
                 excluded.append([ep.name, s["step_id"], "missing reward, usage or provider failure"])
                 continue

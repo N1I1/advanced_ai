@@ -10,11 +10,11 @@ from src.data_processing.common import file_hash, read
 
 from .agents import execute
 from .board import Blackboard
-from .collection import CONFIG, episode, frozen_policy, stable
+from .collection import CONFIG, active_gate, episode, frozen_policy, stable
 from .data import compliant, task_data
 from .environment import entries, usage
 from .evaluation import Evaluator
-from .provider import Client, Journal, RequestGate, dump, load_config
+from .provider import Client, Journal, dump, load_config
 
 STAGES = ("retrieval", "summary", "verification", "writing")
 
@@ -101,7 +101,7 @@ def benchmark(cfg, root, split, ids, checkpoint, scheduler, parallel, seed, gate
         raise ValueError("Provide distinct val/test IDs and positive concurrency")
     for tid in ids:
         task_data(Path(cfg["dataset"]), split, tid)
-    gate = gate or RequestGate(cfg["api"]["concurrency"])
+    gate = gate or active_gate(cfg)
     slots = slots or BoundedSemaphore(parallel)
     memory = read(Path(cfg["runs"]) / "memory.json")["memory"]
     snapshot = read(Path(cfg["runs"]) / "config_snapshot.json")
@@ -181,7 +181,7 @@ def main():
         p.error("Use unique schedulers and positive concurrency")
     root = Path(cfg["runs"]) / "evaluation" / args.split
     root.mkdir(parents=True, exist_ok=True)
-    gate = RequestGate(cfg["api"]["concurrency"])
+    gate = active_gate(cfg)
     slots = BoundedSemaphore(args.parallel)
     with (Path(cfg["runs"]) / "collection.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
