@@ -480,6 +480,16 @@ Episode 均值仅覆盖已结束题。草稿合规率仅覆盖有可测草稿的
         body += "本次尚无 V3 微调 Checkpoint 或 TD/Q 诊断。须完成采集前置条件。\n\n"
     body += """后续评估入口为 `uv run --offline --locked --no-sync python -m src.review_system.benchmark --help`。以相同的显式 val/test 任务 ID、冻结性能记忆、模型配置和 Judge 运行，可同时指定多个策略。DQN 评估采用 ε=0，测试经验不回写训练。全弱和全强均固定为检索、分批总结、一次校验、一次撰写四阶段，不返工。摘要每批最多五篇，故阶段数与 HTTP 请求数分别报告；无输入的阶段标记跳过。校验问题供撰写参考。Judge 独立评估。历史全弱全强允许回环，与新对照协议不同。各组同时报告共同的草稿合规率与独立质量分；DQN 工作流成功另要求最终校验通过，不能直接等同于固定组草稿合规。
 """
+    if (root / "transport_limits.json").exists():
+        cap = read(root / "transport_limits.json")["max_concurrent_http_requests"]
+        exclusions = (summary.get("dataset") or {}).get("excluded", [])
+        body += f"""
+## 服务商并发限制与缺失成本
+
+第 4 批的弱模型写作遇到 HTTP 429。服务端明确报告套餐同时最多允许 3 个请求。该请求没有 Usage，重试的成功回执和输出均保留。调度器恢复自第 6 个已提交步骤，未重做已经完成的写作。随后最多并行 4 道题，全局 HTTP 并发上限调整为 {cap}。权重、Prompt、Reward 和状态编码保持同一版本。见 [事件与回执](../{root}/recovery/http-concurrency-incident.json) 和 [传输配置](../{root}/transport_limits.json)。
+
+受影响任务的第 6 步及后续有累计成本缺口的步骤仅保留在真实轨迹中，训练合并清单共排除 {len(exclusions)} 步。该题的 Episode Reward 和完整 Token 成本无法确定，已知消耗按成功回执汇总。套餐并发限流与账户积分耗尽分别记录。
+"""
     checks = root / "metrics/integrity.json"
     if checks.exists():
         checked = read(checks)
