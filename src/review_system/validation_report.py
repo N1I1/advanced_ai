@@ -230,6 +230,8 @@ def report():
     actions = []
     allcalls = []
     incidents = []
+    serial_intervals = []
+    overlaps = []
     tokens = []
     index = []
     for task in tasks:
@@ -240,6 +242,14 @@ def report():
             rows.append(r)
             actions.extend(acts)
             allcalls += calls
+            previous_end = None
+            for c in calls:
+                begin = c["time"] - c["latency"]
+                if previous_end is not None and begin < previous_end:
+                    overlaps.append(previous_end - begin)
+                    begin = previous_end
+                serial_intervals.extend([(begin, 1), (c["time"], -1)])
+                previous_end = c["time"]
             incidents.extend(
                 dict(
                     group=group,
@@ -389,6 +399,10 @@ def report():
     ):
         http_active += change
         http_peak = max(http_peak, http_active)
+    normalized_peak = active = 0
+    for _, change in sorted(serial_intervals):
+        active += change
+        normalized_peak = max(normalized_peak, active)
     manifest = dict(
         commit=commit,
         config=read(root / "config_snapshot.json"),
@@ -398,6 +412,8 @@ def report():
         wall_seconds=wall,
         peak_ended=peak,
         peak_http_receipt_intervals=http_peak,
+        peak_http_serial_intervals=normalized_peak,
+        max_same_episode_receipt_overlap_seconds=max(overlaps, default=0),
         protected_files=len(old),
         dqn=dqn,
         quota_stop=(root / "tongji-quota.json").exists(),
@@ -557,7 +573,7 @@ def report():
         f"成功 HTTP 返回的模型名称计数为 {dict(Counter(c.get('actual_model') for c in allcalls if c['status'] == 200))}。全程已知总消耗 {sum(v['known_tokens'] for v in summary.values()):,} Token，{sum(v['unknown_usage'] for v in summary.values())} 次缺失 Usage。时间跨度包含先导审查和调度等待。各组的步骤定义与返工权限不同，累计 Reward 仅用于 DQN 内部诊断。"
     )
     sections.append(
-        f"由全体 HTTP 回执结束时刻与延迟重建的同时在途请求峰值为 {http_peak}。可复核的服务异常见 [逐次错误记录](../runs/validation-v4/metrics/failure_analysis.json)。"
+        f"请求受共享信号量限制为 3，单一 Episode 串行。用回执时间戳和单调时钟延迟直接相减得到的区间峰值为 {http_peak}，同一 Episode 相邻回执最多有 {max(overlaps, default=0) * 1000:.3f} 毫秒的表观交叠；按实际串行顺序消除该交叠后峰值为 {normalized_peak}。服务端没有提供独立的并发遥测。可复核的服务异常见 [逐次错误记录](../runs/validation-v4/metrics/failure_analysis.json)。"
     )
     for r in rows:
         if r["ended"] and not r["generated"]:
