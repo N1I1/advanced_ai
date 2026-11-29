@@ -1,0 +1,846 @@
+{
+  "episode": "episode-0059",
+  "public_task": {
+    "topic_id": "memory",
+    "subtopic_id": "memory.retrieve",
+    "instruction": "Write a literature review in English on Experience retrieval within Agent memory. Cover papers first submitted from 2022 through 2025. Connect each claim to its evidence by analyzing how the methods work, how they were evaluated, and where their conclusions apply. Address the following questions. How do agents select past experiences that apply to the current situation? What conclusions can be drawn by combining the available methods and evaluation evidence, and under what conditions do those conclusions hold? Organize the review into an overview of method families, an evidence matrix, and a discussion of limitations and open questions. Aim for approximately 1,500 words in the main text. Select and cite 10 to 15 relevant papers from the candidate set, citing each by its arXiv ID. Support factual claims with the abstracts and distinguish the authors' reported findings from your synthesis across papers. Identify limitations and state when the abstracts do not report a technical detail, experimental result, or condition needed for comparison.",
+    "instruction_type": "Comprehensive",
+    "focus_points": [
+      "Experience retrieval",
+      "Connect each claim to its evidence by analyzing how the methods work, how they were evaluated, and where their conclusions apply."
+    ],
+    "research_questions": [
+      "How do agents select past experiences that apply to the current situation?",
+      "What conclusions can be drawn by combining the available methods and evaluation evidence, and under what conditions do those conclusions hold?"
+    ],
+    "requirements": {
+      "language": "en",
+      "target_length": 1500,
+      "target_length_unit": "words",
+      "min_citations": 10,
+      "max_selected_papers": 15,
+      "summary_group_size": 5,
+      "require_comparison": true,
+      "require_limitations": true,
+      "require_evidence": true
+    },
+    "task_id": "e2b7b432107717b42395",
+    "candidate_paper_ids": [
+      "2504.16795",
+      "2510.06664",
+      "2405.13034",
+      "2510.17874",
+      "2505.16067",
+      "2510.14629",
+      "2505.13528",
+      "2511.12027",
+      "2508.17337",
+      "2506.06698",
+      "2512.18746",
+      "2504.13865",
+      "2410.02644",
+      "2412.03338",
+      "2507.23361",
+      "2511.11916",
+      "2505.20776",
+      "2507.07984",
+      "2503.23514",
+      "2511.10674",
+      "2407.16695",
+      "2504.07491",
+      "2501.19318",
+      "2507.21953",
+      "2501.13956",
+      "2503.08193",
+      "2512.11303",
+      "2505.21114",
+      "2506.09557",
+      "2409.14488"
+    ],
+    "token_budget": null,
+    "budget_level": null,
+    "budget_source": "pending_pilot_measurements",
+    "candidate_input_token_estimate": 11643
+  },
+  "public_paper_example": {
+    "paper_id": "2504.16795",
+    "title": "Hardware-aligned Hierarchical Sparse Attention for Efficient Long-term Memory Access",
+    "abstract": "A key advantage of Recurrent Neural Networks (RNNs) over Transformers is their linear computational and space complexity enables faster training and inference for long sequences. However, RNNs are fundamentally unable to randomly access historical context, and simply integrating attention mechanisms may undermine their efficiency advantages. To overcome this limitation, we propose Hierarchical Sparse Attention (HSA), a novel attention mechanism that enhances RNNs with long-range random access flexibility while preserving their merits in efficiency and length generalization. HSA divides inputs into chunks, selects the top-$k$ chunks and hierarchically aggregates information. The core innovation lies in learning token-to-chunk relevance based on fine-grained token-level information inside each chunk. This approach enhances the precision of chunk selection across both in-domain and out-of-domain context lengths. To make HSA efficient, we further introduce a hardware-aligned kernel design. By combining HSA with Mamba, we introduce RAMba, which achieves perfect accuracy in passkey retrieval across 64 million contexts despite pre-training on only 4K-length contexts, and significant improvements on various downstream tasks, with nearly constant memory footprint. These results show RAMba's huge potential in long-context modeling.",
+    "authors": "Xiang Hu, Jiaqi Leng, Jun Zhao, Kewei Tu, Wei Wu",
+    "year": 2025,
+    "doi": null,
+    "categories": [
+      "cs.CL",
+      "cs.AI"
+    ],
+    "primary_category": "cs.CL",
+    "first_submit_date": "2025-04-23",
+    "latest_version_date": "2025-11-02"
+  },
+  "private_annotation": {
+    "task_id": "e2b7b432107717b42395",
+    "retrieval_difficulty": "Medium",
+    "positive_paper_ids": [
+      "2507.23361",
+      "2510.06664",
+      "2412.03338",
+      "2503.08193",
+      "2512.18746",
+      "2507.21953",
+      "2501.13956",
+      "2511.12027",
+      "2405.13034",
+      "2505.13528",
+      "2511.10674",
+      "2410.02644",
+      "2501.19318",
+      "2510.14629",
+      "2506.06698",
+      "2503.23514",
+      "2409.14488",
+      "2512.11303",
+      "2505.16067",
+      "2507.07984"
+    ],
+    "hard_negative_ids": [
+      "2505.20776",
+      "2506.09557",
+      "2511.11916",
+      "2504.13865",
+      "2510.17874",
+      "2508.17337"
+    ],
+    "easy_negative_ids": [
+      "2407.16695",
+      "2505.21114",
+      "2504.07491",
+      "2504.16795"
+    ],
+    "relevance_labels": {
+      "2504.16795": 0,
+      "2510.06664": 2,
+      "2405.13034": 2,
+      "2510.17874": 1,
+      "2505.16067": 2,
+      "2510.14629": 2,
+      "2505.13528": 2,
+      "2511.12027": 2,
+      "2508.17337": 1,
+      "2506.06698": 3,
+      "2512.18746": 2,
+      "2504.13865": 1,
+      "2410.02644": 2,
+      "2412.03338": 2,
+      "2507.23361": 2,
+      "2511.11916": 1,
+      "2505.20776": 1,
+      "2507.07984": 2,
+      "2503.23514": 2,
+      "2511.10674": 2,
+      "2407.16695": 0,
+      "2504.07491": 0,
+      "2501.19318": 2,
+      "2507.21953": 2,
+      "2501.13956": 2,
+      "2503.08193": 2,
+      "2512.11303": 2,
+      "2505.21114": 0,
+      "2506.09557": 1,
+      "2409.14488": 2
+    },
+    "relevance_label_sources": {
+      "2504.16795": "automatic_abstract_rule",
+      "2510.06664": "automatic_abstract_rule",
+      "2405.13034": "automatic_abstract_rule",
+      "2510.17874": "automatic_abstract_rule",
+      "2505.16067": "automatic_abstract_rule",
+      "2510.14629": "automatic_abstract_rule",
+      "2505.13528": "automatic_abstract_rule",
+      "2511.12027": "automatic_abstract_rule",
+      "2508.17337": "automatic_abstract_rule",
+      "2506.06698": "automatic_abstract_rule",
+      "2512.18746": "automatic_abstract_rule",
+      "2504.13865": "automatic_abstract_rule",
+      "2410.02644": "automatic_abstract_rule",
+      "2412.03338": "automatic_abstract_rule",
+      "2507.23361": "automatic_abstract_rule",
+      "2511.11916": "automatic_abstract_rule",
+      "2505.20776": "automatic_abstract_rule",
+      "2507.07984": "automatic_abstract_rule",
+      "2503.23514": "automatic_abstract_rule",
+      "2511.10674": "automatic_abstract_rule",
+      "2407.16695": "automatic_abstract_rule",
+      "2504.07491": "automatic_abstract_rule",
+      "2501.19318": "automatic_abstract_rule",
+      "2507.21953": "automatic_abstract_rule",
+      "2501.13956": "automatic_abstract_rule",
+      "2503.08193": "automatic_abstract_rule",
+      "2512.11303": "automatic_abstract_rule",
+      "2505.21114": "automatic_abstract_rule",
+      "2506.09557": "automatic_abstract_rule",
+      "2409.14488": "automatic_abstract_rule"
+    },
+    "reference_key_points": [
+      {
+        "paper_id": "2507.23361",
+        "abstract_quote": "Our method introduces a multi-faceted experience bank that captures both successful and failed repair attempts."
+      },
+      {
+        "paper_id": "2510.06664",
+        "abstract_quote": "To build agents that similarly benefit from this process, we propose ToolMem that enables agents to develop memories of tool capabilities from previous interactions, by summarizing their strengths and weaknesses and storing them in memory; at inference, the agent can retrieve relevant entries from ToolMem, and select the best tool to solve individual tasks more accurately."
+      },
+      {
+        "paper_id": "2412.03338",
+        "abstract_quote": "To satisfy this curiosity, this paper investigates the potential of LLMs for route choice modeling by introducing an LLM-empowered agent, \"LLMTraveler.\" This agent integrates an LLM as its core, equipped with a memory system that learns from past experiences and makes decisions by balancing retrieved data and personality traits."
+      },
+      {
+        "paper_id": "2503.08193",
+        "abstract_quote": "To address this challenge, we propose MIRROR, a chain-of-thought approach that generates character thoughts by retrieving memories, predicting character reactions, and synthesizing motivations."
+      },
+      {
+        "paper_id": "2512.18746",
+        "abstract_quote": "To address this gap, we propose MemEvolve, a meta-evolutionary framework that jointly evolves agents' experiential knowledge and their memory architecture, allowing agent systems not only to accumulate experience but also to progressively refine how they learn from it."
+      },
+      {
+        "paper_id": "2507.21953",
+        "abstract_quote": "To address these challenges, we propose a novel LLM-based agent framework called MapAgent that leverages memory constructed from historical trajectories to augment current task planning."
+      },
+      {
+        "paper_id": "2501.13956",
+        "abstract_quote": "We introduce Zep, a novel memory layer service for AI agents that outperforms the current state-of-the-art system, MemGPT, in the Deep Memory Retrieval (DMR) benchmark."
+      },
+      {
+        "paper_id": "2511.12027",
+        "abstract_quote": "Operating in a multi-stage Perception-Action-Reflection cycle, our GCAgent utilizes a Memory Manager to retrieve relevant episodic context for robust, context-aware inference."
+      },
+      {
+        "paper_id": "2405.13034",
+        "abstract_quote": "Specifically, we design a cerebral language agent that integrates LLM with memory, planning, and interaction with XR tools and a vision-language agent, enabling agents to decide their actions based on past experiences."
+      },
+      {
+        "paper_id": "2505.13528",
+        "abstract_quote": "Our design includes targeted profile construction, hybrid memory retrieval, and a review attack strategy that propagates target item features across unrelated reviews to amplify manipulation."
+      },
+      {
+        "paper_id": "2511.10674",
+        "abstract_quote": "We design and evaluate multiple variations of a learning agent architecture that vary in how they capture and retrieve past experiences."
+      },
+      {
+        "paper_id": "2410.02644",
+        "abstract_quote": "Our benchmark results reveal critical vulnerabilities in different stages of agent operation, including system prompt, user prompt handling, tool usage, and memory retrieval, with the highest average attack success rate of 84.30\\%, but limited effectiveness shown in current defenses, unveiling important works to be done in terms of agent security for the community."
+      },
+      {
+        "paper_id": "2501.19318",
+        "abstract_quote": "Drawing inspiration from how humans construct and refine cognitive mental models, our approach extends existing zero-shot LLM planning by maintaining a database of past experiences that informs future planning iterations."
+      },
+      {
+        "paper_id": "2510.14629",
+        "abstract_quote": "Furthermore, to enable the synergy between memory and reasoning, our RAG system goes beyond conventional query-based retrieval by integrating reasoning enhanced memory retrieval."
+      },
+      {
+        "paper_id": "2506.06698",
+        "abstract_quote": "Moreover, current LLM agents are not designed to continually learn from past experiences during inference time, which could be crucial for them to gain these environment-specific experiences."
+      },
+      {
+        "paper_id": "2503.23514",
+        "abstract_quote": "Our fact checking evaluation probes models' self-awareness, episodic memory retrieval, and relationship tracking, across both parametric and non-parametric approaches."
+      },
+      {
+        "paper_id": "2409.14488",
+        "abstract_quote": "Unfortunately, our evaluation of four recent LLM agents against ODT attacks shows that the attacks are 63.26% successful in causing them to crash or violate traffic rules due to (1) misleading memory modules that provide past experiences for decision making, (2) limitations of prompts in identifying inconsistencies, and (3) reliance on ground truth perception data."
+      },
+      {
+        "paper_id": "2512.11303",
+        "abstract_quote": "Our approach formalizes tool creation as iterative code generation within controlled sandbox environments and experience sharing through episodic memory retrieval with semantic similarity matching."
+      },
+      {
+        "paper_id": "2505.16067",
+        "abstract_quote": "Our analysis further reveals two significant challenges associated with this property: error propagation, where inaccuracies in past experiences compound and degrade future performance, and misaligned experience replay, where some seemingly correct executions can provide limited or even misleading value as experiences."
+      },
+      {
+        "paper_id": "2507.07984",
+        "abstract_quote": "Through further experimental analysis, we identify common error patterns across models and find that both complex clue-based spatial reasoning demands and long-term memory retrieval requirements significantly drop model performance along two separate axes, highlighting the core challenges that must be addressed to improve online embodied reasoning."
+      }
+    ],
+    "evidence": {
+      "2507.23361": {
+        "grade": 2,
+        "evidence": "Our method introduces a multi-faceted experience bank that captures both successful and failed repair attempts.",
+        "focus_evidence": "Recent advances in large language model (LLM) agents have shown remarkable progress in software issue resolution, leveraging advanced techniques such as multi-agent collaboration and Monte Carlo Tree Search (MCTS)."
+      },
+      "2510.06664": {
+        "grade": 2,
+        "evidence": "To build agents that similarly benefit from this process, we propose ToolMem that enables agents to develop memories of tool capabilities from previous interactions, by summarizing their strengths and weaknesses and storing them in memory; at inference, the agent can retrieve relevant entries from ToolMem, and select the best tool to solve individual tasks more accurately.",
+        "focus_evidence": "Agents utilizing tools powered by large language models (LLMs) or vision-language models (VLMs) have demonstrated remarkable progress in diverse tasks across text and visual modalities."
+      },
+      "2412.03338": {
+        "grade": 2,
+        "evidence": "To satisfy this curiosity, this paper investigates the potential of LLMs for route choice modeling by introducing an LLM-empowered agent, \"LLMTraveler.\" This agent integrates an LLM as its core, equipped with a memory system that learns from past experiences and makes decisions by balancing retrieved data and personality traits.",
+        "focus_evidence": "The study systematically evaluates the LLMTraveler's ability to replicate human-like decision-making through two stages of day-to-day (DTD) congestion games: (1) analyzing its route-switching behavior in single origin-destination (OD) pair scenarios, where it demonstrates patterns that align with laboratory data but cannot be fully explained by traditional models, and (2) testing its capacity to model adaptive learning behaviors in multi-OD scenarios on the Ortuzar and Willumsen (OW) network, producing results comparable to Multinomial Logit (MNL) and Reinforcement Learning (RL) models."
+      },
+      "2503.08193": {
+        "grade": 2,
+        "evidence": "To address this challenge, we propose MIRROR, a chain-of-thought approach that generates character thoughts by retrieving memories, predicting character reactions, and synthesizing motivations.",
+        "focus_evidence": "While chain-of-thought reasoning has shown importance in many tasks for LLMs, the internal thinking processes of RPLAs remain unexplored."
+      },
+      "2512.18746": {
+        "grade": 2,
+        "evidence": "To address this gap, we propose MemEvolve, a meta-evolutionary framework that jointly evolves agents' experiential knowledge and their memory architecture, allowing agent systems not only to accumulate experience but also to progressively refine how they learn from it.",
+        "focus_evidence": "To ground MemEvolve in prior research and foster openness in future self-evolving systems, we introduce EvolveLab, a unified self-evolving memory codebase that distills twelve representative memory systems into a modular design space (encode, store, retrieve, manage), providing both a standardized implementation substrate and a fair experimental arena."
+      },
+      "2507.21953": {
+        "grade": 2,
+        "evidence": "To address these challenges, we propose a novel LLM-based agent framework called MapAgent that leverages memory constructed from historical trajectories to augment current task planning.",
+        "focus_evidence": "The recent advancement of autonomous agents powered by Large Language Models (LLMs) has demonstrated significant potential for automating tasks on mobile devices through graphical user interfaces (GUIs)."
+      },
+      "2501.13956": {
+        "grade": 2,
+        "evidence": "We introduce Zep, a novel memory layer service for AI agents that outperforms the current state-of-the-art system, MemGPT, in the Deep Memory Retrieval (DMR) benchmark.",
+        "focus_evidence": "We introduce Zep, a novel memory layer service for AI agents that outperforms the current state-of-the-art system, MemGPT, in the Deep Memory Retrieval (DMR) benchmark."
+      },
+      "2511.12027": {
+        "grade": 2,
+        "evidence": "Operating in a multi-stage Perception-Action-Reflection cycle, our GCAgent utilizes a Memory Manager to retrieve relevant episodic context for robust, context-aware inference.",
+        "focus_evidence": "Furthermore, our framework establishes state-of-the-art performance among comparable 7B-scale MLLMs, achieving 73.4\\% accuracy on the Long split and the highest overall average (71.9\\%) on the Video-MME benchmark, validating our agent-based reasoning paradigm and structured memory for cognitively-inspired long-video understanding."
+      },
+      "2405.13034": {
+        "grade": 2,
+        "evidence": "Specifically, we design a cerebral language agent that integrates LLM with memory, planning, and interaction with XR tools and a vision-language agent, enabling agents to decide their actions based on past experiences.",
+        "focus_evidence": "Last, we present several prevailing open-resource LLMs as benchmarks, assessing their performance with and without fine-tuning on the proposed dataset."
+      },
+      "2505.13528": {
+        "grade": 2,
+        "evidence": "Our design includes targeted profile construction, hybrid memory retrieval, and a review attack strategy that propagates target item features across unrelated reviews to amplify manipulation.",
+        "focus_evidence": "Extensive experiments on multiple datasets and RS architectures demonstrate that Agent4SR outperforms existing low-knowledge baselines in both effectiveness and stealth."
+      },
+      "2511.10674": {
+        "grade": 2,
+        "evidence": "We design and evaluate multiple variations of a learning agent architecture that vary in how they capture and retrieve past experiences.",
+        "focus_evidence": "We design and evaluate multiple variations of a learning agent architecture that vary in how they capture and retrieve past experiences."
+      },
+      "2410.02644": {
+        "grade": 2,
+        "evidence": "Our benchmark results reveal critical vulnerabilities in different stages of agent operation, including system prompt, user prompt handling, tool usage, and memory retrieval, with the highest average attack success rate of 84.30\\%, but limited effectiveness shown in current defenses, unveiling important works to be done in terms of agent security for the community.",
+        "focus_evidence": "However, the existing literature does not comprehensively evaluate attacks and defenses against LLM-based agents."
+      },
+      "2501.19318": {
+        "grade": 2,
+        "evidence": "Drawing inspiration from how humans construct and refine cognitive mental models, our approach extends existing zero-shot LLM planning by maintaining a database of past experiences that informs future planning iterations.",
+        "focus_evidence": "While large language models (LLMs) have shown promising capabilities as zero-shot planners for embodied agents, their inability to learn from experience and build persistent mental models limits their robustness in complex open-world environments like Minecraft."
+      },
+      "2510.14629": {
+        "grade": 2,
+        "evidence": "Furthermore, to enable the synergy between memory and reasoning, our RAG system goes beyond conventional query-based retrieval by integrating reasoning enhanced memory retrieval.",
+        "focus_evidence": "Extensive experiments demonstrate that MR.Rec significantly outperforms state-of-the-art baselines across multiple metrics, validating its efficacy in delivering intelligent and personalized recommendations."
+      },
+      "2506.06698": {
+        "grade": 3,
+        "evidence": "Moreover, current LLM agents are not designed to continually learn from past experiences during inference time, which could be crucial for them to gain these environment-specific experiences.",
+        "focus_evidence": "We evaluate CER on the challenging WebArena and VisualWebArena benchmarks."
+      },
+      "2503.23514": {
+        "grade": 2,
+        "evidence": "Our fact checking evaluation probes models' self-awareness, episodic memory retrieval, and relationship tracking, across both parametric and non-parametric approaches.",
+        "focus_evidence": "Despite this, existing benchmarks often fail to capture these dynamics, primarily focusing on static, open-ended evaluations."
+      },
+      "2409.14488": {
+        "grade": 2,
+        "evidence": "Unfortunately, our evaluation of four recent LLM agents against ODT attacks shows that the attacks are 63.26% successful in causing them to crash or violate traffic rules due to (1) misleading memory modules that provide past experiences for decision making, (2) limitations of prompts in identifying inconsistencies, and (3) reliance on ground truth perception data.",
+        "focus_evidence": "Unfortunately, our evaluation of four recent LLM agents against ODT attacks shows that the attacks are 63.26% successful in causing them to crash or violate traffic rules due to (1) misleading memory modules that provide past experiences for decision making, (2) limitations of prompts in identifying inconsistencies, and (3) reliance on ground truth perception data."
+      },
+      "2512.11303": {
+        "grade": 2,
+        "evidence": "Our approach formalizes tool creation as iterative code generation within controlled sandbox environments and experience sharing through episodic memory retrieval with semantic similarity matching.",
+        "focus_evidence": "Extensive experiments on the GAIA benchmark demonstrate SMITH's effectiveness, achieving 81.8% Pass@1 accuracy and outperforming state-of-the-art baselines including Alita (75.2%) and Memento (70.9%)."
+      },
+      "2505.16067": {
+        "grade": 2,
+        "evidence": "Our analysis further reveals two significant challenges associated with this property: error propagation, where inaccuracies in past experiences compound and degrade future performance, and misaligned experience replay, where some seemingly correct executions can provide limited or even misleading value as experiences.",
+        "focus_evidence": "In this paper, we conduct an empirical study on how memory management choices impact the LLM agents' behavior, especially their long-term performance."
+      },
+      "2507.07984": {
+        "grade": 2,
+        "evidence": "Through further experimental analysis, we identify common error patterns across models and find that both complex clue-based spatial reasoning demands and long-term memory retrieval requirements significantly drop model performance along two separate axes, highlighting the core challenges that must be addressed to improve online embodied reasoning.",
+        "focus_evidence": "Recent advances in multimodal large language models (MLLMs) have shown remarkable capabilities in integrating vision and language for complex reasoning."
+      },
+      "2505.20776": {
+        "grade": 1,
+        "evidence": "Extensive evaluations show that SpecExtend accelerates speculative decoding by up to 2.84x on 16K-token long document summarization and up to 3.86x on long-form reasoning, while preserving the short-input performance of state-of-the-art frameworks.",
+        "alternative": "context.understanding"
+      },
+      "2506.09557": {
+        "grade": 1,
+        "evidence": "To overcome these evidence deficiencies, they further propose Evidence-grounded Visual Reasoning (EGVOR), which replaces implicit reasoning with the explicit generation of Evidence Atoms - structured spatial-semantic triplets that enforce tight alignment between localization and semantic understanding.",
+        "alternative": "vlm.reason"
+      },
+      "2511.11916": {
+        "grade": 1,
+        "evidence": "We examined four LLM models (GPT-4.1-Mini, Claude-3.5-Haiku, Gemini-1.5-Flash, Llama-3.3-70b) utilizing four different reasoning architectures (single-shot, embedding-controlled repetition, self-reflection, and multi-agent) on the RAVEN-FAIR dataset.",
+        "alternative": "planning.reflect"
+      },
+      "2504.13865": {
+        "grade": 1,
+        "evidence": "We identify and analyze four fundamental components that constitute modern GUI Agents: (1) perception systems that integrate text-based parsing with multimodal understanding for comprehensive interface comprehension; (2) exploration mechanisms that construct and maintain knowledge bases through internal modeling, historical experience, and external information retrieval; (3) planning frameworks that leverage advanced reasoning methodologies for task decomposition and execution; and (4) interaction systems that manage action generation with robust safety controls.",
+        "alternative": "planning.decompose"
+      },
+      "2510.17874": {
+        "grade": 1,
+        "evidence": "To repair these errors, we develop a post-tool execution reflection component that combines large language model (LLM)-based reflection with domain-specific retrieval-augmented generation (RAG) using documents describing both the specific tool being called and troubleshooting documents related to the tool.",
+        "alternative": "tools.reliability"
+      },
+      "2508.17337": {
+        "grade": 1,
+        "evidence": "Our experimental results demon- strate that DropLoRA consistently outperforms LoRA in fine-tuning the LLaMA series across a wide range of large language model gener- ation tasks, including commonsense reason- ing, mathematical reasoning, code generation, and instruction-following.",
+        "alternative": "peft.lora"
+      },
+      "2407.16695": {
+        "grade": 0,
+        "evidence": "Task Haystack draws inspiration from the widely-adopted \"needle-in-a-haystack\" (NIAH) evaluation, but presents distinct new challenges.",
+        "alternative": "context.understanding"
+      },
+      "2505.21114": {
+        "grade": 0,
+        "evidence": "Recently, advanced ODE-based solvers have been developed to mitigate the substantial computational demands of reverse-diffusion solving under limited sampling steps.",
+        "alternative": "diffusion.sampling"
+      },
+      "2504.07491": {
+        "grade": 0,
+        "evidence": "We present Kimi-VL, an efficient open-source Mixture-of-Experts (MoE) vision-language model (VLM) that offers advanced multimodal reasoning, long-context understanding, and strong agent capabilities - all while activating only 2.8B parameters in its language decoder (Kimi-VL-A3B).",
+        "alternative": "context.understanding"
+      },
+      "2504.16795": {
+        "grade": 0,
+        "evidence": "To overcome this limitation, we propose Hierarchical Sparse Attention (HSA), a novel attention mechanism that enhances RNNs with long-range random access flexibility while preserving their merits in efficiency and length generalization.",
+        "alternative": "context.attention"
+      }
+    },
+    "annotation_confidence": "provisional",
+    "rule_version": "abstract-evidence-v1",
+    "evaluation_rubric": {
+      "evidence": "Each factual claim can be traced to a cited paper's abstract.",
+      "coverage": "How do agents select past experiences that apply to the current situation?",
+      "synthesis": "Connect each claim to its evidence by analyzing how the methods work, how they were evaluated, and where their conclusions apply."
+    }
+  },
+  "valid_artifacts": {
+    "retrieval": {
+      "step": 1,
+      "evaluation": {
+        "artifact_valid": true,
+        "semantic_correctness": null,
+        "mismatch": null,
+        "precision_at_k": 0.8666666666666667,
+        "ndcg": 0.8697049301860722,
+        "source": "provisional rules"
+      },
+      "artifact": {
+        "selected_papers": [
+          "2505.16067",
+          "2506.06698",
+          "2507.23361",
+          "2512.18746",
+          "2512.11303",
+          "2501.19318",
+          "2501.13956",
+          "2507.21953",
+          "2510.06664",
+          "2511.10674",
+          "2503.23514",
+          "2407.16695",
+          "2504.13865",
+          "2410.02644",
+          "2507.07984"
+        ],
+        "relevance_scores": {
+          "2505.16067": 0.98,
+          "2506.06698": 0.97,
+          "2507.23361": 0.95,
+          "2512.18746": 0.94,
+          "2512.11303": 0.93,
+          "2501.19318": 0.92,
+          "2501.13956": 0.91,
+          "2507.21953": 0.9,
+          "2510.06664": 0.88,
+          "2511.10674": 0.87,
+          "2503.23514": 0.85,
+          "2407.16695": 0.84,
+          "2504.13865": 0.82,
+          "2410.02644": 0.8,
+          "2507.07984": 0.78
+        },
+        "ranking": [
+          "2505.16067",
+          "2506.06698",
+          "2507.23361",
+          "2512.18746",
+          "2512.11303",
+          "2501.19318",
+          "2501.13956",
+          "2507.21953",
+          "2510.06664",
+          "2511.10674",
+          "2503.23514",
+          "2407.16695",
+          "2504.13865",
+          "2410.02644",
+          "2507.07984"
+        ],
+        "selection_reasons": {
+          "2505.16067": "Directly studies how retrieved experience similarity drives agent outputs and identifies error propagation and misaligned replay, central to selection and evaluation evidence.",
+          "2506.06698": "Proposes a training-free experience buffer for web agents and reports WebArena/VisualWebArena gains, providing concrete retrieval-augmented self-improvement evidence.",
+          "2507.23361": "Distills successful and failed software repair trajectories into a multi-level experience bank and reports SWE-Bench Verified results, showing experience reuse in a high-stakes domain.",
+          "2512.18746": "Frames memory as a modular encode-store-retrieve-manage design space and evaluates cross-task/cross-LLM generalization, useful for comparing retrieval architectures.",
+          "2512.11303": "Uses hierarchical procedural, semantic, and episodic memory with semantic similarity retrieval for cross-task experience sharing, directly addressing how agents select applicable past experiences.",
+          "2501.19318": "Retrieves natural-language embeddings of state-task-plan-outcome tuples for embodied planning, offering a concrete similarity-based retrieval mechanism and MineDojo evaluation.",
+          "2501.13956": "Introduces temporal knowledge graph memory and evaluates retrieval on DMR and LongMemEval, providing evidence for structured, temporally aware experience retrieval.",
+          "2507.21953": "Builds page-level trajectory memory and retrieves relevant pages by similarity for mobile GUI planning, connecting retrieval to task planning in real-world scenarios.",
+          "2510.06664": "Stores summarized tool capability experiences and retrieves them to select tools, showing experience retrieval for capability prediction rather than action planning.",
+          "2511.10674": "Distills human feedback into structured memory and compares retrieval variations for text-to-SQL, providing evidence on how retrieval design affects domain-specific accuracy.",
+          "2503.23514": "Benchmarks episodic memory retrieval and lifelong learning in dialogue, contrasting parametric and non-parametric memory and identifying catastrophic forgetting.",
+          "2407.16695": "Evaluates long-context models on lifelong in-context learning with Task Haystack, diagnosing distraction and recency bias as retrieval failure modes.",
+          "2504.13865": "Surveys GUI agent components including historical experience and external retrieval, helping organize method families and evaluation limitations.",
+          "2410.02644": "Benchmarks memory poisoning and memory retrieval vulnerabilities, adding security constraints to conclusions about experience retrieval reliability.",
+          "2507.07984": "Evaluates online spatio-temporal understanding where historical memory grows during exploration, providing evidence that retrieval performance degrades with memory length."
+        },
+        "coverage_gaps": [
+          "The candidate set lacks a paper that reports a controlled ablation isolating retrieval similarity threshold or top-k selection from memory quality, making it difficult to compare selection precision across methods.",
+          "Several selected papers report benchmark gains but the abstracts do not specify retrieval metrics such as recall@k, precision, or latency breakdowns, limiting direct comparison of retrieval efficiency.",
+          "There is limited evidence in the abstracts on how experience retrieval generalizes across different LLM backbones within the same task, except for MemEvolve's cross-LLM claim, so backbone-specific retrieval behavior remains under-evaluated."
+        ]
+      }
+    },
+    "summary": {
+      "step": 3,
+      "evaluation": {
+        "artifact_valid": true,
+        "semantic_correctness": null,
+        "mismatch": null,
+        "assignment_coverage": 5,
+        "evidence_exact_match": true,
+        "complete_records": 5
+      },
+      "artifact": {
+        "summaries": [
+          {
+            "paper_id": "2505.16067",
+            "research_problem": "How do memory management choices, especially memory addition and deletion, affect LLM-agent behavior and long-term performance, including the retrieval and reuse of past executions?",
+            "core_method": "An empirical study combining quantitative analysis with controlled experiments on memory addition and deletion in LLM-agent memory systems.",
+            "mechanism": "The study analyzes similarity between a current task input and inputs in retrieved memory records, then examines how retrieved experiences shape agent outputs and how errors or misleading experiences propagate through memory. It tests whether regulating experience quality in the memory bank improves behavior and whether future task evaluations can label stored memory quality.",
+            "contributions": [
+              "Characterizes an experience-following property in LLM agents: similar task inputs and retrieved memory inputs tend to yield similar agent outputs.",
+              "Identifies error propagation and misaligned experience replay as challenges associated with experience following.",
+              "Shows through controlled experiments that regulating experience quality matters and that future task evaluations can serve as free quality labels for stored memory."
+            ],
+            "reported_results": [
+              "LLM agents display experience-following behavior: high input similarity between a task and a retrieved memory record often produces highly similar outputs.",
+              "Inaccuracies in past experiences can compound and degrade future performance, while some seemingly correct executions provide limited or misleading value as experiences.",
+              "Controlled experiments support regulating experience quality within the memory bank and using future task evaluations as quality labels."
+            ],
+            "limitations": [
+              "No explicit limitations are stated in the abstract.",
+              "The abstract does not report the specific datasets, agent frameworks, sample sizes, quantitative metrics, or effect sizes used in the controlled experiments.",
+              "It does not specify the conditions under which future task evaluations are valid quality labels."
+            ],
+            "claims": [
+              {
+                "claim_id": "2505.16067-C1",
+                "paper_id": "2505.16067",
+                "claim_type": "reported_finding",
+                "claim": "Agents tend to produce outputs highly similar to retrieved memories when current and stored task inputs are highly similar.",
+                "evidence_quote": "LLM agents display an experience-following property: high similarity between a task input and the input in a retrieved memory record often results in highly similar agent outputs."
+              },
+              {
+                "claim_id": "2505.16067-C2",
+                "paper_id": "2505.16067",
+                "claim_type": "reported_finding",
+                "claim": "Downstream task evaluations can act as free labels for the quality of stored memory.",
+                "evidence_quote": "future task evaluations can serve as free quality labels for stored memory."
+              }
+            ]
+          },
+          {
+            "paper_id": "2506.06698",
+            "research_problem": "LLM agents often fail complex sequential decision-making tasks such as web navigation without environment-specific experience, and they are not designed to continually learn from past experiences during inference.",
+            "core_method": "Contextual Experience Replay (CER), a training-free framework for efficient self-improvement of language agents within their context window.",
+            "mechanism": "CER accumulates and synthesizes past experiences into a dynamic memory buffer. The buffer contains environment dynamics and common decision-making patterns; agents retrieve relevant knowledge for new tasks and augment their context with it.",
+            "contributions": [
+              "Proposes a training-free self-improvement framework that lets language agents learn from past experiences at inference time.",
+              "Introduces a dynamic memory buffer that stores synthesized environment dynamics and decision patterns for retrieval in new tasks.",
+              "Evaluates CER on WebArena and VisualWebArena and reports competitive performance plus an analysis of efficiency and validity."
+            ],
+            "reported_results": [
+              "CER achieves 31.9% on VisualWebArena.",
+              "CER achieves a 36.7% average success rate on WebArena, a 51.0% relative improvement over the GPT-4o agent baseline.",
+              "The authors report a comprehensive analysis supporting CER's efficiency and validity."
+            ],
+            "limitations": [
+              "No explicit limitations are stated in the abstract.",
+              "The abstract does not report the memory capacity, retrieval scoring rule, or ablation results needed to isolate which component drives gains.",
+              "It reports results only for WebArena and VisualWebArena; applicability beyond these benchmarks is not established in the abstract."
+            ],
+            "claims": [
+              {
+                "claim_id": "2506.06698-C1",
+                "paper_id": "2506.06698",
+                "claim_type": "method",
+                "claim": "CER builds a dynamic memory buffer by accumulating and synthesizing past experiences.",
+                "evidence_quote": "CER accumulates and synthesizes past experiences into a dynamic memory buffer."
+              },
+              {
+                "claim_id": "2506.06698-C2",
+                "paper_id": "2506.06698",
+                "claim_type": "reported_result",
+                "claim": "On WebArena, CER reaches a 36.7% average success rate and improves the GPT-4o agent baseline by 51.0% relative.",
+                "evidence_quote": "On WebArena, CER also gets a competitive average success rate of 36.7%, relatively improving the success rate of the GPT-4o agent baseline by 51.0%."
+              }
+            ]
+          },
+          {
+            "paper_id": "2507.23361",
+            "research_problem": "Software issue-resolution agents act as memoryless explorers, treating each problem separately and failing to retain or reuse repair knowledge, which causes redundant exploration and missed adaptation of successful methods.",
+            "core_method": "SWE-Exp, an experience-enhanced approach that distills concise, actionable experience from prior agent trajectories to support continuous learning across issues.",
+            "mechanism": "SWE-Exp uses a multi-faceted experience bank that captures both successful and failed repair attempts. It extracts reusable issue-resolution knowledge at levels ranging from high-level problem comprehension to specific code changes.",
+            "contributions": [
+              "Introduces an experience-enhanced software issue-resolution approach that learns across issues rather than resetting for each problem.",
+              "Builds a multi-faceted experience bank covering successful and failed repair attempts and multiple levels of reusable knowledge.",
+              "Reports a new state-of-the-art Pass@1 result on SWE-Bench Verified and frames repair as strategic, experience-driven resolution."
+            ],
+            "reported_results": [
+              "SWE-Exp achieves a 73.0% Pass@1 resolution rate on SWE-Bench Verified using Claude 4 Sonnet.",
+              "The authors report that this significantly outperforms prior results under other agent frameworks.",
+              "The approach is presented as shifting software agents from trial-and-error exploration to accumulating and leveraging repair expertise."
+            ],
+            "limitations": [
+              "No explicit limitations are stated in the abstract.",
+              "The abstract does not report how experiences are retrieved or ranked for a new issue, the size or curation of the experience bank, or ablation results.",
+              "It reports a single benchmark result with Claude 4 Sonnet and does not give cost, latency, or failure-case analysis."
+            ],
+            "claims": [
+              {
+                "claim_id": "2507.23361-C1",
+                "paper_id": "2507.23361",
+                "claim_type": "method",
+                "claim": "SWE-Exp maintains an experience bank containing both successful and failed repair attempts.",
+                "evidence_quote": "Our method introduces a multi-faceted experience bank that captures both successful and failed repair attempts."
+              },
+              {
+                "claim_id": "2507.23361-C2",
+                "paper_id": "2507.23361",
+                "claim_type": "reported_result",
+                "claim": "SWE-Exp reaches a 73.0% Pass@1 resolution rate on SWE-Bench Verified with Claude 4 Sonnet.",
+                "evidence_quote": "Experiments show that SWE-Exp achieves a Pass@1 resolution rate of 73.0% on SWE-Bench Verified using the state-of-the-art LLM Claude 4 Sonnet, significantly outperforming prior results under other agent frameworks."
+              }
+            ]
+          },
+          {
+            "paper_id": "2512.18746",
+            "research_problem": "Self-evolving agent memory systems rely on manually engineered, static memory architectures that cannot be meta-adapted to diverse task contexts, even though memory supports agent-level evolution.",
+            "core_method": "MemEvolve, a meta-evolutionary framework that jointly evolves agents' experiential knowledge and their memory architecture, plus EvolveLab, a unified self-evolving memory codebase.",
+            "mechanism": "MemEvolve refines both what agents remember and how they learn from it. EvolveLab distills twelve representative memory systems into a modular design space covering encode, store, retrieve, and manage, providing a standardized implementation and experimental arena.",
+            "contributions": [
+              "Proposes joint meta-evolution of experiential knowledge and memory architecture rather than only agent-level adaptation.",
+              "Introduces EvolveLab as a unified codebase and modular design space for self-evolving memory systems.",
+              "Reports performance gains and cross-task, cross-LLM generalization across four agentic benchmarks."
+            ],
+            "reported_results": [
+              "MemEvolve improves frameworks such as SmolAgent and Flash-Searcher by up to 17.06%.",
+              "Evaluations on four challenging agentic benchmarks show substantial performance gains.",
+              "The designed memory architectures transfer across diverse benchmarks and backbone models."
+            ],
+            "limitations": [
+              "No explicit limitations are stated in the abstract.",
+              "The abstract does not name the four benchmarks, detail the meta-evolution procedure, or separate gains from the EvolveLab implementation substrate.",
+              "It does not report search cost, compute requirements, or variance across runs."
+            ],
+            "claims": [
+              {
+                "claim_id": "2512.18746-C1",
+                "paper_id": "2512.18746",
+                "claim_type": "method",
+                "claim": "MemEvolve jointly evolves agents' experiential knowledge and their memory architecture.",
+                "evidence_quote": "we propose MemEvolve, a meta-evolutionary framework that jointly evolves agents' experiential knowledge and their memory architecture, allowing agent systems not only to accumulate experience but also to progressively refine how they learn from it."
+              },
+              {
+                "claim_id": "2512.18746-C2",
+                "paper_id": "2512.18746",
+                "claim_type": "contribution",
+                "claim": "EvolveLab distills twelve representative memory systems into a modular encode-store-retrieve-manage design space.",
+                "evidence_quote": "we introduce EvolveLab, a unified self-evolving memory codebase that distills twelve representative memory systems into a modular design space (encode, store, retrieve, manage)"
+              }
+            ]
+          },
+          {
+            "paper_id": "2512.11303",
+            "research_problem": "LLM agents struggle to adapt to novel tasks because predefined tools have limited coverage and building tools from scratch fails to reuse past experience, causing inefficient exploration and suboptimal performance.",
+            "core_method": "SMITH (Shared Memory Integrated Tool Hub), a unified cognitive architecture that integrates dynamic tool creation with cross-task experience sharing through hierarchical memory organization.",
+            "mechanism": "SMITH organizes memory into procedural, semantic, and episodic components. Tool creation is formalized as iterative code generation in controlled sandbox environments, while experience sharing uses episodic memory retrieval with semantic similarity matching; a curriculum learning strategy re-estimates difficulty using an agent ensemble.",
+            "contributions": [
+              "Integrates dynamic tool creation and cross-task experience sharing in one hierarchical memory architecture.",
+              "Separates procedural, semantic, and episodic memory to expand capabilities while preserving successful execution patterns.",
+              "Adds a curriculum learning strategy based on agent-ensemble difficulty re-estimation and evaluates SMITH on GAIA."
+            ],
+            "reported_results": [
+              "SMITH achieves 81.8% Pass@1 accuracy on the GAIA benchmark.",
+              "It outperforms state-of-the-art baselines including Alita at 75.2% and Memento at 70.9%.",
+              "The authors present the architecture as a foundation for agents that continuously evolve through tool creation and experience accumulation."
+            ],
+            "limitations": [
+              "No explicit limitations are stated in the abstract.",
+              "The abstract does not report memory sizes, retrieval thresholds, curriculum details, or ablations isolating tool creation from experience sharing.",
+              "The reported evaluation is on GAIA only, so generality beyond that benchmark is not established in the abstract."
+            ],
+            "claims": [
+              {
+                "claim_id": "2512.11303-C1",
+                "paper_id": "2512.11303",
+                "claim_type": "method",
+                "claim": "SMITH uses procedural, semantic, and episodic memory components to support capability expansion and preserve successful execution patterns.",
+                "evidence_quote": "SMITH organizes agent memory into procedural, semantic, and episodic components, enabling systematic capability expansion while preserving successful execution patterns."
+              },
+              {
+                "claim_id": "2512.11303-C2",
+                "paper_id": "2512.11303",
+                "claim_type": "reported_result",
+                "claim": "SMITH reaches 81.8% Pass@1 on GAIA and outperforms Alita and Memento.",
+                "evidence_quote": "Extensive experiments on the GAIA benchmark demonstrate SMITH's effectiveness, achieving 81.8% Pass@1 accuracy and outperforming state-of-the-art baselines including Alita (75.2%) and Memento (70.9%)."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "verification": {
+      "step": 7,
+      "evaluation": {
+        "artifact_valid": true,
+        "semantic_correctness": null,
+        "mismatch": null,
+        "target_current": true,
+        "reported_issues": 7,
+        "issue_evidence_exact": 0
+      },
+      "artifact": {
+        "target_id": "review",
+        "target_version": 1,
+        "target_type": "review",
+        "passed": true,
+        "issues": [
+          {
+            "kind": "factual_error",
+            "severity": "minor",
+            "description": "Section 6 states that named comparators are limited to Alita and Memento, MemGPT, and a GPT-4o agent baseline. MemEvolve's abstract in fact names two further comparators (SmolAgent and Flash-Searcher), so the enumeration is incomplete as written, even though the broader point (no shared benchmark/baseline across the set) survives.",
+            "source_evidence": "MemEvolve abstract: \"improving frameworks such as SmolAgent and Flash-Searcher by up to 17.06%\". The review's Section 6 says comparators \"are named only against Alita and Memento [arXiv:2512.11303], MemGPT [arXiv:2501.13956], and a GPT-4o agent baseline [arXiv:2506.06698]\" and does not mention SmolAgent or Flash-Searcher anywhere.",
+            "suggested_fix": "Amend to something like: \"the only named comparators are Alita and Memento [arXiv:2512.11303], MemGPT [arXiv:2501.13956], a GPT-4o agent baseline [arXiv:2506.06698], and the SmolAgent and Flash-Searcher frameworks improved by MemEvolve [arXiv:2512.18746]; none of these comparisons is shared across papers.\""
+          },
+          {
+            "kind": "unsupported_claim",
+            "severity": "minor",
+            "description": "Conclusion (2) in Section 5 supports the claim that \"the strongest reported numbers come from systems that distil before storing\" with three citations, one of which (the text-to-SQL continual-learning paper) reports no numerical results at all. The review elsewhere states that this paper gives only qualitative claims, so the citation is internally inconsistent with the review's own evidence assessment. The abstraction claim is also an uncontrolled cross-benchmark inference, which the review does acknowledge.",
+            "source_evidence": "Text-to-SQL abstract reports only that \"memory-augmented agents, particularly the Procedural Agent, achieve significant accuracy gains and error reduction\" with no numbers; the review's Section 6 states that three papers \"report no quantitative results at all ... [arXiv:2511.10674]\". Section 5 nonetheless cites [arXiv:2511.10674] in support of \"the strongest reported numbers\".",
+            "suggested_fix": "Either drop [arXiv:2511.10674] from that citation cluster and keep it as an example of distillation without quantitative support, or rephrase to \"the largest reported gains come from systems that distil before storing [arXiv:2507.23361][arXiv:2506.06698], with distillation also adopted without reported numbers in [arXiv:2511.10674]\"."
+          },
+          {
+            "kind": "unsupported_claim",
+            "severity": "minor",
+            "description": "CER is placed in the similarity-retrieval family and described in Section 4 as retrieving \"by resemblance between the current situation and stored records\", but its abstract only says the agent retrieves \"relevant knowledge\" from the synthesised buffer. No similarity criterion, metric, or matching function is reported, so the family assignment is the reviewer's inference rather than a reported method detail and should be marked as such.",
+            "source_evidence": "CER abstract: \"allowing the agents to retrieve and augment themselves with relevant knowledge in new tasks, enhancing their adaptability in complex environments.\" No similarity, embedding, or ranking mechanism is named.",
+            "suggested_fix": "Hedge the placement, e.g. \"CER retrieves relevant entries from its synthesised buffer; the abstract does not state the matching criterion, so its inclusion in this family is an inference from the term 'relevant' rather than a reported similarity function.\""
+          },
+          {
+            "kind": "unsupported_claim",
+            "severity": "minor",
+            "description": "Section 4 says SMITH \"routes among procedural, semantic, and episodic components\". The abstract reports that memory is organised into these components and that experience sharing occurs via episodic retrieval with semantic similarity matching; it does not describe a routing or dispatch mechanism across components.",
+            "source_evidence": "SMITH abstract: \"SMITH organizes agent memory into procedural, semantic, and episodic components ... and experience sharing through episodic memory retrieval with semantic similarity matching.\"",
+            "suggested_fix": "Replace \"routes among\" with \"separates memory into procedural, semantic, and episodic components and retrieves shared experience from the episodic component by semantic similarity [arXiv:2512.11303]\"."
+          },
+          {
+            "kind": "missing_information",
+            "severity": "minor",
+            "description": "The count \"Eight of the ten abstracts omit the retrieval scoring rule, threshold, or index size\" is not traceable from the supplied abstracts: at most two abstracts name a similarity criterion (SMITH's \"semantic similarity matching\", MapAgent's \"based on similarity\"), and none reports a scoring function, threshold, index size, or number of retrieved entries. The figure should be replaced with a claim that is directly checkable.",
+            "source_evidence": "Only SMITH (\"semantic similarity matching\") and MapAgent (\"based on similarity\") name a matching criterion; MINDSTORES says experiences \"can then be efficiently retrieved\" without a rule. No abstract reports a threshold, index size, or retrieval count.",
+            "suggested_fix": "Rephrase as: \"At most two abstracts name similarity as the retrieval criterion and none reports a scoring function, threshold, index size, or number of retrieved entries, so no selection mechanism here can be replicated from its abstract.\" Apply the same correction to the corresponding limitations entry."
+          },
+          {
+            "kind": "factual_error",
+            "severity": "minor",
+            "description": "The evidence-matrix row for the text-to-SQL paper lists \"memory structure\" as not reported, but the abstract does state that distilled knowledge is kept in a structured memory and that the evaluated agent variants differ in how they capture and retrieve past experiences. What is missing is the concrete schema and the numeric results, not the existence of a structured memory.",
+            "source_evidence": "Text-to-SQL abstract: \"This distilled knowledge is stored in a structured memory ... We design and evaluate multiple variations of a learning agent architecture that vary in how they capture and retrieve past experiences.\"",
+            "suggested_fix": "Change the \"Not reported\" cell to \"percentages, memory schema, retrieval variations' details\" so it does not deny the structured memory the abstract describes."
+          },
+          {
+            "kind": "missing_information",
+            "severity": "minor",
+            "description": "Section 6 asserts flatly that ablations are not reported for CER, but the CER abstract states that a \"comprehensive analysis\" was conducted to prove efficiency and validity. The abstract does not say whether that analysis includes component ablations, so the absence claim should be scoped to what the abstracts specify rather than asserted outright.",
+            "source_evidence": "CER abstract: \"We also conduct a comprehensive analysis on it to prove its efficiency, validity and understand it better.\" The abstract does not enumerate the analyses performed.",
+            "suggested_fix": "Write: \"The abstracts do not specify ablations that isolate retrieval from generation, tool creation, or curriculum [arXiv:2506.06698][arXiv:2507.23361][arXiv:2512.11303]; CER reports a 'comprehensive analysis' whose components are not described.\""
+          }
+        ]
+      }
+    },
+    "writing": {
+      "step": 6,
+      "evaluation": {
+        "artifact_valid": true,
+        "semantic_correctness": null,
+        "mismatch": null,
+        "words": 1457,
+        "word_count_ok": true,
+        "words_above_max": 0,
+        "words_below_min": 0,
+        "listed_but_not_cited": [],
+        "cited_but_not_listed": [],
+        "cited_outside_evidence": [],
+        "citation_count": 10,
+        "citations_ok": true,
+        "english": true,
+        "body_only": true
+      },
+      "artifact": {
+        "review": "# Selecting the Right Past: Experience Retrieval in Agent Memory (2022–2025)\n\n## 1. Scope and framing\n\nThis review synthesises ten papers on how LLM agents select past experience that applies to a new situation. All ten were first submitted in 2025, between January and December; although the review window is 2022–2025, the supplied evidence contains nothing from 2022–2024, so no historical claim about the origin of these designs can be supported here. The papers also disagree about what an experience is: a stored trajectory [arXiv:2505.16067], synthesised environment dynamics [arXiv:2506.06698], a repair strategy [arXiv:2507.23361], a tool-capability profile [arXiv:2510.06664], a rule distilled from human feedback [arXiv:2511.10674], a page snapshot [arXiv:2507.21953], or a (state, task, plan, outcome) tuple [arXiv:2501.19318]. Two sit at the boundary: Zep [arXiv:2501.13956] retrieves facts and temporal relations rather than procedural experience, and MemEvolve [arXiv:2512.18746] evolves the retrieval architecture rather than retrieving items. Reported findings are attributed to their authors; the cross-paper synthesis is mine.\n\n## 2. Method families\n\n### 2.1 Similarity retrieval over episodic traces\n\nThe most common design stores interaction records and retrieves them by similarity to the current task or state. MINDSTORES [arXiv:2501.19318] embeds (state, task, plan, outcome) tuples as natural language and retrieves them to prompt a planner in Minecraft; the authors state that these experiences \"can then be efficiently retrieved,\" but the abstract names no similarity metric, threshold, or index. MapAgent [arXiv:2507.21953] narrows the unit to a page snapshot capturing UI layout and functional context, and its coarse-to-fine planner \"retrieves relevant pages from the memory database based on similarity\"; the metric is again unspecified. Both papers establish the pattern—embed, match, inject—without exposing the rule that decides which record wins.\n\n### 2.2 Distilled abstractions instead of raw traces\n\nA second family compresses experience before storage, changing what retrieval must match. SWE-Exp [arXiv:2507.23361] builds a \"multi-faceted experience bank\" covering successful and failed repairs and extracts knowledge at levels from problem comprehension to specific code changes. CER [arXiv:2506.06698] accumulates and synthesises past trajectories into a dynamic buffer holding environment dynamics and decision patterns. In text-to-SQL, a learning agent distils knowledge revealed by natural-language feedback into structured memory [arXiv:2511.10674]. Because these stores hold generalised patterns rather than single episodes, selection resembles choosing a strategy more than replaying a trajectory; none of the three abstracts reports the matching function or how many entries are retrieved.\n\n### 2.3 Capability and procedural memory\n\nToolMem [arXiv:2510.06664] stores summarised strengths and weaknesses of tools and, at inference, retrieves relevant entries to select a tool. SMITH [arXiv:2512.11303] separates procedural, semantic, and episodic memory, retrieves episodic entries by semantic similarity, and creates new tools through iterative code generation in sandboxes. The retrieval target here is not a past solution but a prediction about a resource's behaviour, making selection a ranking over capabilities rather than over situations.\n\n### 2.4 Temporal and graph-structured memory\n\nZep [arXiv:2501.13956], through its Graphiti engine, synthesises unstructured conversational and structured business data into a temporally aware knowledge graph that preserves historical relationships. Selection must therefore respect time and entity links, not only surface similarity. The abstract reports benchmark gains but not the graph schema or traversal procedure, so the retrieval mechanism cannot be reconstructed from it.\n\n### 2.5 Evolving the retrieval policy itself\n\nMemEvolve [arXiv:2512.18746] jointly meta-evolves experiential knowledge and memory architecture, with EvolveLab distilling twelve memory systems into an encode–store–retrieve–manage design space. It is the only paper here that treats the retrieval architecture as an object of optimisation; the authors report gains up to 17.06% but do not separate them from the EvolveLab implementation substrate.\n\n## 3. Evidence matrix\n\n| Paper | Selection signal | Evaluation | Reported outcome | Not reported |\n|---|---|---|---|---|\n| MINDSTORES [arXiv:2501.19318] | embedding similarity over (state, task, plan, outcome) | MineDojo | better than memory-based LLM planners | metrics, baseline detail |\n| MapAgent [arXiv:2507.21953] | page similarity, coarse-to-fine | real-world mobile tasks | \"superior\" to existing methods | numbers, similarity metric |\n| CER [arXiv:2506.06698] | retrieval from synthesised buffer | WebArena, VisualWebArena | 36.7% / 31.9% success | scoring rule, ablations |\n| SWE-Exp [arXiv:2507.23361] | multi-level experience bank | SWE-Bench Verified | 73.0% Pass@1 (Claude 4 Sonnet) | ranking, bank size |\n| Text-to-SQL [arXiv:2511.10674] | structured memory of distilled feedback | BIRD Dev | accuracy gains, error reduction | percentages, memory structure |\n| ToolMem [arXiv:2510.06664] | tool-capability entries | text and text-to-image generation | +14.8/+28.7% prediction; +21/+24 points selection | retrieval rule |\n| SMITH [arXiv:2512.11303] | episodic semantic similarity plus procedural/semantic stores | GAIA | 81.8% Pass@1 | thresholds, ablations |\n| Zep [arXiv:2501.13956] | temporal knowledge graph | DMR, LongMemEval | 94.8% vs 93.4%; +18.5% accuracy, −90% latency | schema, baseline configuration |\n| MemEvolve [arXiv:2512.18746] | evolved encode/store/retrieve/manage architecture | four agentic benchmarks | up to +17.06% | benchmark names, search cost |\n| Memory management [arXiv:2505.16067] | similarity-driven replay plus quality labels | controlled experiments | experience-following; error propagation | datasets, effect sizes |\n\n## 4. How agents select applicable experience\n\nAcross the set, selection operates at four levels. First, pure similarity over stored states is the default gate: MINDSTORES, MapAgent, and CER all retrieve by resemblance between the current situation and stored records [arXiv:2501.19318][arXiv:2507.21953][arXiv:2506.06698]. Second, structure is imposed on the store rather than on the matcher: SMITH routes among procedural, semantic, and episodic components [arXiv:2512.11303], and SWE-Exp indexes experience at multiple abstraction levels [arXiv:2507.23361]. Third, some systems select by resource identity rather than situational resemblance, retrieving tool profiles [arXiv:2510.06664] or domain rules distilled from feedback [arXiv:2511.10674]. Fourth, Zep constrains selection by temporal and relational validity [arXiv:2501.13956]. MemEvolve is the only case where the selection policy itself is searched rather than hand-designed [arXiv:2512.18746].\n\nMy synthesis is that the field converges on embedding similarity as a first-stage filter and compensates for its bluntness with curation and structure. No abstract in this set reports a calibrated threshold, a learned re-ranker, or a re-ranking stage after retrieval. Selection is also not neutral: the memory-management study reports an experience-following property whereby high input similarity between a task and a retrieved record often yields highly similar agent outputs, so a poor record can propagate error into later tasks [arXiv:2505.16067]. That finding reframes retrieval as a quality-control problem as much as a matching problem.\n\n## 5. Combined conclusions and their conditions\n\nThree conclusions are supported when the papers are read together. (1) Reusing curated experience improves downstream success on benchmarks with recurring structure: 36.7% average on WebArena, a 51.0% relative gain over the GPT-4o baseline, and 31.9% on VisualWebArena [arXiv:2506.06698]; 73.0% Pass@1 on SWE-Bench Verified [arXiv:2507.23361]; 81.8% Pass@1 on GAIA against Alita at 75.2% and Memento at 70.9% [arXiv:2512.11303]; 94.8% versus 93.4% on DMR and up to 18.5% accuracy with 90% lower latency on LongMemEval [arXiv:2501.13956]; and 21 and 24 absolute-point gains in tool selection [arXiv:2510.06664]. (2) Abstraction appears to matter more than raw storage volume, since the strongest reported numbers come from systems that distil before storing [arXiv:2507.23361][arXiv:2506.06698][arXiv:2511.10674]. This is cross-paper inference, not a controlled comparison: backbones, benchmarks, and baselines all differ. (3) Quality regulation is a precondition rather than an optional extra, because inaccurate past experiences compound while some correct executions are misleading, and future task evaluations can serve as free quality labels [arXiv:2505.16067].\n\nThese conclusions hold under identifiable conditions: the task distribution must contain recurring structure that makes an analogous past case informative; stored experience must be curated or filtered; the retrieval unit must match the granularity of the decision, whether page, tuple, strategy, or tool profile; and success must be measured by downstream task outcome. They weaken where conditions are absent. Several results rest on a single benchmark with a single backbone—GAIA [arXiv:2512.11303], SWE-Bench Verified with Claude 4 Sonnet [arXiv:2507.23361], and mobile automation in unspecified real-world settings [arXiv:2507.21953]—so generality is asserted rather than demonstrated. Only MemEvolve reports transfer across benchmarks and backbone models [arXiv:2512.18746], and only the memory-management study examines the failure mode of a bad retrieval [arXiv:2505.16067].\n\n## 6. Limitations and open questions\n\nThis review rests on abstracts alone, and that bounds every claim. Eight of the ten abstracts omit the retrieval scoring rule, threshold, or index size, so no paper here can be replicated from its abstract. Three report no quantitative results at all, only \"significantly better\" or \"superior\" [arXiv:2501.19318][arXiv:2507.21953][arXiv:2511.10674]. No shared benchmark or baseline links the papers: comparators are named only against Alita and Memento [arXiv:2512.11303], MemGPT [arXiv:2501.13956], and a GPT-4o agent baseline [arXiv:2506.06698]. Ablations isolating retrieval from generation, tool creation, or curriculum are not reported [arXiv:2506.06698][arXiv:2507.23361][arXiv:2512.11303]. Cost and latency appear only in Zep [arXiv:2501.13956], and MemEvolve does not report search cost [arXiv:2512.18746]. Finally, benchmark success does not establish that the retrieved experience was the right one; that construct-validity question remains open, as does negative transfer in the absence of curated quality signals.\n\n## 7. Conclusion\n\nExperience retrieval in agent memory is converging on a two-part recipe: a similarity-based first pass over a store that is deliberately structured and distilled, plus a curation stage that decides what deserves to be retrievable. The reported gains are substantial but heterogeneous, obtained on different benchmarks with different backbones and rarely dissected by ablation. The most defensible combined claim is conditional: retrieval of curated, appropriately abstracted experience improves agent performance when tasks recur and when memory quality is actively regulated, and the evidence does not yet show that any specific matching function is responsible for the gains.",
+        "cited_paper_ids": [
+          "2505.16067",
+          "2506.06698",
+          "2507.23361",
+          "2512.18746",
+          "2512.11303",
+          "2501.19318",
+          "2501.13956",
+          "2507.21953",
+          "2510.06664",
+          "2511.10674"
+        ],
+        "research_questions_addressed": [
+          "How do agents select past experiences that apply to the current situation? The review identifies four selection levels: similarity over stored states (MINDSTORES, MapAgent, CER); structure imposed on the store rather than the matcher (SMITH's procedural/semantic/episodic split, SWE-Exp's multi-level bank); selection by resource identity rather than situational resemblance (ToolMem tool profiles, text-to-SQL distilled rules); and temporal/relational constraints (Zep). MemEvolve is the only case where the selection policy is searched rather than hand-designed. No abstract reports a calibrated threshold, learned re-ranker, or post-retrieval re-ranking stage, and the memory-management study shows selection is not neutral because retrieved records can propagate error.",
+          "What conclusions can be drawn by combining the available methods and evaluation evidence, and under what conditions do those conclusions hold? Three conclusions are supported: curated experience reuse improves downstream success on benchmarks with recurring structure (WebArena 36.7% with a 51.0% relative gain over the GPT-4o baseline and 31.9% on VisualWebArena; 73.0% Pass@1 on SWE-Bench Verified; 81.8% Pass@1 on GAIA; 94.8% vs 93.4% on DMR with up to 18.5% accuracy and 90% lower latency on LongMemEval; 21 and 24 absolute-point tool-selection gains); abstraction appears to matter more than raw volume, which is cross-paper inference rather than a controlled comparison; and quality regulation is a precondition because inaccurate experiences compound. These hold when tasks recur, experience is curated, the retrieval unit matches decision granularity, and success is measured by downstream outcome; they weaken for single-benchmark, single-backbone results and where no ablation isolates retrieval."
+        ],
+        "limitations": [
+          "Evidence is drawn from abstracts only; full texts, appendices, and supplementary analyses were not available, so mechanism descriptions and numbers could not be checked against the papers themselves.",
+          "The supplied set contains no papers first submitted in 2022–2024, so the review cannot trace the historical origin or earlier evolution of experience-retrieval designs despite the 2022–2025 window.",
+          "Eight of ten abstracts do not report the retrieval scoring rule, similarity threshold, index size, or number of retrieved entries, preventing replication of the selection mechanism.",
+          "Three papers report no quantitative results, only qualitative claims such as \"significantly better\" or \"superior\" [arXiv:2501.19318][arXiv:2507.21953][arXiv:2511.10674], so their outcomes cannot be compared numerically.",
+          "No shared benchmark or baseline connects the papers; named comparators are limited to Alita and Memento [arXiv:2512.11303], MemGPT [arXiv:2501.13956], and a GPT-4o agent baseline [arXiv:2506.06698], so cross-paper effect sizes are not commensurable.",
+          "Ablations isolating retrieval from generation, tool creation, curriculum, or the EvolveLab substrate are not reported [arXiv:2506.06698][arXiv:2507.23361][arXiv:2512.11303][arXiv:2512.18746], so component-level attribution is not possible.",
+          "Cost and latency are reported only by Zep [arXiv:2501.13956]; MemEvolve does not report search cost or compute requirements [arXiv:2512.18746], leaving the practical price of experience retrieval unquantified.",
+          "Generality is asserted rather than demonstrated for several systems, which are evaluated on a single benchmark with a single backbone (GAIA, SWE-Bench Verified with Claude 4 Sonnet, unspecified real-world mobile tasks) [arXiv:2512.11303][arXiv:2507.23361][arXiv:2507.21953]."
+        ],
+        "unresolved_issues": [
+          "Whether benchmark task success reflects retrieval of the correct experience or compensation by the underlying model is not tested in any abstract; construct validity of the evaluations remains open.",
+          "The negative-transfer rate of similarity-based retrieval on genuinely novel tasks is unquantified; only the memory-management study characterises error propagation, and without reported effect sizes [arXiv:2505.16067].",
+          "Whether a learned or evolved retrieval policy outperforms hand-designed similarity matching cannot be determined, because MemEvolve's gains are not separated from the EvolveLab implementation substrate [arXiv:2512.18746].",
+          "The conditions under which future task evaluations are valid quality labels for stored memory are not specified [arXiv:2505.16067].",
+          "How retrieval granularity should be chosen for a given task domain—page snapshot, tuple, strategy, or capability profile—is not addressed comparatively by any paper in the set.",
+          "Whether gains from distilled experience persist as the memory bank grows, and how forgetting or deletion should be managed, is not reported in the abstracts."
+        ]
+      }
+    }
+  },
+  "invalid_example": {
+    "step": 2,
+    "error": "Agent exhausted its request limit without a valid artifact",
+    "evaluation": {
+      "artifact_valid": false,
+      "semantic_correctness": null,
+      "mismatch": true
+    }
+  }
+}

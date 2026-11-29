@@ -94,7 +94,7 @@ V2 状态版本 state-2-resource 保留原字段及顺序。累计成本和八�
 | writing.strong.tokens | V2 | 0.1589 | 0.0235 | 0.0000 | 0.2043 | 0.0000 |
 | spent | V2 | 0.2924 | 0.1654 | 0.0000 | 0.6799 | 0.0000 |
 
-用于上述 spent 的原始步前累计 Agent 用量（949 个状态）均值 100,314.1、中位数 84,070、SD 78,895.1，范围 0–424,849 Token。已扫描 V1/V2 的 state 与 next_state，全体 80 维均无 null、NaN 或 Inf。硬预算在业务上全部缺失，其特征以 −1 编码；715 个未知 mismatch 属于奖励标注。各维统计见 [state_comparison.csv](../runs/offline-dqn-v2/metrics/state_comparison.csv)。
+用于上述 spent 的原始步前累计 Agent 用量（949 个状态）均值 100,314.1、中位数 84,070、SD 78,895.1，范围 0–424,849 Token。已扫描 V1/V2 的 state 与 next_state，全体 80 维均无 null、NaN 或 Inf。硬预算在业务上全部缺失，其特征以 −1 编码；715 个未知 mismatch 属于奖励标注。各维统计见 [state_comparison.csv](offline-dqn-v2/metrics/state_comparison.csv)。
 
 ## 离线训练与诊断
 
@@ -184,17 +184,17 @@ dataset/ 保存原始 ID、版本、费用、分量和前后状态，metrics/ �
 
 原开发验收记录为 **31 项单元测试通过**。本次只读整理复核了全部 1,609 个原运行文件的 SHA-256、大小与修改时间，全部匹配；5 个 checkpoint 和数据清单所列文件的哈希也相符。本次没有重跑测试、训练或模型推理。
 
-- [metrics/training_metrics.csv](../runs/offline-dqn-v2/metrics/training_metrics.csv) — 2,000 个训练批次、抽样 ID、loss、Q 和梯度范数
-- [metrics/diagnostics.csv](../runs/offline-dqn-v2/metrics/diagnostics.csv) — 每 100 次的全训练子集与留出诊断
-- [metrics/action_distribution.csv](../runs/offline-dqn-v2/metrics/action_distribution.csv) — 两子集八种动作的合法次数、历史及两种贪心选择
+- [metrics/training_metrics.csv](offline-dqn-v2/metrics/training_metrics.csv) — 2,000 个训练批次、抽样 ID、loss、Q 和梯度范数
+- [metrics/diagnostics.csv](offline-dqn-v2/metrics/diagnostics.csv) — 每 100 次的全训练子集与留出诊断
+- [metrics/action_distribution.csv](offline-dqn-v2/metrics/action_distribution.csv) — 两子集八种动作的合法次数、历史及两种贪心选择
 - [logs/greedy_choices.jsonl](../runs/offline-dqn-v2/logs/greedy_choices.jsonl) — 逐状态的实际动作、两个策略的选择、合法 Q
-- [metrics/reward_comparison.csv](../runs/offline-dqn-v2/metrics/reward_comparison.csv) — 各参考值及成败分组的回报分布
-- [metrics/state_comparison.csv](../runs/offline-dqn-v2/metrics/state_comparison.csv) — 逐维、逐版本、步前步后分布
-- [metrics/episode_usage.csv](../runs/offline-dqn-v2/metrics/episode_usage.csv) — 历史终局任务用量
+- [metrics/reward_comparison.csv](offline-dqn-v2/metrics/reward_comparison.csv) — 各参考值及成败分组的回报分布
+- [metrics/state_comparison.csv](offline-dqn-v2/metrics/state_comparison.csv) — 逐维、逐版本、步前步后分布
+- [metrics/episode_usage.csv](offline-dqn-v2/metrics/episode_usage.csv) — 历史终局任务用量
 - [dataset/transitions.jsonl](../runs/offline-dqn-v2/dataset/transitions.jsonl) — 949 条逐步原始/重计 reward 和状态、截断标记
-- [metrics/data_quality_report.json](../runs/offline-dqn-v2/metrics/data_quality_report.json) — 经验检查、Q 上界和采样覆盖
-- [metrics/sampling_counts.csv](../runs/offline-dqn-v2/metrics/sampling_counts.csv) — 逐经验采样次数
-- [metrics/verification.json](../runs/offline-dqn-v2/metrics/verification.json) — 真实黑板端点、回放与 checkpoint 核验
+- [metrics/data_quality_report.json](offline-dqn-v2/metrics/data_quality_report.json) — 经验检查、Q 上界和采样覆盖
+- [metrics/sampling_counts.csv](offline-dqn-v2/metrics/sampling_counts.csv) — 逐经验采样次数
+- [metrics/verification.json](offline-dqn-v2/metrics/verification.json) — 真实黑板端点、回放与 checkpoint 核验
 - [manifest.json](../runs/offline-dqn-v2/manifest.json) — 训练计数、时长、SHA-256 和 0 API 记录
 
 ![离线优化与诊断](offline-dqn-v2/optimization.png)

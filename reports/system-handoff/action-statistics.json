@@ -1,0 +1,90 @@
+{
+  "denominator": 949,
+  "actions": [
+    {
+      "index": 0,
+      "action": "retrieval.weak",
+      "selected": 107,
+      "allowed": 413,
+      "selected_fraction": 0.11275026343519494,
+      "selected_when_allowed": 0.25907990314769974
+    },
+    {
+      "index": 1,
+      "action": "retrieval.strong",
+      "selected": 92,
+      "allowed": 413,
+      "selected_fraction": 0.09694415173867228,
+      "selected_when_allowed": 0.22276029055690072
+    },
+    {
+      "index": 2,
+      "action": "summary.weak",
+      "selected": 127,
+      "allowed": 547,
+      "selected_fraction": 0.13382507903055849,
+      "selected_when_allowed": 0.23217550274223034
+    },
+    {
+      "index": 3,
+      "action": "summary.strong",
+      "selected": 143,
+      "allowed": 547,
+      "selected_fraction": 0.1506849315068493,
+      "selected_when_allowed": 0.26142595978062155
+    },
+    {
+      "index": 4,
+      "action": "verification.weak",
+      "selected": 156,
+      "allowed": 629,
+      "selected_fraction": 0.1643835616438356,
+      "selected_when_allowed": 0.2480127186009539
+    },
+    {
+      "index": 5,
+      "action": "verification.strong",
+      "selected": 158,
+      "allowed": 629,
+      "selected_fraction": 0.16649104320337196,
+      "selected_when_allowed": 0.25119236883942764
+    },
+    {
+      "index": 6,
+      "action": "writing.weak",
+      "selected": 86,
+      "allowed": 387,
+      "selected_fraction": 0.09062170706006323,
+      "selected_when_allowed": 0.2222222222222222
+    },
+    {
+      "index": 7,
+      "action": "writing.strong",
+      "selected": 80,
+      "allowed": 387,
+      "selected_fraction": 0.08429926238145416,
+      "selected_when_allowed": 0.20671834625322996
+    }
+  ],
+  "legal_action_count": {
+    "2": 283,
+    "4": 381,
+    "6": 209,
+    "8": 76
+  },
+  "roles": {
+    "retrieval": 199,
+    "summary": 270,
+    "verification": 314,
+    "writing": 166
+  },
+  "tiers": {
+    "strong": 473,
+    "weak": 476
+  },
+  "one_role_steps": 283,
+  "multiple_role_steps": 666,
+  "illegal": 0,
+  "empty_nonterminal_next": 0,
+  "terminal_nonzero_next": 0
+}

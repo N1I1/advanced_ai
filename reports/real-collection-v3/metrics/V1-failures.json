@@ -1,0 +1,13 @@
+{
+  "reasons": {
+    "evidence_quote": 13,
+    "invalid_artifact": 17,
+    "json_schema_or_tool_budget": 97,
+    "citation": 17,
+    "word_count": 105
+  },
+  "unmeasured_semantic_correctness": true,
+  "json_parse_failures": 195,
+  "schema_failures": 8,
+  "unknown_usage": 1
+}

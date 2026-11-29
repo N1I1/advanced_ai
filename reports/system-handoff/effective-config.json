@@ -1,0 +1,184 @@
+{
+  "config": {
+    "version": "workflow-2",
+    "state_version": "state-1",
+    "dataset": "dataset/full",
+    "runs": "runs",
+    "seed": 42,
+    "api": {
+      "base": "https://agi.tongji.edu.cn/v1",
+      "timeout": 240,
+      "retries": 1,
+      "max_tokens": 9000,
+      "max_calls": 4,
+      "max_tool_rounds": 3,
+      "concurrency": 1
+    },
+    "models": {
+      "weak": {
+        "model": "Qwen3.8-27B",
+        "chat_template_kwargs": {
+          "enable_thinking": false
+        }
+      },
+      "strong": {
+        "model": "DeepSeek-V4.1-Flash",
+        "thinking": {
+          "type": "enabled"
+        },
+        "reasoning_effort": "high"
+      }
+    },
+    "judge": "strong",
+    "actions": [
+      "retrieval.weak",
+      "retrieval.strong",
+      "summary.weak",
+      "summary.strong",
+      "verification.weak",
+      "verification.strong",
+      "writing.weak",
+      "writing.strong"
+    ],
+    "tools": {
+      "retrieval": [
+        "search_candidates",
+        "get_papers",
+        "get_selected_papers",
+        "get_coverage_gaps"
+      ],
+      "summary": [
+        "get_papers",
+        "get_summary",
+        "get_revision_feedback",
+        "check_evidence_quote"
+      ],
+      "verification": [
+        "get_papers",
+        "get_claim",
+        "get_summary",
+        "check_evidence_quote",
+        "validate_citations",
+        "check_requirements"
+      ],
+      "writing": [
+        "get_summaries",
+        "get_verified_summaries",
+        "get_claim",
+        "get_papers",
+        "get_paper_metadata",
+        "get_revision_feedback",
+        "count_words"
+      ]
+    },
+    "requirement_overrides": {},
+    "word_tolerance": 0.1,
+    "max_steps": 25,
+    "max_rework": 2,
+    "ema": 0.1,
+    "weights": {
+      "factual_accuracy": 0.3,
+      "research_coverage": 0.25,
+      "cross_paper_synthesis": 0.25,
+      "citation_accuracy": 0.1,
+      "instruction_compliance": 0.1
+    },
+    "reward": {
+      "progress": [
+        0.2,
+        0.35,
+        0.15,
+        0.3
+      ],
+      "alpha": 1,
+      "beta": 1,
+      "token_reference": 40000,
+      "mismatch": 0.3,
+      "step": 0.02,
+      "final_quality": 3,
+      "failure": 2
+    },
+    "dqn": {
+      "device": "auto",
+      "hidden": [
+        128,
+        128
+      ],
+      "learning_rate": 0.0005,
+      "gamma": 0.99,
+      "batch": 64,
+      "capacity": 10000,
+      "sync": 500,
+      "epsilon_start": 1,
+      "epsilon_end": 0.05,
+      "decay": 10000,
+      "warmup": 500,
+      "clip": 10,
+      "steps": 7000
+    },
+    "smoke_dqn": {
+      "batch": 2,
+      "warmup": 2,
+      "sync": 4,
+      "steps": 12
+    }
+  },
+  "git_commit": "6e39948bccaf2574969a3fdb3403de6b4bb3b449",
+  "dataset_version": "0185c9479f9acac0f77a42028413c61a3622104fc7f78bfea1f8954b06c1b87b",
+  "prompts": {
+    "retrieval.txt": "4fc08f0028d41fe6ab11d19c58eaa3b7a88b4649ef670ec8d7511065dc47cb9c",
+    "verification.txt": "79287b4b1bb66991493bfc983a41cdb92d5d0fdbf3e8496ba6013ab96b7a9d04",
+    "common.txt": "116db1117e06695d2c3239a2f175dfa1754cfdc7fc9e76b8738a201874f52f10",
+    "judge.txt": "a795019f1a58068096567caca655144e32281c4c7c49d4c1a26531977f779c70",
+    "summary.txt": "f0a4601c92489aca9002367b355fcc0f72849be1bde1d26db89d3ccd335086e1",
+    "writing.txt": "d882ff3c04a71068b7b5e7fd2f6c0e58d519185ba40be6910f79b03a7809e338"
+  },
+  "scheduler": "dqn",
+  "split": "train",
+  "seed": 42,
+  "initial_task": 0,
+  "episodes": 280,
+  "checkpoint_source": null,
+  "task_order_sha256": "2c2e655fed139be60e159c80f9895eb97c93e1638278c7ba49d855fe7946abbe",
+  "runtime_git_commit": "fba474f8d9b5751dbc79b6fa58d59ee49d24e0e7",
+  "code_revisions": [
+    {
+      "previous": "6e39948bccaf2574969a3fdb3403de6b4bb3b449",
+      "current": "b8a2a169023907aa57b7e3adccee1c7e8febc602",
+      "after_committed_steps": 83,
+      "after_completed_episodes": 6
+    },
+    {
+      "previous": "b8a2a169023907aa57b7e3adccee1c7e8febc602",
+      "current": "46176a569033e4a78b4a8179ac0e4f9940433254",
+      "after_committed_steps": 166,
+      "after_completed_episodes": 12
+    },
+    {
+      "previous": "46176a569033e4a78b4a8179ac0e4f9940433254",
+      "current": "75a1342d838d445443c04c93155a4e40bea8ffce",
+      "after_committed_steps": 331,
+      "after_completed_episodes": 24
+    },
+    {
+      "previous": "75a1342d838d445443c04c93155a4e40bea8ffce",
+      "current": "fba474f8d9b5751dbc79b6fa58d59ee49d24e0e7",
+      "after_committed_steps": 735,
+      "after_completed_episodes": 53
+    }
+  ],
+  "launcher_arguments": [
+    "run",
+    "--locked",
+    "python",
+    "-m",
+    "src.review_system.runner",
+    "--scheduler",
+    "dqn",
+    "--split",
+    "train",
+    "--full-split",
+    "--run",
+    "full-train-epoch-01"
+  ]
+}

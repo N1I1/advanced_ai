@@ -6,6 +6,18 @@
 
 ## 读取数据
 
+**GitHub 协作入口**　最新配对验证使用同一组 10 道 Validation 题，每种策略各跑一次，共 30 个 Episode。正式 Test 和消融实验尚未运行。按下表可从实际任务一路查到训练曲线和逐题对照结果。
+
+| 阶段 | 阅读入口 | 可直接检查的数据 |
+|---|---|---|
+| 数据集 | [数据集交接](reports/dataset-handoff.md) | [400 条正式英文任务，按划分存储](reports/dataset-release/tasks/) · [论文标题与分布样例](reports/examples-and-distributions.md) · [数据集清单](reports/manifests/full.json) |
+| V1 真实训练 | [中期系统审查](reports/system-progress-handoff.md) | [训练指标、状态、轨迹与综述样例](reports/system-handoff/) |
+| V2 离线预训练 | [Reward 和 State 变更、训练诊断](reports/offline-dqn-v2-handoff.md) | [逐次更新和留出诊断](reports/offline-dqn-v2/metrics/) · [Loss 与 Q 值曲线](reports/offline-dqn-v2/optimization.png) |
+| V3 真实采集和微调 | [20 道训练题的结果](reports/real-collection-v3-handoff.md) | [逐题、逐步与微调指标](reports/real-collection-v3/metrics/) · [曲线](reports/real-collection-v3/plots/) |
+| V4 三策略配对验证 | [三组结果与统计口径](reports/validation-v4/README.md) | [逐题结果](reports/validation-v4/metrics/paired_results.csv) · [配对差值](reports/validation-v4/metrics/paired_differences.csv) |
+
+仓库中的 400 条任务与本地正式集逐字节一致。论文目录、完整运行日志、回放池和模型权重保存在实验机器上，历史报告中的 `dataset/` 和 `runs/` 指向这些本地路径。查看下列统计、样例与图表无需启动模型服务。
+
 |用途|本地路径|
 |---|---|
 |提供给后续系统的任务|[训练](dataset/full/tasks/train_tasks.jsonl)、[验证](dataset/full/tasks/val_tasks.jsonl)、[测试](dataset/full/tasks/test_tasks.jsonl)|

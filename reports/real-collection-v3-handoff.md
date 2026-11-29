@@ -42,7 +42,7 @@
 
 Episode 均值仅覆盖已结束题，每项排除该项未知值。total_tokens 一列合计已知回执，其余完整成本口径在缺失时留空。草稿合规率仅覆盖有可测草稿的题或步骤。V3 已接受的写作返工共 20 次，其中 5 次逐字返回上一版正文；失败终止原因计数为 {'no_legal_action': 4}。成功率覆盖所有结束题。HTTP 与环境步总量包含未完成题的已落盘记录。缺失 Usage 的行只计入请求数。V1 与 V3 的任务、策略和环境均有差别。各角色有效率度量产物通过结构检查的比例。
 
-![真实采集分布](../runs/real-collection-v3/plots/collection-comparison.png)
+![真实采集分布](real-collection-v3/plots/collection-comparison.png)
 
 已结束任务的首发至末次结束跨度 3911.2067 秒，实测同时活跃的已结束任务峰值 4，含批次间隔的吞吐为 18.4086 道/小时。
 
@@ -56,11 +56,11 @@ Episode 均值仅覆盖已结束题，每项排除该项未知值。total_tokens
 
 实际合并 **784 条历史 + 198 条 V3 = 982 条训练经验**。排除 11 条新增步骤。来源和逐条定位见 [合并清单](../runs/real-collection-v3/dataset/dataset_manifest.json)。
 
-![V3 本地微调诊断](../runs/real-collection-v3/plots/fine-tuning.png)
+![V3 本地微调诊断](real-collection-v3/plots/fine-tuning.png)
 
 实际本地 500 次更新，mps，1.26 秒，新 API 请求 0。Adam 重新初始化，学习率 0.0002，batch 64，第 500 步同步 Target。Checkpoint 位于 `checkpoints/update_{0000,0100,0250,0500}.pt`。诊断集固定在历史 Train。固定目标 TD MAE 0.5364 → 0.3342，移动目标 TD MAE 0.5364 → 0.4927，合法 Q 最大值 3.5077 → 3.5770。末次诊断有 3/750 个合法 Q 超过保守理论上界。对任意剩余步数，折扣进展之和至多 1−P，终局质量奖励至多 3，第一步固定成本 0.02，因此上界为 3.98−P。该诊断不能替代真实策略测试。
 
-32,000 次 mini-batch 样本抽取中，来源计数为 {'full-train-epoch-01': 25597, 'real-collection-v3': 6403}。165 个留出状态中，贪心选择强模型的比例从 58.8% 变为 69.1%，非法选择为 0 次。参见 [每 25 步诊断](../runs/real-collection-v3/metrics/diagnostics.csv) 与 [逐步损失、梯度及新旧样本 TD](../runs/real-collection-v3/metrics/fine-tuning.csv)。
+32,000 次 mini-batch 样本抽取中，来源计数为 {'full-train-epoch-01': 25597, 'real-collection-v3': 6403}。165 个留出状态中，贪心选择强模型的比例从 58.8% 变为 69.1%，非法选择为 0 次。参见 [每 25 步诊断](real-collection-v3/metrics/diagnostics.csv) 与 [逐步损失、梯度及新旧样本 TD](real-collection-v3/metrics/fine-tuning.csv)。
 
 后续评估入口为 `uv run --offline --locked --no-sync python -m src.review_system.benchmark --help`。以相同的显式 val/test 任务 ID、冻结性能记忆、模型配置和 Judge 运行，可同时指定多个策略。DQN 评估采用 ε=0，测试经验不回写训练。全弱和全强均固定为检索、分批总结、一次校验、一次撰写四阶段，不返工。摘要每批最多五篇，故阶段数与 HTTP 请求数分别报告；无输入的阶段标记跳过。校验问题供撰写参考。Judge 独立评估。历史全弱全强允许回环，与新对照协议不同。各组同时报告共同的草稿合规率与独立质量分；DQN 工作流成功另要求最终校验通过，不能直接等同于固定组草稿合规。
 
@@ -70,6 +70,6 @@ Episode 均值仅覆盖已结束题，每项排除该项未知值。total_tokens
 
 受影响任务的第 6 步及后续有累计成本缺口的步骤仅保留在真实轨迹中，训练合并清单共排除 11 步。该题的 Episode Reward 和完整 Token 成本无法确定，已知消耗按成功回执汇总。套餐并发限流与账户积分耗尽分别记录。
 
-离线复核覆盖 209 条已落盘环境步、209 条全局 EMA 观测及 4 个可加载的微调 Checkpoint。见 [完整性检查](../runs/real-collection-v3/metrics/integrity.json)。
+离线复核覆盖 209 条已落盘环境步、209 条全局 EMA 观测及 4 个可加载的微调 Checkpoint。见 [完整性检查](real-collection-v3/metrics/integrity.json)。
 
 本地测试 37 项通过，含固定四阶段、校验失败不返工、并行 DQN 评估不回写、额度停止和断点恢复。见 [测试日志](../runs/real-collection-v3/logs/local-tests.log)。

@@ -1,0 +1,171 @@
+{
+  "check_evidence_quote": {
+    "executions": 284,
+    "errors": 0,
+    "repeated_same_step": 0,
+    "unexecuted_requests": 89,
+    "following_requests": 284,
+    "following_known_tokens": 1577518,
+    "following_missing_usage": 1,
+    "requested": 373,
+    "arguments": [
+      "paper_id",
+      "quote"
+    ],
+    "roles": [
+      "summary",
+      "verification"
+    ]
+  },
+  "check_requirements": {
+    "executions": 4,
+    "errors": 1,
+    "repeated_same_step": 0,
+    "unexecuted_requests": 0,
+    "following_requests": 4,
+    "following_known_tokens": 51556,
+    "following_missing_usage": 0,
+    "requested": 4,
+    "arguments": [
+      "review"
+    ],
+    "roles": [
+      "verification"
+    ]
+  },
+  "count_words": {
+    "executions": 30,
+    "errors": 0,
+    "repeated_same_step": 1,
+    "unexecuted_requests": 2,
+    "following_requests": 30,
+    "following_known_tokens": 589427,
+    "following_missing_usage": 0,
+    "requested": 32,
+    "arguments": [
+      "text"
+    ],
+    "roles": [
+      "writing"
+    ]
+  },
+  "get_claim": {
+    "requested": 0,
+    "arguments": [
+      "claim_id"
+    ],
+    "roles": [
+      "verification",
+      "writing"
+    ]
+  },
+  "get_coverage_gaps": {
+    "requested": 0,
+    "arguments": [],
+    "roles": [
+      "retrieval"
+    ]
+  },
+  "get_paper_metadata": {
+    "requested": 0,
+    "arguments": [
+      "paper_ids"
+    ],
+    "roles": [
+      "writing"
+    ]
+  },
+  "get_papers": {
+    "executions": 28,
+    "errors": 0,
+    "repeated_same_step": 0,
+    "unexecuted_requests": 0,
+    "following_requests": 28,
+    "following_known_tokens": 220406,
+    "following_missing_usage": 0,
+    "requested": 28,
+    "arguments": [
+      "paper_ids"
+    ],
+    "roles": [
+      "retrieval",
+      "summary",
+      "verification",
+      "writing"
+    ]
+  },
+  "get_revision_feedback": {
+    "requested": 0,
+    "arguments": [
+      "target_id"
+    ],
+    "roles": [
+      "summary",
+      "writing"
+    ]
+  },
+  "get_selected_papers": {
+    "executions": 1,
+    "errors": 0,
+    "repeated_same_step": 0,
+    "unexecuted_requests": 0,
+    "following_requests": 1,
+    "following_known_tokens": 14106,
+    "following_missing_usage": 0,
+    "requested": 1,
+    "arguments": [],
+    "roles": [
+      "retrieval"
+    ]
+  },
+  "get_summaries": {
+    "requested": 0,
+    "arguments": [],
+    "roles": [
+      "writing"
+    ]
+  },
+  "get_summary": {
+    "executions": 6,
+    "errors": 0,
+    "repeated_same_step": 0,
+    "unexecuted_requests": 2,
+    "following_requests": 6,
+    "following_known_tokens": 18902,
+    "following_missing_usage": 0,
+    "requested": 8,
+    "arguments": [
+      "paper_id"
+    ],
+    "roles": [
+      "summary",
+      "verification"
+    ]
+  },
+  "get_verified_summaries": {
+    "requested": 0,
+    "arguments": [],
+    "roles": [
+      "writing"
+    ]
+  },
+  "search_candidates": {
+    "requested": 0,
+    "arguments": [
+      "query",
+      "top_k"
+    ],
+    "roles": [
+      "retrieval"
+    ]
+  },
+  "validate_citations": {
+    "requested": 0,
+    "arguments": [
+      "review"
+    ],
+    "roles": [
+      "verification"
+    ]
+  }
+}

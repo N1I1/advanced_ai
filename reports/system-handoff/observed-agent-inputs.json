@@ -1,0 +1,338 @@
+{
+  "retrieval": {
+    "observed_steps": 199,
+    "fields": {
+      "instruction": {
+        "observed": 199,
+        "types": {
+          "string": 199
+        }
+      },
+      "research_questions": {
+        "observed": 199,
+        "types": {
+          "array<string>": 199
+        }
+      },
+      "focus_points": {
+        "observed": 199,
+        "types": {
+          "array<string>": 199
+        }
+      },
+      "requirements": {
+        "observed": 199,
+        "types": {
+          "object": 199
+        }
+      },
+      "candidates": {
+        "observed": 199,
+        "types": {
+          "array<object>": 199
+        }
+      },
+      "selected": {
+        "observed": 199,
+        "types": {
+          "array<empty>": 78,
+          "array<string>": 121
+        }
+      },
+      "coverage_gaps": {
+        "observed": 199,
+        "types": {
+          "array<empty>": 78,
+          "array<string>": 121
+        }
+      },
+      "previous_output_validation_error": {
+        "observed": 11,
+        "types": {
+          "string": 11
+        }
+      }
+    }
+  },
+  "summary": {
+    "observed_steps": 270,
+    "fields": {
+      "instruction": {
+        "observed": 270,
+        "types": {
+          "string": 270
+        }
+      },
+      "research_questions": {
+        "observed": 270,
+        "types": {
+          "array<string>": 270
+        }
+      },
+      "focus_points": {
+        "observed": 270,
+        "types": {
+          "array<string>": 270
+        }
+      },
+      "requirements": {
+        "observed": 270,
+        "types": {
+          "object": 270
+        }
+      },
+      "assigned": {
+        "observed": 270,
+        "types": {
+          "array<object>": 270
+        }
+      },
+      "previous": {
+        "observed": 270,
+        "types": {
+          "object": 270
+        }
+      },
+      "feedback": {
+        "observed": 270,
+        "types": {
+          "object": 270
+        }
+      },
+      "previous_output_validation_error": {
+        "observed": 49,
+        "types": {
+          "string": 49
+        }
+      }
+    }
+  },
+  "verification.summary": {
+    "observed_steps": 195,
+    "fields": {
+      "research_questions": {
+        "observed": 195,
+        "types": {
+          "array<string>": 195
+        }
+      },
+      "focus_points": {
+        "observed": 195,
+        "types": {
+          "array<string>": 195
+        }
+      },
+      "review_assignment_for_context_only": {
+        "observed": 195,
+        "types": {
+          "string": 195
+        }
+      },
+      "current_assignment": {
+        "observed": 195,
+        "types": {
+          "string": 195
+        }
+      },
+      "target_id": {
+        "observed": 195,
+        "types": {
+          "string": 195
+        }
+      },
+      "target_version": {
+        "observed": 195,
+        "types": {
+          "integer": 195
+        }
+      },
+      "target_type": {
+        "observed": 195,
+        "types": {
+          "string": 195
+        }
+      },
+      "artifacts": {
+        "observed": 195,
+        "types": {
+          "object": 195
+        }
+      },
+      "abstracts": {
+        "observed": 195,
+        "types": {
+          "array<object>": 195
+        }
+      },
+      "checks": {
+        "observed": 195,
+        "types": {
+          "object": 195
+        }
+      },
+      "previous_output_validation_error": {
+        "observed": 43,
+        "types": {
+          "string": 43
+        }
+      }
+    }
+  },
+  "writing": {
+    "observed_steps": 166,
+    "fields": {
+      "instruction": {
+        "observed": 166,
+        "types": {
+          "string": 166
+        }
+      },
+      "research_questions": {
+        "observed": 166,
+        "types": {
+          "array<string>": 166
+        }
+      },
+      "focus_points": {
+        "observed": 166,
+        "types": {
+          "array<string>": 166
+        }
+      },
+      "requirements": {
+        "observed": 166,
+        "types": {
+          "object": 166
+        }
+      },
+      "summaries": {
+        "observed": 166,
+        "types": {
+          "object": 166
+        }
+      },
+      "verified_ids": {
+        "observed": 166,
+        "types": {
+          "array<empty>": 45,
+          "array<string>": 121
+        }
+      },
+      "metadata": {
+        "observed": 166,
+        "types": {
+          "object": 166
+        }
+      },
+      "previous": {
+        "observed": 166,
+        "types": {
+          "null": 71,
+          "object": 95
+        }
+      },
+      "feedback": {
+        "observed": 166,
+        "types": {
+          "array<empty>": 129,
+          "array<object>": 37
+        }
+      },
+      "checks": {
+        "observed": 166,
+        "types": {
+          "object": 166
+        }
+      },
+      "previous_status": {
+        "observed": 12,
+        "types": {
+          "string": 12
+        }
+      },
+      "previous_output_validation_error": {
+        "observed": 3,
+        "types": {
+          "string": 3
+        }
+      }
+    }
+  },
+  "verification.review": {
+    "observed_steps": 119,
+    "fields": {
+      "instruction": {
+        "observed": 119,
+        "types": {
+          "string": 119
+        }
+      },
+      "research_questions": {
+        "observed": 119,
+        "types": {
+          "array<string>": 119
+        }
+      },
+      "focus_points": {
+        "observed": 119,
+        "types": {
+          "array<string>": 119
+        }
+      },
+      "requirements": {
+        "observed": 119,
+        "types": {
+          "object": 119
+        }
+      },
+      "current_assignment": {
+        "observed": 119,
+        "types": {
+          "string": 119
+        }
+      },
+      "target_id": {
+        "observed": 119,
+        "types": {
+          "string": 119
+        }
+      },
+      "target_version": {
+        "observed": 119,
+        "types": {
+          "integer": 119
+        }
+      },
+      "target_type": {
+        "observed": 119,
+        "types": {
+          "string": 119
+        }
+      },
+      "artifacts": {
+        "observed": 119,
+        "types": {
+          "object": 119
+        }
+      },
+      "abstracts": {
+        "observed": 119,
+        "types": {
+          "array<object>": 119
+        }
+      },
+      "checks": {
+        "observed": 119,
+        "types": {
+          "object": 119
+        }
+      },
+      "previous_output_validation_error": {
+        "observed": 7,
+        "types": {
+          "string": 7
+        }
+      }
+    }
+  }
+}

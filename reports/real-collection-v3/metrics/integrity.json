@@ -1,0 +1,29 @@
+{
+  "protected": 1637,
+  "protected_hash_failures": [],
+  "committed_steps": 209,
+  "ended": 20,
+  "episodes_expected": 20,
+  "memory_observations": 209,
+  "checkpoints": {
+    "update_0000.pt": {
+      "update": 0,
+      "sha256": "fb5ff837cb87d6f929f4e3369ed7e5fbcf2ea047fb507955605266130da7f196"
+    },
+    "update_0100.pt": {
+      "update": 100,
+      "sha256": "b8d9abebcb2fac2b455d8aabe353b4d5cf4f40689802911f2ebd5918aeea966f"
+    },
+    "update_0250.pt": {
+      "update": 250,
+      "sha256": "6fcc824b48ea7bbe9dd8585359c91695c5135d6f708d4354257b9e239472452c"
+    },
+    "update_0500.pt": {
+      "update": 500,
+      "sha256": "6fbf2e1386ce89874ffce05a667654bdbc9415c37000639290eb9b28761bbaf2"
+    }
+  },
+  "illegal_actions": 0,
+  "discontinuities": 0,
+  "external_requests": 0
+}

@@ -1,0 +1,74 @@
+{
+  "original": 949,
+  "retained": 949,
+  "excluded": 0,
+  "terminal": 70,
+  "success": 43,
+  "failed": 27,
+  "versions": {
+    "6e39948bccaf2574969a3fdb3403de6b4bb3b449": 83,
+    "b8a2a169023907aa57b7e3adccee1c7e8febc602": 83,
+    "46176a569033e4a78b4a8179ac0e4f9940433254": 165,
+    "75a1342d838d445443c04c93155a4e40bea8ffce": 404,
+    "fba474f8d9b5751dbc79b6fa58d59ee49d24e0e7": 214
+  },
+  "actions": {
+    "retrieval.strong": 92,
+    "summary.strong": 143,
+    "retrieval.weak": 107,
+    "summary.weak": 127,
+    "verification.weak": 156,
+    "writing.weak": 86,
+    "writing.strong": 80,
+    "verification.strong": 158
+  },
+  "agent_truncated_steps": 134,
+  "agent_truncated_requests": 153,
+  "judge_truncated_steps": 42,
+  "judge_truncated_requests": 42,
+  "recovered": 128,
+  "direct_truncation_failures": 3,
+  "mismatch": {
+    "None": 715,
+    "True": 234
+  },
+  "subsets": {
+    "train": 784,
+    "diagnostic": 165
+  },
+  "uncommitted_requests": [
+    {
+      "episode": "episode-0070",
+      "step": 14,
+      "statuses": [
+        200,
+        429
+      ]
+    }
+  ],
+  "checks": "replay identity, full sequence, masks, versions, raw receipts, original rewards, terminal counts, per-step causal memory and final memory verified",
+  "finite_states": true,
+  "original_tree_unchanged": true,
+  "q_upper_bound_diagnostic": {
+    "train": {
+      "legal_pairs": 3202,
+      "above_shaping_upper_bound": 11,
+      "max_excess": 1.4437591934204104
+    },
+    "diagnostic": {
+      "legal_pairs": 750,
+      "above_shaping_upper_bound": 4,
+      "max_excess": 0.26598537762959795
+    }
+  },
+  "training_draws": 128000,
+  "distinct_sampled": 784,
+  "diagnostic_draws": 0,
+  "observed_constant_features": [
+    "questions",
+    "require_limitations",
+    "retrieval.strong.issues",
+    "writing.weak.issues",
+    "budget_remaining"
+  ]
+}

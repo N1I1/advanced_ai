@@ -1,0 +1,25 @@
+metric,V1,V3
+Ended episodes,70,20
+Committed steps (including partial),949,209
+HTTP attempts (including partial),1571,246
+Known API tokens (including partial),18455345,3401880
+HTTP missing usage,1,1
+Output truncated / successful HTTP,0.12420382165605096,0.0326530612244898
+Confirmed mismatch / committed steps,234,28
+Mismatch evaluation coverage by step,0.2465753424657534,0.1339712918660287
+Episode mean success,0.6142857142857143,0.8
+Episode mean quality,0.8062428571428571,0.8306
+Episode mean agent_tokens,223121.2,142694.68421052632
+Episode mean judge_tokens,36677.87142857143,25900.4
+Episode mean total_tokens,259799.07142857142,170094
+Episode mean reasoning,50883.21428571428,45736.94736842105
+Episode mean tools,4.985714285714286,0.35
+Episode mean http,22.1,12.3
+Episode mean reworks,10.371428571428572,4.7
+Episode mean steps,13.371428571428572,10.45
+Episode mean seconds,458.5425046784537,512.4696122765541
+Episode mean final_words_ok,0.6376811594202898,0.9
+Episode mean final_cites_ok,0.9855072463768116,1
+Episode mean reward,-4.30307262166405,1.6071243233082706
+Writing compliance / measurable writing steps,0.3597560975609756,0.525
+Citation compliance / measurable writing steps,0.8963414634146342,0.925

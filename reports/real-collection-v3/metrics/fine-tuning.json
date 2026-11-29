@@ -1,0 +1,21 @@
+{
+  "updates": 500,
+  "wall_seconds": 1.2623201254755259,
+  "device": "mps",
+  "sample_counts": {
+    "full-train-epoch-01": 25597,
+    "real-collection-v3": 6403
+  },
+  "action_counts": {
+    "1": 3318,
+    "2": 4349,
+    "7": 2817,
+    "0": 3610,
+    "4": 5176,
+    "5": 5088,
+    "3": 4902,
+    "6": 2740
+  },
+  "new_optimizer": true,
+  "new_api_requests": 0
+}

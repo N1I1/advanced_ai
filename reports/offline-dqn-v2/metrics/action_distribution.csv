@@ -1,0 +1,17 @@
+subset,action,allowed,historical,v1,v2
+train,retrieval.weak,320,89,63,15
+train,retrieval.strong,320,76,9,57
+train,summary.weak,455,108,124,138
+train,summary.strong,455,114,190,252
+train,verification.weak,511,133,54,72
+train,verification.strong,511,130,322,93
+train,writing.weak,315,71,21,46
+train,writing.strong,315,63,1,111
+diagnostic,retrieval.weak,93,18,18,3
+diagnostic,retrieval.strong,93,16,2,14
+diagnostic,summary.weak,92,19,17,31
+diagnostic,summary.strong,92,29,39,40
+diagnostic,verification.weak,118,23,17,18
+diagnostic,verification.strong,118,28,66,15
+diagnostic,writing.weak,72,15,6,16
+diagnostic,writing.strong,72,17,0,28

@@ -1,0 +1,12 @@
+{
+  "reasons": {
+    "citation": 3,
+    "word_count": 19,
+    "evidence_quote": 8,
+    "json_schema_or_tool_budget": 1
+  },
+  "unmeasured_semantic_correctness": true,
+  "json_parse_failures": 8,
+  "schema_failures": 1,
+  "unknown_usage": 1
+}

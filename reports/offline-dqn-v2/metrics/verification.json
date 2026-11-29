@@ -1,0 +1,11 @@
+{
+  "blackboard_endpoints": 71,
+  "full_encoder_vectors_exact": true,
+  "verified_draws": 128000,
+  "training_ids": 784,
+  "diagnostic_draws": 0,
+  "verified_checkpoints": 5,
+  "future_live_policy_weight_import": true,
+  "source_files": 1609,
+  "model_requests": 0
+}
