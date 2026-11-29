@@ -3,6 +3,8 @@
 import argparse
 import fcntl
 import hashlib
+import json
+import math
 import random
 import time
 from collections import Counter
@@ -18,9 +20,9 @@ from .agents import templates
 from .collection import episode, historical_tasks, stable
 from .data import limits, task_data
 from .dqn import network, resolve_device
-from .environment import entries
+from .environment import entries, usage
 from .fixed_validation import external_checks, fixed_episode
-from .provider import QuotaExceeded, RequestGate, dump, load_config
+from .provider import QuotaExceeded, RequestGate, dump, load_config, output_limit
 from .state import names
 
 CONFIG = Path("configs/validation-v4.json")
@@ -163,13 +165,61 @@ def one(cfg, tid, group, memory, policy, gate):
 
 def audit(cfg, tid):
     root = Path(cfg["runs"])
+    public, papers = task_data(Path(cfg["dataset"]), "val", tid)
+    rules = limits(public, cfg["word_tolerance"])
+    snapshot = read(root / "config_snapshot.json")
     for group in GROUPS:
         p = root / group / tid
         result = read(p / "result.json")
         if result["task_id"] != tid:
             raise ValueError("Task pairing mismatch")
+        calls = entries(p / "api_calls.jsonl")
+        successes = set()
+        for call in calls:
+            role, tier, req = call["role"], call["tier"], call["request"]
+            if (
+                call["episode_id"] != tid
+                or call["prompt_version"] != snapshot["prompts"][role]
+                or any(req.get(k) != v for k, v in cfg["models"][tier].items())
+                or req["max_tokens"] != output_limit(cfg["api"], tier, role)
+                or (role == "judge" and tier != cfg["judge"])
+                or (group != "dqn" and role != "judge" and tier != group.split("_")[1])
+            ):
+                raise ValueError("Receipt differs from frozen protocol")
+            if call["status"] == 200:
+                if call["request_id"] in successes:
+                    raise ValueError("Duplicate successful receipt")
+                successes.add(call["request_id"])
+            if role == "judge":
+                ctx = json.loads(req["messages"][1]["content"])["task"]
+                if {r["paper_id"] for r in ctx["papers"]} != papers.keys() or ctx["instruction"] != public[
+                    "instruction"
+                ]:
+                    raise ValueError("Judge evidence or assignment mismatch")
+        for kind, label in (("agent", "workflow"), ("evaluation", "judge_usage")):
+            if usage([r for r in calls if r["stage"] == kind]) != result[label]:
+                raise ValueError("Usage disagrees with receipts")
+        if result["judge"] and not math.isclose(
+            sum(result["judge"][k] * v for k, v in cfg["weights"].items()), result["final_quality"]
+        ):
+            raise ValueError("Judge aggregation mismatch")
+        artifacts = read(p / (tid + "-artifacts.json" if group == "dqn" else "artifacts.json"))
+        if external_checks(artifacts.get("review", {}).get("payload"), papers, rules) != result["checks"]:
+            raise ValueError("External review checks differ")
         if group == "dqn":
+            if read(p / "initial_memory.json") != read(root / "initial_memory.json"):
+                raise ValueError("Evaluation history initialization changed")
+            previous = None
             for s in entries(p / "steps.jsonl"):
+                if len(s["state"]) != 80 or (
+                    previous
+                    and (
+                        previous["next_state"] != s["state"]
+                        or previous["next_action_mask"] != s["action_mask"]
+                    )
+                ):
+                    raise ValueError("Discontinuous DQN trajectory")
+                previous = s
                 d = s["decision"]
                 if (
                     d["epsilon"] != 0
@@ -186,9 +236,7 @@ def audit(cfg, tid):
                 [r["role"] for r in stages] != ["retrieval", "summary", "verification", "writing"]
                 or len(stages[-1]["results"]) != 1
                 or [i for r in stages[1]["results"] for i in r["ids"]]
-                != list(
-                    dict.fromkeys(i for i in selection if i in task_data(Path(cfg["dataset"]), "val", tid)[1])
-                )
+                != list(dict.fromkeys(i for i in selection if i in papers))
             ):
                 raise ValueError("Fixed-stage protocol mismatch")
             writing = read(p / "stage-4-batch-0.json")["context"]
