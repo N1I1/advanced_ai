@@ -168,3 +168,40 @@ class V3ArchiveTests(unittest.TestCase):
             validate_step(dict(s, done=True), None, cfg)
         with self.assertRaises(ValueError):
             validate_step(dict(s, reward=18), None, cfg)
+
+
+class FrozenEvaluationTests(unittest.TestCase):
+    def test_parallel_dqn_evaluation_no_learning_or_memory_exchange(self):
+        from src.data_processing.common import file_hash, read, records
+        from src.review_system.benchmark import benchmark
+        from src.review_system.dqn import Policy
+        from src.review_system.provider import dump
+
+        cfg = load_config(CONFIG)
+        task_ids = [r["task_id"] for r in records(Path(cfg["dataset"]) / "tasks/val_tasks.jsonl")][:2]
+        cp = Path(cfg["collection"]["checkpoint"])
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            cfg["runs"] = str(root)
+            memory = {"retrieval.strong": [0.3, 100, 0.2, 3]}
+            dump(root / "memory.json", dict(memory=memory))
+            dump(root / "config_snapshot.json", dict(checkpoint_hash=file_hash(cp), prompts={}))
+            with (
+                patch("src.review_system.environment.similarities", return_value=[0.2] * 30),
+                patch(
+                    "src.review_system.environment.execute",
+                    side_effect=ValueError("invalid fixture artifact"),
+                ),
+                patch.object(Policy, "observe", side_effect=AssertionError("evaluation replay write")),
+                patch.object(Policy, "optimize", side_effect=AssertionError("evaluation gradient update")),
+            ):
+                benchmark(cfg, root / "eval", "val", task_ids, cp, "dqn", 2, 42)
+            self.assertEqual(read(root / "memory.json")["memory"], memory)
+            for tid in task_ids:
+                folder = root / "eval" / tid
+                rows = list(records(folder / "steps.jsonl"))
+                self.assertEqual(read(folder / "initial_memory.json"), memory)
+                self.assertEqual([r["step_id"] for r in rows], [1, 2, 3])
+                self.assertTrue(all(r["task_id"] == tid and r["decision"]["epsilon"] == 0 for r in rows))
+                self.assertTrue(rows[-1]["done"])
+                self.assertFalse((folder / "api_calls.jsonl").exists())
