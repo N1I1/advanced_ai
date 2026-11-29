@@ -271,6 +271,26 @@ def plots(groups, dest):
     plt.close(fig)
 
 
+def diagnosis_figure(root, training, diagnostics):
+    """Display minibatch noise and held-out bootstrap behavior on their own axes."""
+    fig, axes = plt.subplots(2, 2, figsize=(10, 7))
+
+    def curve(axis, rows, name, label):
+        axis.plot([int(r["update"]) for r in rows], [float(r[name]) for r in rows], label=label, linewidth=1)
+        axis.set_xlabel("Gradient updates")
+        axis.legend()
+
+    curve(axes[0, 0], training, "loss", "Training Huber loss")
+    curve(axes[0, 1], diagnostics, "td_mae", "Held-out TD MAE")
+    curve(axes[0, 1], diagnostics, "fixed_target_mae", "Frozen-target MAE")
+    curve(axes[1, 0], diagnostics, "q_mean", "Mean legal Q")
+    curve(axes[1, 0], diagnostics, "q_max", "Max legal Q")
+    curve(axes[1, 1], training, "gradient_norm", "Pre-clip gradient norm")
+    fig.tight_layout()
+    fig.savefig(root / "plots/fine-tuning.png", dpi=145)
+    plt.close(fig)
+
+
 def pilot_audit(cfg):
     root = Path(cfg["runs"])
     tasks = read(root / "task_selection.json")["tasks"][: cfg["collection"]["pilot_size"]]
@@ -452,11 +472,18 @@ Episode 均值仅覆盖已结束题。草稿合规率仅覆盖有可测草稿的
         info = read(tune)
         diags = list(csv.DictReader((result / "diagnostics.csv").open()))
         first, last = diags[0], diags[-1]
+        with (result / "fine-tuning.csv").open() as stream:
+            diagnosis_figure(root, list(csv.DictReader(stream)), diags)
+        body += f"![V3 本地微调诊断](../{root}/plots/fine-tuning.png)\n\n"
         body += f"""实际本地 {info["updates"]} 次更新，{info["device"]}，{info["wall_seconds"]:.2f} 秒，新 API 请求 0。Adam 重新初始化，学习率 0.0002，batch 64，第 500 步同步 Target。Checkpoint 位于 `checkpoints/update_{{0000,0100,0250,0500}}.pt`。诊断集固定在历史 Train。固定目标 TD MAE {float(first["fixed_target_mae"]):.4f} → {float(last["fixed_target_mae"]):.4f}，移动目标 TD MAE {float(first["td_mae"]):.4f} → {float(last["td_mae"]):.4f}，合法 Q 最大值 {float(first["q_max"]):.4f} → {float(last["q_max"]):.4f}。末次诊断有 {last["over_bound"]}/{last["legal_entries"]} 个合法 Q 超过保守理论上界。对任意剩余步数，折扣进展之和至多 1−P，终局质量奖励至多 3，第一步固定成本 0.02，因此上界为 3.98−P。该诊断不能替代真实策略测试。\n\n"""
     else:
         body += "本次尚无 V3 微调 Checkpoint 或 TD/Q 诊断。须完成采集前置条件。\n\n"
     body += """后续评估入口为 `uv run --offline --locked --no-sync python -m src.review_system.benchmark --help`。以相同的显式 val/test 任务 ID、冻结性能记忆、模型配置和 Judge 运行，可同时指定多个策略。DQN 评估采用 ε=0，测试经验不回写训练。全弱和全强均固定为检索、分批总结、一次校验、一次撰写四阶段，不返工。摘要每批最多五篇，故阶段数与 HTTP 请求数分别报告；无输入的阶段标记跳过。校验问题供撰写参考。Judge 独立评估。历史全弱全强允许回环，与新对照协议不同。各组同时报告共同的草稿合规率与独立质量分；DQN 工作流成功另要求最终校验通过，不能直接等同于固定组草稿合规。
 """
+    checks = root / "metrics/integrity.json"
+    if checks.exists():
+        checked = read(checks)
+        body += f"\n离线复核覆盖 {checked['committed_steps']} 条已落盘环境步、{checked['memory_observations']} 条全局 EMA 观测及 {len(checked['checkpoints'])} 个可加载的微调 Checkpoint。见 [完整性检查](../{checks})。\n"
     dest = Path("reports/real-collection-v3-handoff.md")
     dest.write_text(body)
     return summary
