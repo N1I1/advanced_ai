@@ -1,0 +1,14 @@
+{
+  "extends": "real-collection-v3.json",
+  "runs": "runs/validation-v4",
+  "api": {"concurrency": 3},
+  "validation": {
+    "source": "runs/real-collection-v3",
+    "checkpoint": "checkpoints/update_0500.pt",
+    "split": "val",
+    "difficulty_counts": {"Easy": 3, "Medium": 4, "Hard": 3},
+    "parallel": 3,
+    "seed": 42,
+    "protocol": "nonblocking-four-stage-v4"
+  }
+}

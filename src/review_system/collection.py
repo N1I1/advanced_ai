@@ -173,7 +173,7 @@ def episode(cfg, path, split, task, memory, gate, policy, epsilon, seed):
                 policy, env.get_state(), env.get_action_mask(), epsilon, seed, task, env.board.step + 1
             )
         e = env.step(a, d)
-        if "service_error" in e or e["reward"] is None:
+        if ("service_error" in e or e["reward"] is None) and not (split == "val" and "validation" in cfg):
             raise RuntimeError(f"Unscored or service error at {path}/{e['step_id']}")
     return entries(path / "steps.jsonl")
 
