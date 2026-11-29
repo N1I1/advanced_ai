@@ -86,7 +86,8 @@ class FixedRetention(unittest.TestCase):
                 self.assertEqual(len(read(Path(temp) / "artifacts.json")["review"]["parent_artifact_ids"]), 7)
 
     def test_frozen_parameters_and_global_gate(self):
-        import threading, time
+        import threading
+        import time
 
         cfg = load_config(CONFIG)
         _, _, policy = prepare(cfg)
