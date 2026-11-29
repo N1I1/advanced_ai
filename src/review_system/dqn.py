@@ -90,6 +90,22 @@ class Policy:
         action = rng.choice(legal) if explore else max(legal, key=q.__getitem__)
         return action, dict(epsilon=eps, q_values=q, selection="exploration" if explore else "exploitation")
 
+    def td_values(self, state, action, reward, next_state, next_mask, done):
+        """Compute chosen-action Q and the detached legal target shared by both trainers."""
+        predicted = self.online(state).gather(1, action[:, None]).squeeze(1)
+        with torch.no_grad():
+            target = reward + self.cfg["gamma"] * masked_target(self.target(next_state), next_mask, done)
+        return predicted, target
+
+    def optimize(self, *batch):
+        predicted, target = self.td_values(*batch)
+        loss = nn.functional.smooth_l1_loss(predicted, target)
+        self.optimizer.zero_grad()
+        loss.backward()
+        norm = nn.utils.clip_grad_norm_(self.online.parameters(), self.cfg["clip"], error_if_nonfinite=True)
+        self.optimizer.step()
+        return loss.detach(), predicted.detach(), target, norm
+
     def observe(self, e, step):
         if e["state_feature_names"] != self.names or not e["action_mask"][e["action"]]:
             raise ValueError("Transition identity mismatch")
@@ -120,21 +136,14 @@ class Policy:
             def col(key, dtype):
                 return torch.tensor([r[key] for r in rows], device=self.device, dtype=dtype)
 
-            predicted = (
-                self.online(col("state", torch.float32))
-                .gather(1, col("action", torch.long)[:, None])
-                .squeeze(1)
+            error, _, _, _ = self.optimize(
+                col("state", torch.float32),
+                col("action", torch.long),
+                col("reward", torch.float32),
+                col("next_state", torch.float32),
+                col("next_action_mask", torch.bool),
+                col("done", torch.bool),
             )
-            with torch.no_grad():
-                next_q = self.target(col("next_state", torch.float32))
-                target = col("reward", torch.float32) + self.cfg["gamma"] * masked_target(
-                    next_q, col("next_action_mask", torch.bool), col("done", torch.bool)
-                )
-            error = nn.functional.smooth_l1_loss(predicted, target)
-            self.optimizer.zero_grad()
-            error.backward()
-            nn.utils.clip_grad_norm_(self.online.parameters(), self.cfg["clip"])
-            self.optimizer.step()
             loss = error.item()
         sync = step % self.cfg["sync"] == 0
         if sync:
