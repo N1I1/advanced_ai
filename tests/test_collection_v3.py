@@ -133,3 +133,38 @@ class FixedProtocolTests(unittest.TestCase):
                 self.assertEqual((result["reworks"], result["common_draft_compliant"]), (0, False))
                 self.assertEqual(model.call_count, 6)
                 model.reset_mock()
+
+
+class V3ArchiveTests(unittest.TestCase):
+    def test_reward_mask_and_continuity(self):
+        from src.review_system.evaluation import reward
+        from src.review_system.finetune import validate_step
+        from src.review_system.state import names
+
+        cfg = load_config(CONFIG)
+        state = [0.0] * len(names(cfg))
+        components = reward(cfg, 0, 0.2, 100, None, False, None, False)
+        s = dict(
+            state_feature_names=names(cfg),
+            state=state,
+            next_state=state,
+            action=0,
+            action_mask=[True] * 8,
+            next_action_mask=[True] * 8,
+            before=0,
+            after=0.2,
+            usage={"total_tokens": 100},
+            evaluation={"mismatch": None},
+            step_id=1,
+            done=False,
+            termination_reason=None,
+            reward=components["total_reward"],
+            reward_components=components,
+        )
+        validate_step(s, None, cfg)
+        with self.assertRaises(ValueError):
+            validate_step(dict(s, step_id=2, state=[0.1] * 80), s, cfg)
+        with self.assertRaises(ValueError):
+            validate_step(dict(s, done=True), None, cfg)
+        with self.assertRaises(ValueError):
+            validate_step(dict(s, reward=18), None, cfg)
