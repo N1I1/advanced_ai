@@ -229,6 +229,7 @@ def report():
     rows = []
     actions = []
     allcalls = []
+    incidents = []
     tokens = []
     index = []
     for task in tasks:
@@ -239,6 +240,20 @@ def report():
             rows.append(r)
             actions.extend(acts)
             allcalls += calls
+            incidents.extend(
+                dict(
+                    group=group,
+                    task_id=task["task_id"],
+                    step=c["step_id"],
+                    role=c["role"],
+                    attempt=c["attempt"],
+                    status=c["status"],
+                    error=c.get("error"),
+                    usage_known=c.get("usage") is not None,
+                )
+                for c in calls
+                if c["status"] != 200
+            )
             for scope in ("agent", "evaluation"):
                 selected = [c for c in calls if c["stage"] == scope]
                 tokens.append(dict(task_id=r["task_id"], group=group, stage=scope, **usage(selected)))
@@ -264,7 +279,7 @@ def report():
     }
     dump(
         directory / "failure_analysis.json",
-        dict(flags=flags, http_statuses=Counter(str(r["status"]) for r in allcalls)),
+        dict(flags=flags, incidents=incidents, http_statuses=Counter(str(r["status"]) for r in allcalls)),
     )
     stats = []
     summary = {}
@@ -368,6 +383,12 @@ def report():
         roles=Counter(a["role"] for a in actions),
     )
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+    http_active = http_peak = 0
+    for timestamp, change in sorted(
+        (ts, delta) for c in allcalls for ts, delta in ((c["time"] - c["latency"], 1), (c["time"], -1))
+    ):
+        http_active += change
+        http_peak = max(http_peak, http_active)
     manifest = dict(
         commit=commit,
         config=read(root / "config_snapshot.json"),
@@ -376,6 +397,7 @@ def report():
         http=len(allcalls),
         wall_seconds=wall,
         peak_ended=peak,
+        peak_http_receipt_intervals=http_peak,
         protected_files=len(old),
         dqn=dqn,
         quota_stop=(root / "tongji-quota.json").exists(),
@@ -527,6 +549,20 @@ def report():
     sections.append(
         f"成功 HTTP 返回的模型名称计数为 {dict(Counter(c.get('actual_model') for c in allcalls if c['status'] == 200))}。全程已知总消耗 {sum(v['known_tokens'] for v in summary.values()):,} Token，{sum(v['unknown_usage'] for v in summary.values())} 次缺失 Usage。时间跨度包含先导审查和调度等待。各组的步骤定义与返工权限不同，累计 Reward 仅用于 DQN 内部诊断。"
     )
+    sections.append(
+        f"由全体 HTTP 回执结束时刻与延迟重建的同时在途请求峰值为 {http_peak}。可复核的服务异常见 [逐次错误记录](../runs/validation-v4/metrics/failure_analysis.json)。"
+    )
+    for r in rows:
+        if r["ended"] and not r["generated"]:
+            source = [
+                x
+                for x in incidents
+                if x["task_id"] == r["task_id"] and x["group"] == r["group"] and x["role"] == "writing"
+            ]
+            if source:
+                sections.append(
+                    f"{r['group']} 任务 {r['task_id']} 的写作请求收到 HTTP {', '.join(str(x['status']) for x in source)}。技术重试后仍无有效正文，该题计入未成稿和不合规，Judge 分数未知，服务错误不计为能力错配。"
+                )
     sections.append("## 正式 Test 决策与局限")
     if len(paired) < len(tasks):
         sections.append(
