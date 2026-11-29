@@ -29,6 +29,7 @@ def templates(role, overrides=None):
     def source(name):
         path = Path(overrides) / name if overrides and role != "judge" else PROMPTS / name
         return (path if path.is_file() else PROMPTS / name).read_text()
+
     return source("common.txt") + "\n" + source(f"{role}.txt")
 
 
@@ -97,7 +98,7 @@ def tool_call(role, name, args, b, cfg):
     raise KeyError(name)
 
 
-def execute(client, role, tier, context, board, tags):
+def execute(client, role, tier, context, board, tags, *, repair_output=True):
     cfg = client.cfg
     names = cfg["tools"].get(role, [])
     history = []
@@ -143,6 +144,8 @@ def execute(client, role, tier, context, board, tags):
                 artifact = OUTPUTS[role].model_validate(data)
                 return artifact.model_dump()
         except (ValidationError, ValueError, TypeError) as e:
+            if not repair_output:
+                raise ValueError(f"Invalid fixed-stage artifact: {e}") from e
             if isinstance(e, json.JSONDecodeError) and msg.get("finish_reason") == "length" and content:
                 content = content[:REPAIR_EXCERPT_CHARS]
                 feedback = (

@@ -1,8 +1,5 @@
-import copy
 import json
-import random
 import tempfile
-import threading
 import time
 import unittest
 from concurrent.futures import ThreadPoolExecutor
@@ -10,50 +7,129 @@ from pathlib import Path
 from unittest.mock import patch
 
 from src.review_system.board import Blackboard
-from src.review_system.data import task_data
 from src.review_system.collection import CONFIG, choose, frozen_policy
-from src.review_system.provider import RequestGate, QuotaExceeded, load_config, output_limit
+from src.review_system.data import task_data
+from src.review_system.provider import QuotaExceeded, RequestGate, load_config, output_limit
 
 
 class CollectionTests(unittest.TestCase):
     def test_frozen_mask_seed_and_compatibility(self):
-        cfg=load_config(CONFIG)
-        p=frozen_policy(cfg)
-        a,d=choose(p,[0.0]*80,[True,False]*4,.4,42,"A",1)
-        self.assertTrue(a%2==0)
-        self.assertAlmostEqual(sum(d["action_probabilities"]),1)
-        self.assertEqual((a,d),choose(p,[0.0]*80,[True,False]*4,.4,42,"A",1))
+        cfg = load_config(CONFIG)
+        p = frozen_policy(cfg)
+        a, d = choose(p, [0.0] * 80, [True, False] * 4, 0.4, 42, "A", 1)
+        self.assertTrue(a % 2 == 0)
+        self.assertAlmostEqual(sum(d["action_probabilities"]), 1)
+        self.assertEqual((a, d), choose(p, [0.0] * 80, [True, False] * 4, 0.4, 42, "A", 1))
         self.assertFalse(any(x.requires_grad for x in p.online.parameters()))
-        self.assertEqual([output_limit(cfg["api"],t,r) for t,r in [("strong","writing"),("weak","summary"),("strong","judge")]], [16000,9000,16000])
+        self.assertEqual(
+            [
+                output_limit(cfg["api"], t, r)
+                for t, r in [("strong", "writing"), ("weak", "summary"), ("strong", "judge")]
+            ],
+            [16000, 9000, 16000],
+        )
 
     def test_revision_and_batch_quote_failures(self):
-        cfg=load_config(CONFIG)
-        b=Blackboard(*task_data(Path(cfg["dataset"]),"train",0),cfg)
-        ids=list(b.papers)[:2]
-        b.put("review",dict(review="the model",cited_paper_ids=[]),"writing.weak",[])
-        ctx=b.context("writing",["review"])
-        self.assertEqual(ctx["revision_control"]["word_count_difference"],2-b.rules["target_words"])
+        cfg = load_config(CONFIG)
+        b = Blackboard(*task_data(Path(cfg["dataset"]), "train", 0), cfg)
+        ids = list(b.papers)[:2]
+        b.put("review", dict(review="the model", cited_paper_ids=[]), "writing.weak", [])
+        ctx = b.context("writing", ["review"])
+        self.assertEqual(ctx["revision_control"]["word_count_difference"], 2 - b.rules["target_words"])
         with self.assertRaises(ValueError) as err:
-            b.apply("summary","summary.weak",ids,{"summaries":[dict(paper_id=i,claims=[
-                dict(claim_id=i, paper_id=i,evidence_quote="impossible string")]) for i in ids]})
+            b.apply(
+                "summary",
+                "summary.weak",
+                ids,
+                {
+                    "summaries": [
+                        dict(
+                            paper_id=i,
+                            claims=[dict(claim_id=i, paper_id=i, evidence_quote="impossible string")],
+                        )
+                        for i in ids
+                    ]
+                },
+            )
         for i in ids:
-            self.assertIn(i,str(err.exception))
-            self.assertNotIn(i,b.items)
-        self.assertNotIn("count_words",cfg["tools"]["writing"])
+            self.assertIn(i, str(err.exception))
+            self.assertNotIn(i, b.items)
+        self.assertNotIn("count_words", cfg["tools"]["writing"])
 
     def test_quota_stops_queued_request(self):
         with tempfile.TemporaryDirectory() as temp:
-            root=Path(temp)
-            gate=RequestGate(1)
-            def fail(*args,**kwargs):
-                time.sleep(.03)
+            root = Path(temp)
+            gate = RequestGate(1)
+
+            def fail(*args, **kwargs):
+                time.sleep(0.03)
                 raise ValueError("insufficient quota")
+
             def run(_):
                 try:
-                    gate.send(None,1,root/"quota.json",root,"credential")
-                except (ValueError,QuotaExceeded) as e:
+                    gate.send(None, 1, root / "quota.json", root, "credential")
+                except (ValueError, QuotaExceeded) as e:
                     return type(e)
-            with patch("urllib.request.urlopen",side_effect=fail) as connect, ThreadPoolExecutor(2) as workers:
-                errors=list(workers.map(run,range(2)))
-                self.assertCountEqual(errors,[QuotaExceeded,ValueError])
-                self.assertEqual(connect.call_count,1)
+
+            with (
+                patch("urllib.request.urlopen", side_effect=fail) as connect,
+                ThreadPoolExecutor(2) as workers,
+            ):
+                errors = list(workers.map(run, range(2)))
+                self.assertCountEqual(errors, [QuotaExceeded, ValueError])
+                self.assertEqual(connect.call_count, 1)
+
+
+class FixedProtocolTests(unittest.TestCase):
+    def test_four_stages_do_not_rework_failed_verification(self):
+        from unittest.mock import patch
+
+        from src.review_system.benchmark import STAGES, fixed_episode
+
+        cfg = load_config(CONFIG)
+        task, papers = task_data(Path(cfg["dataset"]), "val", 0)
+        ids = list(papers)[:12]
+
+        def fake(client, role, tier, context, board, tags, **kwargs):
+            self.assertFalse(kwargs["repair_output"])
+            if role == "retrieval":
+                return dict(
+                    selected_papers=ids,
+                    ranking=ids,
+                    coverage_gaps=["more evidence"],
+                    selection_reasons=dict.fromkeys(ids, "reason"),
+                    relevance_scores=dict.fromkeys(ids, 0.8),
+                )
+            if role == "summary":
+                return dict(
+                    summaries=[
+                        dict(paper_id=i["paper_id"], core_method="example", claims=[])
+                        for i in context["assigned"]
+                    ]
+                )
+            if role == "verification":
+                return dict(
+                    target_id=context["target_id"],
+                    target_type="summary",
+                    target_version=context["target_version"],
+                    passed=False,
+                    issues=[dict(severity="major", kind="unsupported_claim", description="check")],
+                )
+            self.assertTrue(context["verification_feedback"])
+            self.assertEqual(len(context["summaries"]), len(ids))
+            return dict(review="short draft", cited_paper_ids=[])
+
+        with (
+            tempfile.TemporaryDirectory() as temp,
+            patch("src.review_system.benchmark.execute", side_effect=fake) as model,
+            patch("src.review_system.benchmark.Evaluator.judge", return_value=({}, 0.5)),
+        ):
+            for tier in ("strong", "weak"):
+                root = Path(temp) / tier
+                result = fixed_episode(cfg, root, "val", task["task_id"], tier, RequestGate(1))
+                stages = json.loads((root / "stages.json").read_text())
+                self.assertEqual([s["role"] for s in stages], list(STAGES))
+                self.assertEqual([len(s["results"]) for s in stages], [1, 3, 1, 1])
+                self.assertEqual((result["reworks"], result["common_draft_compliant"]), (0, False))
+                self.assertEqual(model.call_count, 6)
+                model.reset_mock()

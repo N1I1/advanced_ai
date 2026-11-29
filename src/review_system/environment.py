@@ -227,13 +227,27 @@ class RealEnvironment:
         )
         if self.cfg.get("prompt_overrides"):
             from .offline_dataset import receipt_flags
-            calls = [r for r in entries(self.path / "api_calls.jsonl") if all(r.get(k) == v for k,v in tags.items())]
-            tools = [r for r in entries(self.path / "tool_calls.jsonl") if all(r.get(k) == v for k,v in tags.items())]
-            e.update(task_id=b.task["task_id"], runtime_version=self.cfg["version"],
-                     model_config=self.cfg["models"][e["tier"]],
-                     prompt_version=next((r.get("prompt_version") for r in calls if r["stage"]=="agent"), None),
-                     auto_checks=dict(artifact_published=e["valid"], rejection=e.get("error"), metrics=e["evaluation"]),
-                     **receipt_flags(calls, e["valid"], e.get("error"), tools))
+
+            calls = [
+                r
+                for r in entries(self.path / "api_calls.jsonl")
+                if all(r.get(k) == v for k, v in tags.items())
+            ]
+            tools = [
+                r
+                for r in entries(self.path / "tool_calls.jsonl")
+                if all(r.get(k) == v for k, v in tags.items())
+            ]
+            e.update(
+                task_id=b.task["task_id"],
+                runtime_version=self.cfg["version"],
+                model_config=self.cfg["models"][e["tier"]],
+                prompt_version=next((r.get("prompt_version") for r in calls if r["stage"] == "agent"), None),
+                auto_checks=dict(
+                    artifact_published=e["valid"], rejection=e.get("error"), metrics=e["evaluation"]
+                ),
+                **receipt_flags(calls, e["valid"], e.get("error"), tools),
+            )
         self.log_once("steps", e)
         self.log_once("rewards", dict(tags, **e["reward_components"]))
         self.log_once(

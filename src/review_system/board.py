@@ -179,8 +179,10 @@ class Blackboard:
             if previous and self.cfg.get("prompt_overrides"):
                 actual = context["checks"]["words"]
                 context["revision_control"] = dict(
-                    actual_word_count=actual, target_word_count=self.rules["target_words"],
-                    minimum_word_count=self.rules["min_words"], maximum_word_count=self.rules["max_words"],
+                    actual_word_count=actual,
+                    target_word_count=self.rules["target_words"],
+                    minimum_word_count=self.rules["min_words"],
+                    maximum_word_count=self.rules["max_words"],
                     word_count_difference=actual - self.rules["target_words"],
                     relevant_verification_feedback=context["feedback"],
                 )
@@ -224,7 +226,11 @@ class Blackboard:
             for row in rows:
                 i = row["paper_id"]
                 for c in row["claims"]:
-                    if c["paper_id"] != i or not c["evidence_quote"] or c["evidence_quote"] not in self.papers[i]["abstract"]:
+                    if (
+                        c["paper_id"] != i
+                        or not c["evidence_quote"]
+                        or c["evidence_quote"] not in self.papers[i]["abstract"]
+                    ):
                         errors.append(f"Evidence quote differs from abstract for {i} ({c['claim_id']})")
                         if not self.cfg.get("prompt_overrides"):
                             raise ValueError(errors[0])

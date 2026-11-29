@@ -145,6 +145,7 @@ def output_limit(api, tier, role):
 
 class RequestGate:
     """Share one HTTP limit and one durable quota stop across live episodes."""
+
     def __init__(self, concurrency):
         self.limit = BoundedSemaphore(concurrency)
         self.lock = Lock()
@@ -158,16 +159,25 @@ class RequestGate:
                 with urllib.request.urlopen(request, timeout=timeout) as response:
                     result = json.load(response)
                 if not result.get("choices"):
-                    raise ValueError(json.dumps(result.get("error", "Missing completion choices"), ensure_ascii=False))
+                    raise ValueError(
+                        json.dumps(result.get("error", "Missing completion choices"), ensure_ascii=False)
+                    )
                 return result
             except (OSError, ValueError) as err:
-                text = err.read().decode(errors="replace") if isinstance(err, urllib.error.HTTPError) else str(err)
+                text = (
+                    err.read().decode(errors="replace")
+                    if isinstance(err, urllib.error.HTTPError)
+                    else str(err)
+                )
                 err.safe_message = text.replace(key, "[redacted]")
                 status = getattr(err, "code", None)
                 if is_quota(status, text):
                     with self.lock:
                         if not quota_file.exists():
-                            dump(quota_file, dict(error=err.safe_message, status=status, run=str(root), time=time.time()))
+                            dump(
+                                quota_file,
+                                dict(error=err.safe_message, status=status, run=str(root), time=time.time()),
+                            )
                 raise
 
 
