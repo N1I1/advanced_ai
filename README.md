@@ -90,3 +90,11 @@ uv run --offline --locked --no-sync python -m src.review_system.offline_report
 V3 的真实采集、先导审查和本地微调分别由 `src.review_system.collection`、`src.review_system.collection_report` 和 `src.review_system.finetune` 提供。每个模块可以通过 `uv run --offline --locked --no-sync python -m <模块> --help` 查看参数。uv 的 `--offline` 仅约束依赖解析。真实采集和未来评估会请求模型，离线微调额外启用程序级网络保护。实验参数在 [V3 配置](configs/real-collection-v3.json)，训练现场在 `runs/real-collection-v3/`。
 
 正式评估入口为 `src.review_system.benchmark`。一次运行可指定 `--scheduler all-weak all-strong dqn`、同一组 `--task-ids`、`--split val` 或 `test`、DQN 的 `--checkpoint`、总 Episode 并发 `--parallel` 和 `--seed`。两组固定策略各自只调度检索、总结、校验、撰写四个阶段。每五篇论文一批总结，一次校验汇总问题，撰写只提交一稿，无补检索、重总结或改稿。Judge 在四阶段之外评分。HTTP 调用、总结批次、调度阶段和 DQN 环境步分别计数。历史 `runner --scheduler weak/strong` 保留的是允许返工的旧协议。
+
+## V4 配对验证
+
+V4 用相同的 10 道正式 Validation 题比较 V3 贪心 DQN、全弱与全强。当前固定流程将可归属到论文的部分总结合并入黑板，校验只提供反馈，写作可访问原始摘要并且只提交一稿。每题的动作、技术重试、Judge 成本和统一外部验收分别记录。V3 的旧先导入口与数据保留用于历史复核。
+
+[验证报告](reports/validation-v4-handoff.md) · [生效配置入口](configs/validation-v4.json) · [固定流程实现](src/review_system/fixed_validation.py)
+
+`uv run --offline --locked --no-sync python -m src.review_system.validation_report` 从 `runs/validation-v4/` 重新整理现有结果，不请求模型。实际模型调用入口是 `src.review_system.validation_v4 pilot` 和 `remaining`；已结束的题读回原结果，所有组共用三个并发槽，实验期间保持 checkpoint 与训练记忆只读。
