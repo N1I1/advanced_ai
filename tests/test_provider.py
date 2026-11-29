@@ -46,6 +46,7 @@ class ReceiptTests(unittest.TestCase):
                         "strong", [{"role": "user", "content": "fixture"}], {"step_id": 3, "call_index": 0}
                     )
                     self.assertEqual((msg["content"], usage["total_tokens"], n), ("{}", 10, 1))
+                    self.assertEqual(msg["finish_reason"], "stop")
                 self.assertEqual(call.call_count, 1)
                 recorded = (log.root / "api_calls.jsonl").read_text()
                 self.assertNotIn("fixture-only", recorded)

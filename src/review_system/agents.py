@@ -10,6 +10,7 @@ from .artifacts import OUTPUTS
 from .data import CITATION, WORDS, check_review
 
 PROMPTS = Path("prompts/review")
+REPAIR_EXCERPT_CHARS = 1500
 ARGS = {
     "search_candidates": ["query", "top_k"],
     "get_papers": ["paper_ids"],
@@ -139,7 +140,16 @@ def execute(client, role, tier, context, board, tags):
                 artifact = OUTPUTS[role].model_validate(data)
                 return artifact.model_dump()
         except (ValidationError, ValueError, TypeError) as e:
-            feedback = "Please correct your JSON output. " + str(e)[:1500]
+            if isinstance(e, json.JSONDecodeError) and msg.get("finish_reason") == "length" and content:
+                content = content[:REPAIR_EXCERPT_CHARS]
+                feedback = (
+                    "The provider stopped the preceding response at the output limit. "
+                    "The preceding message shows its beginning. Generate a complete JSON object from the "
+                    "original task and tool results. Meet the task's length requirements and avoid "
+                    "repeating items or evidence."
+                )
+            else:
+                feedback = "Please correct your JSON output. " + str(e)[:REPAIR_EXCERPT_CHARS]
         history.extend(
             [
                 {"role": "assistant", "content": content},

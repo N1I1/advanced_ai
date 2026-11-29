@@ -166,7 +166,11 @@ class Client:
                     for line in stream:
                         row = json.loads(line)
                         if row.get("request_id") and row.get("status") == 200:
-                            self.receipts[row["request_id"]] = (row["output"], row["usage"], row["attempt"])
+                            self.receipts[row["request_id"]] = (
+                                dict(row["output"], finish_reason=row.get("finish")),
+                                row["usage"],
+                                row["attempt"],
+                            )
         if request_id in self.receipts:
             return self.receipts[request_id]
         for attempt in range(min(self.api["retries"] + 1, allowance or self.api["max_calls"])):
@@ -213,7 +217,9 @@ class Client:
                     raise RuntimeError(msg) from None
                 time.sleep(2**attempt)
                 continue
-            message = result["choices"][0]["message"]
+            choice = result["choices"][0]
+            message = choice["message"]
+            public_output = {k: v for k, v in message.items() if k not in {"reasoning", "reasoning_content"}}
             usage = result.get("usage")
             self.journal.log(
                 "api_calls",
@@ -221,19 +227,19 @@ class Client:
                 attempt=attempt + 1,
                 request=safe_payload,
                 status=200,
-                output={k: v for k, v in message.items() if k not in {"reasoning_content", "reasoning"}},
+                output=public_output,
                 reasoning_returned=bool(message.get("reasoning_content") or message.get("reasoning")),
                 usage=usage,
                 actual_model=result.get("model"),
-                finish=result["choices"][0]["finish_reason"],
+                finish=choice["finish_reason"],
                 latency=time.monotonic() - start,
             )
             self.receipts[request_id] = (
-                {k: v for k, v in message.items() if k not in {"reasoning", "reasoning_content"}},
+                dict(public_output, finish_reason=choice["finish_reason"]),
                 usage,
                 attempt + 1,
             )
-            return message, usage, attempt + 1
+            return dict(message, finish_reason=choice["finish_reason"]), usage, attempt + 1
 
 
 def probe(cfg: dict, path: Path):

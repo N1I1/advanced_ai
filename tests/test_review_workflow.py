@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import Mock
 
-from src.review_system.agents import execute, render, tool_call
+from src.review_system.agents import REPAIR_EXCERPT_CHARS, execute, render, tool_call
 from src.review_system.board import Blackboard
 from src.review_system.data import task_data
 from src.review_system.provider import load_config
@@ -47,6 +47,25 @@ class WorkflowTests(unittest.TestCase):
                 self.assertEqual(client.request.call_count, 1)
                 permissions = json.loads(client.request.call_args.args[1][1]["content"])["optional_tools"]
                 self.assertEqual(bool(permissions), limit > 1)
+
+    def test_json_repair_abbreviates_only_a_truncated_response(self):
+        partial = '{"summaries":[{"research_problem":"' + "unfinished " * 1000
+        tool = {"content": json.dumps({"tool": "get_papers", "arguments": {"paper_ids": self.ids[:1]}})}
+        for finish in ("length", "stop"):
+            with self.subTest(finish=finish):
+                client = Mock(cfg=self.cfg)
+                client.request.side_effect = [
+                    (tool, {}, 1),
+                    ({"content": partial, "finish_reason": finish}, {}, 1),
+                    ({"content": '{"summaries":[]}'}, {}, 1),
+                ]
+                self.assertEqual(execute(client, "summary", "weak", {}, self.b, {}), {"summaries": []})
+                last = client.request.call_args.args[1]
+                self.assertEqual(json.loads(last[3]["content"])["tool_result"][0]["paper_id"], self.ids[0])
+                expected = partial[:REPAIR_EXCERPT_CHARS] if finish == "length" else partial
+                self.assertEqual(last[-2]["content"], expected)
+                self.assertEqual("output limit" in last[-1]["content"], finish == "length")
+                self.assertEqual(client.request.call_count, 3)
 
     def test_version(self):
         b = self.b
