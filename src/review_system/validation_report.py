@@ -570,6 +570,18 @@ def report():
                 sections.append(
                     f"{r['group']} 任务 {r['task_id']} 的写作请求收到 HTTP {', '.join(str(x['status']) for x in source)}。技术重试后仍无有效正文，该题计入未成稿和不合规，Judge 分数未知，服务错误不计为能力错配。"
                 )
+    reported = [
+        r["usage"]
+        for r in allcalls
+        if r.get("usage")
+        and all(
+            type(r["usage"].get(k)) is int for k in ("prompt_tokens", "completion_tokens", "total_tokens")
+        )
+    ]
+    inconsistent = sum(u["prompt_tokens"] + u["completion_tokens"] != u["total_tokens"] for u in reported)
+    sections.append(
+        f"Token 来源为同济 AGI 网关 HTTP 响应的原始 usage。{len(reported)} 条回执同时提供输入、输出和总量，其中 {inconsistent} 条与输入加输出不一致。网关内部 tokenizer、与原厂账单是否逐项一致均未知。项目按阶段累加回执，没有用字数推算真实开销。非推理输出为 completion 减 reasoning，含 JSON 格式和其它生成文本。[接收原始字段](../src/review_system/provider.py) · [按阶段汇总](../src/review_system/environment.py)。"
+    )
     sections.append("## 正式 Test 决策与局限")
     if len(paired) < len(tasks):
         sections.append(
