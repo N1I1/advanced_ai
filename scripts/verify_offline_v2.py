@@ -1,5 +1,6 @@
 """Audit V2 artifacts against the archived blackboards, optimizer counters and sampling journal."""
 
+import argparse
 import csv
 import pickle
 from collections import Counter
@@ -88,5 +89,7 @@ def verify(cfg):
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--config", type=Path, default=CONFIG)
     with no_network():
-        print(verify(load_config(CONFIG)))
+        print(verify(load_config(parser.parse_args().config)))

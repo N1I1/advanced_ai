@@ -71,3 +71,16 @@ uv run python -m unittest discover -s tests
 [280 个 Train 任务的正式训练、进度查询与 checkpoint 核验](reports/full-training.md)
 
 [真实先导结果与训练曲线](reports/workflow/pilot.md) · [特征蒸馏综述样例](reports/workflow/feature-distillation-review.md)
+
+## V2 历史经验离线预训练
+
+[离线训练交接报告](reports/offline-dqn-v2-handoff.md) 收录 2,000 次梯度更新、任务级留出诊断、资源特征和奖励重计结果。V1 默认工作流保持在 `configs/workflow.json`，V2 从该文件继承动作、模型和 Prompt 设置，覆盖项在 `configs/offline-dqn-v2.json`。以下命令配合现有本地依赖与历史数据运行。
+
+```sh
+uv run --offline --locked --no-sync python -m src.review_system.offline_dataset
+uv run --offline --locked --no-sync python -m src.review_system.offline_training
+uv run --offline --locked --no-sync python -m scripts.verify_offline_v2
+uv run --offline --locked --no-sync python -m src.review_system.offline_report
+```
+
+前两个命令在已有 dataset 或 checkpoints 时停止，以保留原实验。复现实验可使用新的 V2 配置覆盖文件，令 `extends` 指向原 V2 配置、`offline_training.output` 指向另一空目录，并通过 `--config` 传入各阶段，使用 `--report` 指定单独的报告路径。历史源目录只读。候选输出上限不影响离线费用或结果，正式任务的硬预算仍为空。以后对同一 V2 协议做在线试验时，可在独立运行中使用 runner 的 `--from-checkpoint` 权重初始化接口；先导评估应记录实际服务上限和真实策略的结果。
