@@ -157,7 +157,7 @@ def save_handoff(root: Path, result: dict) -> None:
             [
                 "",
                 f"同济返回积分不足。当前任务为 `{q['task_id']}`，中断在 {q['episode']} 的第 {q['pending_step']} 步，执行者为 `{q['pending_action']}`，阶段为 `{q['pending_stage']}`。",
-                f"黑板和待执行动作保存在 `{q['environment_checkpoint']}`。账户剩余积分未知。",
+                f"黑板和待执行动作保存在 `{q['environment_checkpoint']}`。服务端的额度说明保存在 `{root}/quota_summary.json`。",
             ]
         )
     if not result["all_tasks_processed"]:
