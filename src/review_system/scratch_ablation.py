@@ -6,6 +6,7 @@ import hashlib
 import itertools
 import multiprocessing
 import random
+import shutil
 import subprocess
 import time
 from concurrent.futures import ProcessPoolExecutor
@@ -18,6 +19,7 @@ from src.data_processing.common import file_hash, read, records
 
 from .dqn import Policy, masked_target
 from .finetune import new_policy
+from .offline_ablation import pool_indices
 from .offline_guard import no_network
 from .offline_training import tensors, write_csv
 from .provider import dump, load_config
@@ -110,12 +112,36 @@ def fresh_settings(cfg, seed, capacity, sync, device):
     return cfg
 
 
+def settings_grid(opt):
+    fifo = list(itertools.product(["fifo"], opt["capacities"], opt["sync_intervals"], opt["seeds"]))
+    extra = opt.get("source_stratified")
+    if extra:
+        fifo.extend(
+            itertools.product(["source_stratified"], extra["capacities"], [extra["sync"]], opt["seeds"])
+        )
+    return fifo
+
+
+def run_name(retention, cap, sync, seed):
+    prefix = "pool" if retention == "fifo" else "source-stratified"
+    return f"{prefix}-{cap}-sync-{sync}-seed-{seed}"
+
+
+def select_pool(src, retention, cap, seed):
+    """For a single archive source the stratified control reduces to uniform retention."""
+    if retention == "source_stratified" and len({r["data_source"] for r in src}) == 1:
+        indices = sorted(random.Random(f"retention:{seed}").sample(range(len(src)), min(cap, len(src))))
+    else:
+        indices = pool_indices(src, dict(capacity=cap, retention=retention), seed)
+    return [src[i] for i in indices]
+
+
 def train(args):
-    opt, root, cap, sync, seed = args
+    opt, root, retention, cap, sync, seed = args
     torch.set_num_threads(1)
     with no_network() as guard:
         first, second, history, data, diag, _ = archives(opt)
-        path = root / f"pool-{cap}-sync-{sync}-seed-{seed}"
+        path = root / run_name(retention, cap, sync, seed)
         path.mkdir()
         v2 = Path(first["offline_training"]["output"])
         cfg1, cfg2 = [fresh_settings(c, seed, cap, sync, opt["device"]) for c in (first, second)]
@@ -141,7 +167,7 @@ def train(args):
                     module.load_state_dict(previous.online.state_dict())
                 assert not p.optimizer.state and weight_hash(p.online) == stages[-1]["weights"]
             batch = p.cfg["batch"]
-            pool = src[-cap:]
+            pool = select_pool(src, retention, cap, seed)
             x = tensors(pool, p)[:6]
             rng = random.Random(seed)  # V3 restarts its sampler and Adam at the stage boundary.
             sampled = hashlib.sha256()
@@ -193,6 +219,7 @@ def train(args):
         write_csv(path / "training.csv", logs)
         write_csv(path / "diagnostics.csv", ds)
         result = dict(
+            retention=retention,
             capacity=cap,
             sync=sync,
             seed=seed,
@@ -210,13 +237,30 @@ def run(opt, root, workers):
         first, second, history, data, diag, hashes = archives(opt)
     root.mkdir(parents=True, exist_ok=False)
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
-    tasks = [
-        (opt, root, c, s, r)
-        for c, s, r in itertools.product(opt["capacities"], opt["sync_intervals"], opt["seeds"])
-    ]
+    tasks = [(opt, root, *setting) for setting in settings_grid(opt)]
+    reused = []
+    provenance = None
+    if prior := opt.get("reuse"):
+        old = Path(prior)
+        prior_manifest = read(old / "manifest.json")
+        for k in ("device", "stage1_config", "stage2_config", "seeds", "diagnostic_interval"):
+            if opt[k] != prior_manifest["config"][k]:
+                raise ValueError(f"Incompatible prior configuration: {k}")
+        if hashes != prior_manifest["source_hashes"] or prior_manifest["python_torch_version"] != str(
+            torch.__version__
+        ):
+            raise ValueError("Prior inputs or torch version differ")
+        provenance = dict(path=prior, manifest_sha256=file_hash(old / "manifest.json"))
+        for name in prior_manifest["runs"]:
+            if name not in {run_name(*x[2:]) for x in tasks}:
+                raise ValueError("Unexpected prior cell")
+            shutil.copytree(old / name, root / name)
+            reused.append(name)
+        tasks = [x for x in tasks if run_name(*x[2:]) not in reused]
     start = time.monotonic()
     with ProcessPoolExecutor(workers, mp_context=multiprocessing.get_context("spawn")) as executor:
-        results = list(executor.map(train, tasks))
+        new_runs = list(executor.map(train, tasks))
+    results = reused + new_runs
     if any(file_hash(Path(p)) != sha for p, sha in hashes.items()):
         raise ValueError("Source data changed")
     dump(
@@ -226,6 +270,9 @@ def run(opt, root, workers):
             workers=workers,
             device=opt["device"],
             runs=results,
+            reused_runs=reused,
+            new_run_count=len(new_runs),
+            reuse_origin=provenance,
             code_commit=commit,
             python_torch_version=str(torch.__version__),
             elapsed_seconds=time.monotonic() - start,
