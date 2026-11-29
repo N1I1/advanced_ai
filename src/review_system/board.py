@@ -176,6 +176,14 @@ class Blackboard:
                 if previous
                 else {},
             )
+            if previous and self.cfg.get("prompt_overrides"):
+                actual = context["checks"]["words"]
+                context["revision_control"] = dict(
+                    actual_word_count=actual, target_word_count=self.rules["target_words"],
+                    minimum_word_count=self.rules["min_words"], maximum_word_count=self.rules["max_words"],
+                    word_count_difference=actual - self.rules["target_words"],
+                    relevant_verification_feedback=context["feedback"],
+                )
             if prior.get("status") == "stale":
                 context["previous_status"] = "stale: recheck all claims against the current summaries"
         error = getattr(self, "validation_errors", {}).get((role, tuple(ids)))
@@ -212,11 +220,16 @@ class Blackboard:
             rows = value["summaries"]
             if sorted(r["paper_id"] for r in rows) != sorted(ids):
                 raise ValueError("Assigned summary IDs differ")
+            errors = []
             for row in rows:
                 i = row["paper_id"]
                 for c in row["claims"]:
-                    if c["paper_id"] != i or c["evidence_quote"] not in self.papers[i]["abstract"]:
-                        raise ValueError("Evidence quote differs from abstract for " + i)
+                    if c["paper_id"] != i or not c["evidence_quote"] or c["evidence_quote"] not in self.papers[i]["abstract"]:
+                        errors.append(f"Evidence quote differs from abstract for {i} ({c['claim_id']})")
+                        if not self.cfg.get("prompt_overrides"):
+                            raise ValueError(errors[0])
+            if errors:
+                raise ValueError("\n".join(errors))
             for row in rows:
                 self.put(row["paper_id"], row, action, ["selection"])
         elif role == "verification":

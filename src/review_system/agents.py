@@ -25,13 +25,16 @@ ARGS = {
 }
 
 
-def templates(role):
-    return (PROMPTS / "common.txt").read_text() + "\n" + (PROMPTS / f"{role}.txt").read_text()
+def templates(role, overrides=None):
+    def source(name):
+        path = Path(overrides) / name if overrides and role != "judge" else PROMPTS / name
+        return (path if path.is_file() else PROMPTS / name).read_text()
+    return source("common.txt") + "\n" + source(f"{role}.txt")
 
 
-def render(role, context, tools):
+def render(role, context, tools, overrides=None):
     schema = OUTPUTS[role].model_json_schema()
-    system = templates(role)
+    system = templates(role, overrides)
     return [
         {"role": "system", "content": system},
         {
@@ -98,7 +101,7 @@ def execute(client, role, tier, context, board, tags):
     cfg = client.cfg
     names = cfg["tools"].get(role, [])
     history = []
-    version = hashlib.sha256(templates(role).encode()).hexdigest()
+    version = hashlib.sha256(templates(role, cfg.get("prompt_overrides")).encode()).hexdigest()
     tags = dict(
         tags,
         role=role,
@@ -113,7 +116,7 @@ def execute(client, role, tier, context, board, tags):
     while calls < cfg["api"]["max_calls"]:
         remaining = cfg["api"]["max_calls"] - calls
         tools_open = remaining > 1 and rounds < cfg["api"]["max_tool_rounds"]
-        messages = render(role, context, names if tools_open else [])
+        messages = render(role, context, names if tools_open else [], cfg.get("prompt_overrides"))
         if not tools_open:
             messages[0]["content"] += (
                 "\nTool requests are closed for this turn. Return the final artifact matching output_schema."

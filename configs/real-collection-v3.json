@@ -1,0 +1,18 @@
+{
+  "extends": "offline-dqn-v2.json",
+  "version": "real-collection-v3.1",
+  "runs": "runs/real-collection-v3",
+  "prompt_overrides": "prompts/review-v3",
+  "api": {"offline": false, "concurrency": 4},
+  "collection": {
+    "epsilon": 0.4, "pilot_size": 2, "episodes_parallel": 4, "seed": 42,
+    "difficulty_counts": {"Easy": 5, "Medium": 10, "Hard": 5},
+    "checkpoint": "runs/offline-dqn-v2/checkpoints/update_2000.pt"
+  },
+  "fine_tuning": {"updates": 500, "learning_rate": 0.0002, "checkpoints": [0, 100, 250, 500]},
+  "tools": {
+    "summary": ["get_papers", "get_summary", "get_revision_feedback"],
+    "verification": ["get_papers", "get_claim", "get_summary"],
+    "writing": ["get_summaries", "get_verified_summaries", "get_claim", "get_papers", "get_paper_metadata", "get_revision_feedback"]
+  }
+}
