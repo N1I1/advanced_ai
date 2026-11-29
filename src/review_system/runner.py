@@ -28,6 +28,8 @@ def split_schedule(tasks, seed):
 
 def run(args):
     cfg = load_config(args.config)
+    if cfg["api"].get("offline"):
+        raise ValueError("Offline configuration: use src.review_system.offline_training")
     if args.full_split:
         if args.smoke or args.steps is not None or args.index or args.episodes != 1:
             raise ValueError("--full-split determines its own episode and step limits")

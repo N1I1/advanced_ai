@@ -11,6 +11,7 @@ from pathlib import Path
 from threading import BoundedSemaphore
 
 from .actions import AgentRole, AgentTier
+from .offline_guard import check_model_access
 
 CONFIG = Path("configs/workflow.json")
 
@@ -24,6 +25,14 @@ def dump(path: Path, value: object) -> None:
 
 def load_config(path: Path = CONFIG) -> dict:
     cfg = json.loads(path.read_text())
+    if parent := cfg.pop("extends", None):
+        base = load_config(path.parent / parent)
+        for k, v in cfg.items():
+            if isinstance(v, dict) and isinstance(base.get(k), dict):
+                base[k].update(v)
+            else:
+                base[k] = v
+        cfg = base
     expected = {f"{r}.{t}" for r in AgentRole for t in AgentTier}
     if (
         set(cfg["tools"]) != set(AgentRole)
@@ -135,10 +144,14 @@ class Client:
         self, tier: str, messages: list, tags: dict, *, tools=None, cap=None, allowance=None, force_tool=False
     ):
         """Log each HTTP attempt, omit authentication and hidden reasoning text."""
+        check_model_access(self.cfg)
+        caps = self.api.get("output_caps", {})
+        role = tags.get("role")
+        output_limit = caps.get(role, caps.get(tier, self.api["max_tokens"]))
         payload = dict(
             self.cfg["models"][tier],
             messages=messages,
-            max_tokens=cap or self.api["max_tokens"],
+            max_tokens=cap or output_limit,
             response_format={"type": "json_object"},
         )
         if tools:
@@ -244,6 +257,7 @@ class Client:
 
 def probe(cfg: dict, path: Path):
     """Minimal provider calls with durable per-capability checkpoints."""
+    check_model_access(cfg)
     journal = Journal(path)
     client = Client(cfg, journal)
     file = path / "checkpoint.json"

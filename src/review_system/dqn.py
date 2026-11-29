@@ -59,6 +59,8 @@ class Policy:
                 self.cfg["hidden"],
             ]
         )
+        if "state_normalization" in cfg:
+            self.schema = digest([self.schema, cfg["state_normalization"], cfg["api"].get("output_caps")])
         self.signature = digest([self.schema, cfg])
         self.seed = cfg["seed"]
         self.rng = random.Random(self.seed)

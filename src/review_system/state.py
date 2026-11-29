@@ -22,6 +22,30 @@ def similarities(b):
     return sorted((float(np.dot(q, v)) for v in vectors.values()), reverse=True)
 
 
+def resource_features(cfg, memory, spent):
+    """Encode raw cumulative usage and causal agent history for live and archived states."""
+    ref = cfg["reward"]["token_reference"]
+
+    def cost(n):
+        if cfg.get("state_normalization", {}).get("resource_curve") == "smooth":
+            return n / (n + ref)
+        return min(1.0, n / ref)
+
+    out = {}
+    for action in cfg["actions"]:
+        success, tokens, issues, count = memory.get(action, [0.0, 0.0, 0.0, 0])
+        out.update(
+            {
+                action + ".success": success,
+                action + ".tokens": cost(tokens),
+                action + ".issues": issues,
+                action + ".invocations": count / (count + 10),
+            }
+        )
+    out["spent"] = cost(spent)
+    return out
+
+
 def features(b, memory):
     f = {}
 
@@ -33,7 +57,7 @@ def features(b, memory):
     put("questions", len(b.task["research_questions"]) / 10)
     for k in ("require_comparison", "require_limitations"):
         put(k, b.task["requirements"][k])
-    ref = b.cfg["reward"]["token_reference"]
+    ref = b.cfg.get("state_normalization", {}).get("input_reference", b.cfg["reward"]["token_reference"])
     put("input_estimate", b.task["candidate_input_token_estimate"] / ref)
     ss = b.sims
     put("cosine_mean", (np.mean(ss) + 1) / 2)
@@ -68,12 +92,9 @@ def features(b, memory):
         ]
         for n, v in zip(("available", "pending", "input", "complexity", "rework", "revision"), values):
             put(role + "." + n, v)
-    for a in b.cfg["actions"]:
-        h = memory.get(a, [0.0, 0.0, 0.0, 0])
-        for n, v in zip(
-            ("success", "tokens", "issues", "invocations"), (h[0], h[1] / ref, h[2], h[3] / (h[3] + 10))
-        ):
-            put(a + "." + n, v)
+    resources = resource_features(b.cfg, memory, b.tokens)
+    spent = resources.pop("spent")
+    f.update(resources)
     summaries = b.summaries()
     total = max(1, len(b.selected))
     issues = [issue for key in set(b.selected + ["review"]) for issue in b.feedback(key)]
@@ -87,7 +108,7 @@ def features(b, memory):
         sum(max(0, v - 1) for v in b.attempts.values()) / b.cfg["max_steps"],
         bool(b.payload("review")),
         b.items.get("review", {}).get("version", 0) > 1,
-        b.tokens / ref,
+        spent,
         max(0, 1 - b.tokens / b.task["token_budget"]) if b.task["token_budget"] else -1,
         1 - b.step / b.cfg["max_steps"],
     ]

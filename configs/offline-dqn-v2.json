@@ -1,0 +1,23 @@
+{
+  "extends": "workflow.json",
+  "state_version": "state-2-resource",
+  "state_normalization": {"input_reference": 40000, "resource_curve": "smooth"},
+  "reward": {"token_reference": 200000, "failure": 3.0},
+  "api": {
+    "offline": true,
+    "output_caps": {"strong": 16000, "weak": 9000, "judge": 16000},
+    "output_caps_status": "unverified"
+  },
+  "offline_training": {
+    "enabled": true,
+    "source": "runs/full-train-epoch-01",
+    "output": "runs/offline-dqn-v2",
+    "dataset_version": "historical-v2.1",
+    "gradient_updates": 2000,
+    "checkpoint_interval": 500,
+    "diagnostic_interval": 100,
+    "diagnostic_fraction": 0.2,
+    "comparison_references": [100000, 200000, 300000],
+    "truncation_failure_weight_b": 0.25
+  }
+}
