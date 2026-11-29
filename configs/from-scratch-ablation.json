@@ -1,0 +1,11 @@
+{
+  "stage1_config": "configs/offline-dqn-v2.json",
+  "stage2_config": "configs/real-collection-v3.json",
+  "capacities": [256, 512, 10000],
+  "sync_intervals": [25, 50, 500],
+  "seeds": [42, 43, 44, 45, 46],
+  "diagnostic_interval": 25,
+  "output": "runs/from-scratch-ablation",
+  "workers": 4,
+  "device": "cpu"
+}
