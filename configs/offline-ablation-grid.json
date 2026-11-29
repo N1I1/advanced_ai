@@ -1,0 +1,190 @@
+{
+  "v3_config": "configs/real-collection-v3.json",
+  "validation_archive": "runs/validation-v4",
+  "output": "runs/offline-ablation-grid",
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "diagnostic_interval": 25,
+  "groups": {
+    "fifo-128-1": {
+      "capacity": 128,
+      "sync": 1,
+      "retention": "fifo"
+    },
+    "fifo-128-10": {
+      "capacity": 128,
+      "sync": 10,
+      "retention": "fifo"
+    },
+    "fifo-128-25": {
+      "capacity": 128,
+      "sync": 25,
+      "retention": "fifo"
+    },
+    "fifo-128-50": {
+      "capacity": 128,
+      "sync": 50,
+      "retention": "fifo"
+    },
+    "fifo-128-100": {
+      "capacity": 128,
+      "sync": 100,
+      "retention": "fifo"
+    },
+    "fifo-128-250": {
+      "capacity": 128,
+      "sync": 250,
+      "retention": "fifo"
+    },
+    "fifo-128-500": {
+      "capacity": 128,
+      "sync": 500,
+      "retention": "fifo"
+    },
+    "mixed-128-100": {
+      "capacity": 128,
+      "sync": 100,
+      "retention": "source_stratified"
+    },
+    "fifo-256-1": {
+      "capacity": 256,
+      "sync": 1,
+      "retention": "fifo"
+    },
+    "fifo-256-10": {
+      "capacity": 256,
+      "sync": 10,
+      "retention": "fifo"
+    },
+    "fifo-256-25": {
+      "capacity": 256,
+      "sync": 25,
+      "retention": "fifo"
+    },
+    "fifo-256-50": {
+      "capacity": 256,
+      "sync": 50,
+      "retention": "fifo"
+    },
+    "fifo-256-250": {
+      "capacity": 256,
+      "sync": 250,
+      "retention": "fifo"
+    },
+    "mixed-256-100": {
+      "capacity": 256,
+      "sync": 100,
+      "retention": "source_stratified"
+    },
+    "fifo-512-1": {
+      "capacity": 512,
+      "sync": 1,
+      "retention": "fifo"
+    },
+    "fifo-512-10": {
+      "capacity": 512,
+      "sync": 10,
+      "retention": "fifo"
+    },
+    "fifo-512-25": {
+      "capacity": 512,
+      "sync": 25,
+      "retention": "fifo"
+    },
+    "fifo-512-50": {
+      "capacity": 512,
+      "sync": 50,
+      "retention": "fifo"
+    },
+    "fifo-512-100": {
+      "capacity": 512,
+      "sync": 100,
+      "retention": "fifo"
+    },
+    "fifo-512-250": {
+      "capacity": 512,
+      "sync": 250,
+      "retention": "fifo"
+    },
+    "fifo-512-500": {
+      "capacity": 512,
+      "sync": 500,
+      "retention": "fifo"
+    },
+    "mixed-512-100": {
+      "capacity": 512,
+      "sync": 100,
+      "retention": "source_stratified"
+    },
+    "fifo-768-1": {
+      "capacity": 768,
+      "sync": 1,
+      "retention": "fifo"
+    },
+    "fifo-768-10": {
+      "capacity": 768,
+      "sync": 10,
+      "retention": "fifo"
+    },
+    "fifo-768-25": {
+      "capacity": 768,
+      "sync": 25,
+      "retention": "fifo"
+    },
+    "fifo-768-50": {
+      "capacity": 768,
+      "sync": 50,
+      "retention": "fifo"
+    },
+    "fifo-768-100": {
+      "capacity": 768,
+      "sync": 100,
+      "retention": "fifo"
+    },
+    "fifo-768-250": {
+      "capacity": 768,
+      "sync": 250,
+      "retention": "fifo"
+    },
+    "fifo-768-500": {
+      "capacity": 768,
+      "sync": 500,
+      "retention": "fifo"
+    },
+    "mixed-768-100": {
+      "capacity": 768,
+      "sync": 100,
+      "retention": "source_stratified"
+    },
+    "fifo-10000-1": {
+      "capacity": 10000,
+      "sync": 1,
+      "retention": "fifo"
+    },
+    "fifo-10000-10": {
+      "capacity": 10000,
+      "sync": 10,
+      "retention": "fifo"
+    },
+    "fifo-10000-25": {
+      "capacity": 10000,
+      "sync": 25,
+      "retention": "fifo"
+    },
+    "fifo-10000-50": {
+      "capacity": 10000,
+      "sync": 50,
+      "retention": "fifo"
+    },
+    "fifo-10000-250": {
+      "capacity": 10000,
+      "sync": 250,
+      "retention": "fifo"
+    }
+  }
+}
