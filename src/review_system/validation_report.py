@@ -478,6 +478,74 @@ def report():
             for n in ("quality", "tokens", "compliance", "trade-off", "actions", "failures")
         )
     ]
+    sections.append("## 配对差异与运行质量")
+    for first in ("all_weak", "all_strong"):
+        subset = [v for v in pairs if v["first"] == first and v["second"] == "dqn"]
+        parts = []
+        for metric, title in (("quality", "质量"), ("total_tokens", "全部 Token"), ("compliant", "合规比例")):
+            v = next(v for v in subset if v["metric"] == metric)
+            parts.append(f"{title} {fmt(-v['mean'] if v['n'] else None)}（n={v['n']}）")
+        sections.append(f"DQN 减去 {first} 的逐题平均差为 " + "，".join(parts) + "。")
+    for g in GROUPS:
+        ended = [r for r in rows if r["group"] == g and r["ended"]]
+        if not ended:
+            continue
+        longest = max(ended, key=lambda r: r["latency"])
+        sections.append(
+            f"{g} 最长 Episode 为 {longest['task_id']}，{longest['latency'] / 60:.1f} 分钟、{longest['logical_steps']} 个逻辑步骤。外部与内部失败标记 {dict(flags[g])}。"
+        )
+    detail = []
+    for t in tasks:
+        for g in ("all_weak", "all_strong"):
+            path = root / g / t["task_id"]
+            if not (path / "stage-4-batch-0.json").exists():
+                continue
+            w = read(path / "stage-4-batch-0.json")["context"]
+            v = w["verification_feedback"] or {}
+            stages = read(path / "stages.json") if (path / "stages.json").exists() else []
+            detail.append(
+                dict(
+                    task_id=t["task_id"],
+                    group=g,
+                    summary_batches=len(stages[1]["results"]) if len(stages) > 1 else 0,
+                    source_papers=len(w["source_papers"]),
+                    summaries_in_writing=len(w["summaries"]),
+                    missing_summaries=len(w["missing_summaries"]),
+                    verification_pass=v.get("passed"),
+                    verification_issues=len(v.get("issues", [])),
+                    verify_error=w.get("verification_error"),
+                    writing_dispatches=len(stages[3]["results"]) if len(stages) > 3 else 0,
+                )
+            )
+    write(directory / "fixed-stage-audit.csv", detail)
+    pilot = read(root / "task_selection.json")["tasks"][0]["task_id"]
+    for v in detail:
+        if v["task_id"] == pilot:
+            sections.append(
+                f"先导 {v['group']} 遍历 {v['summary_batches']} 个总结批次；组校验 passed={v['verification_pass']}，带入写作 {v['summaries_in_writing']} 篇总结、{v['source_papers']} 篇原始文献及 {v['verification_issues']} 条校验问题，实际撰写 {v['writing_dispatches']} 次。[写作输入与输出](../{root}/{v['group']}/{pilot}/stage-4-batch-0.json)"
+            )
+    sections.append(
+        f"成功 HTTP 返回的模型名称计数为 {dict(Counter(c.get('actual_model') for c in allcalls if c['status'] == 200))}。全程已知总消耗 {sum(v['known_tokens'] for v in summary.values()):,} Token，{sum(v['unknown_usage'] for v in summary.values())} 次缺失 Usage。时间跨度包含先导审查和调度等待。各组的步骤定义与返工权限不同，累计 Reward 仅用于 DQN 内部诊断。"
+    )
+    sections.append("## 正式 Test 决策与局限")
+    if len(paired) < len(tasks):
+        sections.append(
+            "暂缓进入正式 Test。当前只在三组全部有结果的任务上解释配对差异。未取得的 Judge 评分及中断任务的总成本仍未知。"
+        )
+    else:
+        sections.append(
+            "同题配对、权重隔离和协议核对均已完成，可将当前冻结版本提交一次正式 Test 以估计泛化表现。将本次结果用于选定版本后，应锁定 Checkpoint、任务清单规则、验收口径和两组基线。若决定依据验证结果继续修改系统，应先完成修改和新的验证，再使用 Test。"
+        )
+    sections.append(
+        "每个策略每题仅执行一次，10 道题不足以稳定估计各难度的独立效果。Judge 与强 Agent 同模型，证据仅限摘要。验证结论只适用于本次整套系统与执行协议，模型评分没有独立人工事实审计。本次没有执行正式 Test、额外学习或消融。"
+    )
+    if manifest["quota_stop"]:
+        sections.append(
+            "账户额度停止标记已写入。各已发起任务的原始请求、已完成阶段及 DQN 待执行动作保留在各自目录，协调器保存 [中断索引](../runs/validation-v4/recovery/quota.json)。没有为被拒请求构造评分或 DQN 失败经验。"
+        )
+    sections.append(
+        "复核入口为 `uv run --offline --locked --no-sync python -m src.review_system.validation_report`。该命令只读取已保存的真实结果；`validation_v4 pilot/remaining` 是实际请求模型的入口。[本地测试结果](../runs/validation-v4/local-tests.log) · [运行批次 Git 版本](../runs/validation-v4/launches.json) · [完整 Manifest](../runs/validation-v4/manifest.json)"
+    )
     (Path("reports") / "validation-v4-handoff.md").write_text("\n\n".join(sections) + "\n")
     return manifest
 
