@@ -1,0 +1,727 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>DQN 调度与模型调用 · 训练轨迹</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #182c32;
+      --muted: #455f63;
+      --teal: #006959;
+      --line: #cbd7d2;
+      --paper: #fcfcf8;
+      --wash: #edf4ef;
+      --warn: #884016;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font:
+        15px/1.6 "Source Sans 3",
+        "PingFang SC",
+        system-ui,
+        sans-serif;
+    }
+    header {
+      background: #173a39;
+      color: white;
+      padding: 24px max(4vw, 20px) 22px;
+    }
+    h1,
+    h2,
+    h3,
+    h4,
+    p {
+      margin: 0;
+    }
+    header h1 {
+      font-size: clamp(24px, 4vw, 37px);
+      font-weight: 650;
+      letter-spacing: -0.035em;
+    }
+    header p {
+      color: #d5e7df;
+      margin-top: 2px;
+    }
+    .layout {
+      max-width: 1520px;
+      margin: auto;
+      padding: 24px 4vw 64px;
+      display: grid;
+      grid-template-columns: minmax(205px, 255px) minmax(0, 1fr);
+      gap: 30px;
+    }
+    aside {
+      align-self: start;
+      position: sticky;
+      top: 12px;
+      max-height: calc(100vh - 24px);
+      overflow: auto;
+    }
+    aside h2,
+    .eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.07em;
+      color: var(--teal);
+      font-weight: 700;
+    }
+    aside nav {
+      display: grid;
+      gap: 6px;
+      margin: 7px 0 20px;
+    }
+    button,
+    summary {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+    button:focus-visible,
+    summary:focus-visible,
+    a:focus-visible {
+      outline: 3px solid #d28540;
+      outline-offset: 2px;
+    }
+    button {
+      background: transparent;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 5px 10px;
+    }
+    button:hover,
+    summary:hover {
+      background: var(--wash);
+    }
+    nav button {
+      text-align: left;
+      background: white;
+      padding: 7px 11px;
+    }
+    nav button[aria-current="true"],
+    button.active {
+      background: #dcece3;
+      border-color: #589181;
+      color: #153f35;
+    }
+    nav button small {
+      display: block;
+      color: var(--muted);
+      font:
+        11px/1.5 ui-monospace,
+        monospace;
+    }
+    .stepnav {
+      gap: 2px;
+    }
+    .stepnav button {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 3px 9px;
+    }
+    .stepnav small {
+      margin-left: 6px;
+    }
+    .stepnav button.warn small,
+    .warn {
+      color: var(--warn);
+    }
+    main {
+      min-width: 0;
+    }
+    h2 {
+      font-size: 26px;
+    }
+    h3 {
+      font-size: 20px;
+    }
+    h4 {
+      font-size: 16px;
+    }
+    .bar,
+    .tabs,
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .bar {
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 13px;
+      gap: 5px 16px;
+      margin: 4px 0 8px;
+    }
+    .num,
+    code {
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    .panel {
+      margin: 12px 0;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: white;
+    }
+    .section {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 2px solid var(--ink);
+    }
+    .tabs {
+      margin: 12px 0;
+    }
+    .tabs button {
+      background: white;
+    }
+    .tabs button.active {
+      background: var(--wash);
+      border-color: var(--teal);
+    }
+    details {
+      margin: 6px 0;
+    }
+    summary {
+      padding: 4px 6px;
+      border-radius: 3px;
+      font-weight: 550;
+      overflow-wrap: anywhere;
+    }
+    details > div.inner {
+      padding: 4px 0 4px 12px;
+      border-left: 2px solid var(--line);
+      margin-left: 7px;
+    }
+    pre,
+    .prose {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      margin: 4px 0;
+    }
+    .prose {
+      line-height: 1.7;
+    }
+    .json {
+      color: #174d46;
+      background: #f2f6f4;
+      padding: 10px;
+      border-radius: 4px;
+      line-height: 1.55;
+      font:
+        13px/1.55 "IBM Plex Mono",
+        ui-monospace,
+        monospace;
+      tab-size: 2;
+    }
+    .entry {
+      padding: 5px 2px;
+      border-bottom: 1px solid #e9eeea;
+    }
+    .key {
+      color: #285767;
+      font:
+        600 13px/1.5 ui-monospace,
+        monospace;
+      overflow-wrap: anywhere;
+    }
+    .key + .prose {
+      margin-left: 10px;
+    }
+    .note {
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .out {
+      border-left: 4px solid #689d83;
+    }
+    .inc {
+      border-left-color: #b76a31;
+    }
+    .metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 25px;
+      margin: 9px 0;
+    }
+    .metric {
+      display: grid;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .metric strong {
+      color: var(--ink);
+      font:
+        600 18px/1.35 ui-monospace,
+        monospace;
+    }
+    .review {
+      max-width: 86ch;
+      line-height: 1.8;
+    }
+    .pill {
+      font-size: 12px;
+      font-weight: 650;
+      color: var(--teal);
+    }
+    .stepdesc {
+      margin: 4px 0 8px;
+    }
+    .callHead {
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--line);
+    }
+    .messages {
+      margin-top: 14px;
+    }
+    a {
+      color: var(--teal);
+    }
+    #error {
+      padding: 15px;
+    }
+    .hidden {
+      display: none;
+    }
+    @media (max-width: 790px) {
+      .layout {
+        grid-template-columns: 1fr;
+        gap: 13px;
+        padding: 14px;
+      }
+      aside {
+        position: static;
+        max-height: none;
+      }
+      #cases {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        margin-bottom: 10px;
+      }
+      .stepnav {
+        display: flex;
+        overflow: auto;
+        max-width: 100%;
+        margin: 4px 0 0;
+      }
+      .stepnav button {
+        white-space: nowrap;
+      }
+      .panel {
+        padding: 12px;
+      }
+      h2 {
+        font-size: 22px;
+      }
+    }
+    .sequence {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    .sequence td,
+    .sequence th {
+      text-align: left;
+      vertical-align: top;
+      padding: 6px;
+      border-bottom: 1px solid var(--line);
+    }
+    .sequence th {
+      color: var(--muted);
+    }
+    .seqwrap {
+      overflow-x: auto;
+    }
+    .sequence button {
+      white-space: nowrap;
+    }
+  </style>
+  <header>
+    <h1>DQN 调度与模型调用</h1>
+    <p id="totals">正在读取内嵌训练轨迹…</p>
+  </header>
+  <div class="layout">
+    <aside>
+      <h2>任务轨迹</h2>
+      <nav aria-label="任务轨迹" id="cases"></nav>
+      <h2>本任务的调度步</h2>
+      <nav aria-label="调度步" id="steps" class="stepnav"></nav>
+    </aside>
+    <main id="main"><p id="error"></p></main>
+  </div>
+  <script id="archive" type="application/octet-stream">
+    __JOURNAL_PAYLOAD__
+  </script>
+  <script>
+    "use strict";
+    const el = (tag, text, cls) => {
+      const n = document.createElement(tag);
+      if (text != null) n.textContent = text;
+      if (cls) n.className = cls;
+      return n;
+    };
+    const $ = (id) => document.getElementById(id);
+    const format = (n) =>
+      typeof n === "number" ? n.toLocaleString("en-US", { maximumFractionDigits: 6 }) : "—";
+    const obj = (x) => x !== null && typeof x === "object";
+    const roles = {
+      retrieval: "检索",
+      summary: "总结",
+      verification: "校验",
+      writing: "写作",
+      judge: "终局评审",
+    };
+    const tier = (x) => (x === "strong" ? "强" : "弱");
+    const agent = (r) => tier(r.tier) + "模型 · " + roles[r.role];
+    let archive;
+    function button(label, cb) {
+      const b = el("button", label);
+      b.type = "button";
+      b.onclick = cb;
+      return b;
+    }
+    function detail(label, build, open = false) {
+      const d = el("details"),
+        s = el("summary", label),
+        body = el("div", null, "inner");
+      d.append(s, body);
+      const fill = () => {
+        if (!body.hasChildNodes()) body.append(build());
+      };
+      d.ontoggle = () => {
+        if (d.open) fill();
+      };
+      if (open) {
+        fill();
+        d.open = true;
+      }
+      return d;
+    }
+    function parseContent(x) {
+      if (typeof x === "string" && /^[\s]*[\[{]/.test(x)) {
+        try {
+          return JSON.parse(x);
+        } catch {}
+      }
+      return x;
+    }
+    function tree(v) {
+      if (!obj(v)) return el("div", typeof v === "string" ? v : JSON.stringify(v), "prose");
+      const box = el("div"),
+        entries = Object.entries(v);
+      if (!entries.length) return el("pre", JSON.stringify(v), "json");
+      for (const [k, value] of entries) {
+        const label = Array.isArray(v)
+          ? (value?.title || value?.paper_id || value?.target_id || "条目") + " · " + (Number(k) + 1)
+          : k;
+        if (obj(value)) {
+          const size = Object.keys(value).length;
+          box.append(detail(label + "  (" + size + ")", () => tree(value)));
+          continue;
+        }
+        const row = el("div", null, "entry");
+        row.append(el("span", label, "key"), tree(value));
+        box.append(row);
+      }
+      return box;
+    }
+    function raw(label, v) {
+      return detail(label, () => el("pre", JSON.stringify(v, null, 2), "json"));
+    }
+    function content(x) {
+      if (x == null || x === "") return el("p", "服务端记录的可见正文为空。", "note");
+      const v = parseContent(x);
+      return obj(v) ? tree(v) : el("pre", String(x), "json");
+    }
+    function metrics(pairs) {
+      const n = el("div", null, "metrics");
+      for (const [k, v] of pairs) {
+        const m = el("span", null, "metric");
+        m.append(el("strong", v), el("span", k));
+        n.append(m);
+      }
+      return n;
+    }
+    function meta(...items) {
+      const m = el("div", null, "meta");
+      items.forEach((t) => m.append(el("span", t)));
+      return m;
+    }
+    function messageLabel(m, i) {
+      if (m.role === "system") return "system · 角色指令";
+      if (m.role === "assistant") return "assistant · 此前的模型回复";
+      if (i === 1) return "user · 任务上下文、工具和输出格式";
+      return "user · 工具结果或纠错反馈";
+    }
+    function renderCall(r, tools) {
+      const n = el("div"),
+        u = r.usage || {},
+        head = el("div", null, "callHead");
+      head.append(
+        el("h4", agent(r) + "　" + (r.actual_model || r.request.model)),
+        meta(
+          "HTTP " + r.status,
+          "finish_reason = " + (r.finish ?? "—"),
+          "输出上限 " + format(r.request.max_tokens),
+          "用时 " + format(r.latency) + " 秒",
+        ),
+        metrics([
+          ["输入 Token", format(u.prompt_tokens)],
+          ["生成 Token", format(u.completion_tokens)],
+          ["其中推理 Token", format(u.completion_tokens_details?.reasoning_tokens ?? u.reasoning_tokens)],
+        ]),
+      );
+      n.append(head);
+      n.append(el("h4", "输入 prompt", "messages"));
+      r.request.messages.forEach((m, i) =>
+        n.append(detail(i + 1 + ". " + messageLabel(m, i), () => content(m.content), i < 2)),
+      );
+      const out = el("div", null, "panel out" + (r.finish === "length" ? " inc" : ""));
+      out.append(el("h4", "模型的可见输出"));
+      if (r.finish === "length")
+        out.append(el("p", "服务端标记为 length。下方保留日志中收到的正文。", "warn"));
+      out.append(content(r.output?.content), raw("返回消息 JSON", r.output ?? null));
+      n.append(out);
+      tools.forEach((t) =>
+        n.append(detail("工具执行 · " + t.tool.tool, () => tree({ 请求: t.tool, 结果: t.result }), true)),
+      );
+      n.append(raw("完整 API 请求体 JSON（含消息原文）", r.request), raw("完整调用日志 JSON", r));
+      return n;
+    }
+    function describe(s) {
+      if (!s.valid) return "本步未提交有效产物。" + (s.error || s.service_error || "");
+      const o = s.output || {},
+        v = s.evaluation;
+      if (s.role === "retrieval") return "提交了 " + s.selected_after.length + " 篇入选论文及检索结果。";
+      if (s.role === "summary") return "完成 " + (o.summaries || []).length + " 篇论文的结构化总结。";
+      if (s.role === "writing")
+        return (
+          "提交 " +
+          format(v.words) +
+          " 词英文草稿，正文引用 " +
+          format(v.citation_count) +
+          " 篇。" +
+          (v.word_count_ok ? "字数达标。" : "字数超出允许范围。")
+        );
+      return (
+        "校验目标 " +
+        o.target_id +
+        "，结论为" +
+        (o.passed ? "通过" : "未通过") +
+        "；报告 " +
+        (o.issues || []).length +
+        " 项问题。"
+      );
+    }
+    function showReview(c) {
+      const drafts = c.steps.filter((s) => s.valid && s.role === "writing");
+      if (!drafts.length) return el("p", "没有已提交的草稿。");
+      const s = drafts.at(-1);
+      return el("article", s.output.review, "prose review");
+    }
+    function timeline(c) {
+      const wrap = el("div", null, "seqwrap"),
+        t = el("table", null, "sequence"),
+        h = t.createTHead().insertRow();
+      ["步", "Agent", "执行结果", "请求", "Reward"].forEach((v) => h.append(el("th", v)));
+      const body = t.createTBody();
+      for (const s of c.steps) {
+        const row = body.insertRow(),
+          calls = c.api_calls.filter((r) => r.step_id === s.step_id);
+        row.insertCell().append(button(String(s.step_id), () => navTo(c, s.step_id)));
+        for (const v of [agent(s), describe(s), String(calls.length), format(s.reward)])
+          row.insertCell().textContent = v;
+      }
+      wrap.append(t);
+      return wrap;
+    }
+    let anchor = null;
+    function navTo(c, step, call = 1) {
+      const dest = c.episode.episode_id + "/" + step + "/" + call,
+        prev = location.hash.slice(1).split("/");
+      anchor =
+        prev[0] !== c.episode.episode_id
+          ? "main"
+          : prev[1] !== String(step)
+            ? "selectedStep"
+            : "selectedCall";
+      if (dest === location.hash.slice(1)) {
+        document.getElementById(anchor)?.scrollIntoView();
+        anchor = null;
+      } else location.hash = dest;
+    }
+    function paint() {
+      const bits = location.hash.slice(1).split("/"),
+        c = archive.cases.find((x) => x.episode.episode_id === bits[0]) || archive.cases[0];
+      const s = c.steps.find((x) => x.step_id === Number(bits[1])) || c.steps[0],
+        ep = c.episode;
+      const calls = c.api_calls.filter((r) => r.step_id === s.step_id),
+        idx = Math.max(0, Math.min(calls.length - 1, (Number(bits[2]) || 1) - 1)),
+        current = calls[idx];
+      $("cases").replaceChildren();
+      $("steps").replaceChildren();
+      archive.cases.forEach((x) => {
+        const b = button(x.title, () => navTo(x, 1));
+        b.append(el("small", x.episode.episode_id + " · " + x.episode.total_steps + " 步"));
+        b.setAttribute("aria-current", x === c);
+        $("cases").append(b);
+      });
+      c.steps.forEach((x) => {
+        const b = button(String(x.step_id).padStart(2, "0") + "　" + agent(x), () => navTo(c, x.step_id));
+        const clipped = c.api_calls.some((r) => r.step_id === x.step_id && r.finish === "length");
+        b.append(el("small", !x.valid ? "无效" : clipped ? "截断" : x.evaluation.mismatch ? "偏差" : ""));
+        if (!x.valid || clipped) b.className = "warn";
+        b.setAttribute("aria-current", s === x);
+        $("steps").append(b);
+      });
+      const n = $("main");
+      n.replaceChildren();
+      n.append(el("div", ep.episode_id + "  /  " + c.task.focus_points[0], "eyebrow"));
+      const bar = el("div", null, "bar");
+      bar.append(
+        el("h2", c.title),
+        button("定位关键调用 ↗", () => {
+          const target = c.api_calls.filter((r) => r.step_id === c.focus);
+          const i = target.findIndex(
+            (r) => r.finish === "length" && (ep.episode_id !== "episode-0000" || r.stage === "evaluation"),
+          );
+          navTo(c, c.focus, i < 0 ? 1 : i + 1);
+        }),
+      );
+      n.append(bar);
+      n.append(
+        meta(
+          ep.success ? "任务通过验收" : "任务未通过验收",
+          ep.termination_reason,
+          "Judge 质量分 " + format(ep.final_quality),
+          "累计 reward " + format(ep.total_reward),
+          "API 请求 " + c.api_calls.length + " 次",
+        ),
+      );
+      n.append(
+        detail("整条轨迹一览 · " + ep.total_steps + " 个调度步", () => timeline(c)),
+        detail("原始综述指令与候选论文（" + c.task.candidate_paper_ids.length + " 篇）", () => {
+          const a = el("div");
+          a.append(
+            el("p", c.task.instruction, "prose"),
+            tree(c.steps[0].input_context.candidates),
+            raw("任务 JSON", c.task),
+          );
+          return a;
+        }),
+        detail("最终英文综述", () => showReview(c)),
+        raw("整条任务的汇总指标 JSON", ep),
+      );
+      const top = el("div", null, "section");
+      top.id = "selectedStep";
+      top.append(
+        el("h3", "第 " + s.step_id + " / " + c.steps.length + " 步　" + agent(s)),
+        el("p", describe(s), "stepdesc"),
+        meta(
+          "本步 reward " + format(s.reward),
+          "Agent 用量 " + format(s.usage.total_tokens) + " Token",
+          "API 请求 " + calls.length + " 次（含本步评审）",
+          "DQN " + (s.decision.selection === "exploration" ? "探索" : "利用"),
+        ),
+      );
+      n.append(top);
+      const byId = new Map(c.steps[0].input_context.candidates.map((p) => [p.paper_id, p.title]));
+      if (s.subtask.some((k) => byId.has(k))) {
+        const list = el("ul");
+        s.subtask.forEach((k) => list.append(el("li", byId.get(k) || k)));
+        n.append(detail("本步分配的论文标题", () => list, true));
+      }
+      const tr = c.training.find((r) => r.step_id === s.step_id);
+      n.append(
+        detail("DQN 动作、掩码与更新记录", () =>
+          tree({
+            动作: s.agent,
+            合法动作: archive.actions.filter((_, i) => s.action_mask[i]),
+            动作顺序: archive.actions,
+            当前掩码: s.action_mask,
+            下步掩码: s.next_action_mask,
+            策略决策: s.decision,
+            训练更新: tr,
+          }),
+        ),
+        detail("本步奖励明细与评价", () =>
+          tree({
+            奖励: s.reward_components,
+            过程评价: s.evaluation,
+            终局评分: s.quality ?? null,
+            Judge评价: s.judgment ?? null,
+          }),
+        ),
+        raw("完整调度步日志 JSON", s),
+      );
+      const pane = el("section", null, "panel");
+      pane.id = "selectedCall";
+      pane.append(el("h3", "按时间查看本步调用"));
+      const tabs = el("div", null, "tabs");
+      calls.forEach((r, i) => {
+        const btn = button(
+          i + 1 + " · " + (r.stage === "evaluation" ? "Judge" : "Agent") + " · " + (r.finish || r.status),
+          () => navTo(c, s.step_id, i + 1),
+        );
+        btn.classList.toggle("active", i === idx);
+        btn.setAttribute("aria-current", i === idx);
+        tabs.append(btn);
+      });
+      pane.append(
+        tabs,
+        renderCall(
+          current,
+          c.tool_calls.filter(
+            (t) =>
+              t.step_id === s.step_id && t.stage === current.stage && t.call_index === current.call_index,
+          ),
+        ),
+      );
+      n.append(pane);
+      const foot = el("div", null, "bar");
+      if (s.step_id > 1) foot.append(button("← 上一调度步", () => navTo(c, s.step_id - 1)));
+      if (s.step_id < c.steps.length) foot.append(button("下一调度步 →", () => navTo(c, s.step_id + 1)));
+      n.append(
+        foot,
+        el(
+          "p",
+          "数据来自 " +
+            archive.run +
+            "/trajectories/" +
+            ep.episode_id +
+            " 的本地日志。模型的隐藏推理正文未落盘。",
+          "note",
+        ),
+      );
+    }
+    (async () => {
+      try {
+        const bytes = Uint8Array.from(atob($("archive").textContent), (c) => c.charCodeAt(0));
+        archive = await new Response(
+          new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip")),
+        ).json();
+        const steps = archive.cases.reduce((a, c) => a + c.steps.length, 0),
+          calls = archive.cases.reduce((a, c) => a + c.api_calls.length, 0);
+        $("totals").textContent =
+          archive.cases.length + " 条真实任务轨迹　/　" + steps + " 个调度步　/　" + calls + " 次 API 请求";
+        paint();
+        window.addEventListener("hashchange", () => {
+          paint();
+          if (anchor) {
+            document.getElementById(anchor)?.scrollIntoView();
+            anchor = null;
+          }
+        });
+      } catch (e) {
+        $("error").textContent = "读取轨迹失败。请使用支持本地 gzip 解压的现代浏览器。 " + e.message;
+      }
+    })();
+  </script>
+</html>
