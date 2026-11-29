@@ -1,6 +1,8 @@
 import unittest
 from collections import Counter
+from pathlib import Path
 
+from src.data_processing.common import read
 from src.review_system.offline_ablation import pool_indices
 
 
@@ -22,3 +24,22 @@ class ReplayAblationTests(unittest.TestCase):
         self.assertNotEqual(sample, pool_indices(self.rows, group, 43))
         counts = Counter(self.rows[i]["data_source"] for i in sample)
         self.assertEqual(counts, {"history": 204, "v3": 52})
+
+    def test_grid_extends_original_fifo_controls_without_repeating_cells(self):
+        old = read(Path("configs/offline-ablation-v5.json"))
+        grid = read(Path("configs/offline-ablation-grid.json"))
+        self.assertEqual(old["seeds"], grid["seeds"])
+        fifo = [
+            (min(g["capacity"], 982), g["sync"])
+            for config in (old, grid)
+            for g in config["groups"].values()
+            if g["retention"] == "fifo"
+        ]
+        expected = [(n, s) for n in [128, 256, 512, 768, 982] for s in [1, 10, 25, 50, 100, 250, 500]]
+        self.assertCountEqual(fifo, expected)
+        mixed = [
+            (g["capacity"], g["sync"])
+            for g in grid["groups"].values()
+            if g["retention"] == "source_stratified"
+        ]
+        self.assertCountEqual(mixed, [(n, 100) for n in [128, 256, 512, 768]])
