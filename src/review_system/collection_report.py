@@ -121,6 +121,8 @@ def analyze(paths, cfg, new=False):
             ev = s["evaluation"]
             reasons = mismatch_reasons(s)
             gaps.update(reasons)
+            previous = (s.get("input_context", {}).get("previous") or {}) if s["role"] == "writing" else {}
+            revision = bool(previous and s["valid"])
             dispatch.append(
                 dict(
                     episode=echelon,
@@ -129,6 +131,8 @@ def analyze(paths, cfg, new=False):
                     role=s["role"],
                     valid=s["valid"],
                     mismatch=ev.get("mismatch"),
+                    writing_revision=revision,
+                    identical_revision=(s["output"]["review"] == previous["review"]) if revision else None,
                     words=ev.get("words"),
                     words_ok=ev.get("word_count_ok"),
                     citations_ok=ev.get("citations_ok"),
@@ -154,10 +158,11 @@ def analyze(paths, cfg, new=False):
                     agent_tokens=e["workflow"]["total_tokens"],
                     judge_tokens=e["judge"]["total_tokens"],
                     total_tokens=totals(calls, "total_tokens"),
-                    reasoning=sum(
-                        v
-                        for v in (e["workflow"]["reasoning_tokens"], e["judge"]["reasoning_tokens"])
-                        if v is not None
+                    reasoning=(
+                        e["workflow"]["reasoning_tokens"] + e["judge"]["reasoning_tokens"]
+                        if e["workflow"]["reasoning_tokens"] is not None
+                        and e["judge"]["reasoning_tokens"] is not None
+                        else None
                     ),
                     tools=len(tools),
                     http=len(calls),
@@ -407,6 +412,9 @@ def report(cfg):
         for e in [next((r for r in es if r["success"] == v), None) for v in (True, False)]
         if e
     ]
+    revisions = [s for s in ss if s["writing_revision"]]
+    same = sum(s["identical_revision"] for s in revisions)
+    fail_reasons = dict(Counter(e["reason"] for e in es if not e["success"]))
     body = f"""# V3 真实经验与调度器交接
 
 分支 `experiment/real-collection-v3`，分析时的代码提交 `{commit}`。20 道新增 Train 题中已有 **{len(es)} 道结束、{sum(e["success"] for e in es)} 道通过、{len(ss)} 条已提交环境步**。账户额度停止标记为 {summary["quota_stop"]}。采集期间使用冻结的 V2 update 2000，ε 为 0.4。观察到的综述、Token 和评分均来自该行为策略。当前尚无 V3 微调后策略的真实测试结果。
@@ -426,7 +434,7 @@ def report(cfg):
 |---|---:|---:|
 {table}
 
-Episode 均值仅覆盖已结束题。草稿合规率仅覆盖有可测草稿的题或步骤。成功率覆盖所有结束题。HTTP 与环境步总量包含未完成题的已落盘记录。缺失 Usage 的行只计入请求数。V1 与 V3 的任务、策略和环境均有差别。各角色有效率度量产物通过结构检查的比例。
+Episode 均值仅覆盖已结束题。草稿合规率仅覆盖有可测草稿的题或步骤。V3 已接受的写作返工共 {len(revisions)} 次，其中 {same} 次逐字返回上一版正文；失败终止原因计数为 {fail_reasons}。成功率覆盖所有结束题。HTTP 与环境步总量包含未完成题的已落盘记录。缺失 Usage 的行只计入请求数。V1 与 V3 的任务、策略和环境均有差别。各角色有效率度量产物通过结构检查的比例。
 
 ![真实采集分布](../{root}/plots/collection-comparison.png)
 
