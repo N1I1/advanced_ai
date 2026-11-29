@@ -110,3 +110,7 @@ V4 用相同的 10 道正式 Validation 题比较 V3 贪心 DQN、全弱与全�
 [验证结果、逐题数据与图表](reports/validation-v4/README.md) · [完整交接报告](reports/validation-v4-handoff.md) · [生效配置入口](configs/validation-v4.json) · [固定流程实现](src/review_system/fixed_validation.py)
 
 `uv run --offline --locked --no-sync python -m src.review_system.validation_report` 从 `runs/validation-v4/` 重新整理现有结果，不请求模型。实际模型调用入口是 `src.review_system.validation_v4 pilot` 和 `remaining`；已结束的题读回原结果，所有组共用三个并发槽，实验期间保持 checkpoint 与训练记忆只读。
+
+## V5 离线消融
+
+五个配对种子比较回放池容量与目标网络同步间隔，共 25 次微调。全量池每 100 步同步组的留出 Bellman 误差比原配置低 32.4%。该实验新增模型 API 调用为 0，新策略的真实错配率和综述质量尚待测量。[对比报告、训练曲线与逐步数据](reports/offline-ablation-v5/README.md)

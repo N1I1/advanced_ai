@@ -1,0 +1,125 @@
+{
+  "config": {
+    "v3_config": "configs/real-collection-v3.json",
+    "validation_archive": "runs/validation-v4",
+    "output": "runs/offline-ablation-v5",
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "diagnostic_interval": 25,
+    "groups": {
+      "reference": {
+        "capacity": 10000,
+        "sync": 500,
+        "retention": "fifo"
+      },
+      "small": {
+        "capacity": 256,
+        "sync": 500,
+        "retention": "fifo"
+      },
+      "fast": {
+        "capacity": 10000,
+        "sync": 100,
+        "retention": "fifo"
+      },
+      "small_fast": {
+        "capacity": 256,
+        "sync": 100,
+        "retention": "fifo"
+      },
+      "small_mixed": {
+        "capacity": 256,
+        "sync": 500,
+        "retention": "source_stratified"
+      }
+    }
+  },
+  "effective_training": {
+    "updates": 500,
+    "learning_rate": 0.0002,
+    "checkpoints": [
+      0,
+      100,
+      250,
+      500
+    ]
+  },
+  "dqn": {
+    "device": "auto",
+    "hidden": [
+      128,
+      128
+    ],
+    "learning_rate": 0.0005,
+    "gamma": 0.99,
+    "batch": 64,
+    "capacity": 10000,
+    "sync": 500,
+    "epsilon_start": 1,
+    "epsilon_end": 0.05,
+    "decay": 10000,
+    "warmup": 500,
+    "clip": 10,
+    "steps": 500
+  },
+  "device": "mps",
+  "pytorch": "2.15.0",
+  "wall_seconds": 23.772791207768023,
+  "code_commit": "edb4a181194360175630dacb9b687280119bbe45",
+  "source_hashes": {
+    "runs/real-collection-v3/dataset/combined_transitions.jsonl": "e9e0eb07d154a503d518933895996d0cc191beeee379de47576f1d3b79ad95de",
+    "runs/offline-dqn-v2/dataset/transitions.jsonl": "2d766ee4f36757280bab0385ec3430fd1de8fde2602eca55b17cdd983f22f6a2",
+    "runs/real-collection-v3/checkpoints/update_0000.pt": "fb5ff837cb87d6f929f4e3369ed7e5fbcf2ea047fb507955605266130da7f196",
+    "runs/real-collection-v3/checkpoints/update_0500.pt": "6fbf2e1386ce89874ffce05a667654bdbc9415c37000639290eb9b28761bbaf2",
+    "runs/validation-v4/task_selection.json": "6e234316a65b3a987208b48f00748d8483244d3e68fb860fcaa599e33edf6976",
+    "runs/validation-v4/dqn/ac2df85326f07843d481/steps.jsonl": "3448e02c4a2613cb822ef9f01700ac2a9d69a5d0233e1c4b76a80695bc7d692c",
+    "runs/validation-v4/dqn/92ffee8fa61aaa5ee385/steps.jsonl": "c2efd089ce913b672f50ebed816c14c65311e741d4581947d46f291d7a3eed0e",
+    "runs/validation-v4/dqn/8bfeca4b73bc7598ff12/steps.jsonl": "7f7793634ff62d1f8765cd6f79bedd506bc37591740fc5c41136bef616ee872f",
+    "runs/validation-v4/dqn/bfe45b9e74e709ab22c0/steps.jsonl": "3f8c6ec3ad663d45d3bfdab8d1d1c6ede708f33bcaf6b78617eb72a5a9a0f3ff",
+    "runs/validation-v4/dqn/4d65df751d1a8b2ca578/steps.jsonl": "a25101d454082b6a3dac87006a6c12efb48476cae134a95e90a18d7119def575",
+    "runs/validation-v4/dqn/76be5437ed14a6936676/steps.jsonl": "7a710098b85c675cce851552604fab4dc0b36dd812036d609d02a7da27356db0",
+    "runs/validation-v4/dqn/9ab9293ba98680a8b99b/steps.jsonl": "0f86c605f5a3b7af7a17fe25f2545f8d146ca4c6ab27aff7f8652ee5080c7448",
+    "runs/validation-v4/dqn/910a911ded4de334bd6f/steps.jsonl": "fb5640b71236a2e60de463d2463e1f8467a5c8128dc06021a33d1d1ec9149258",
+    "runs/validation-v4/dqn/bcac93a0ffe32cddcc7d/steps.jsonl": "455c804f4698ab3f680654e3819f55f31066d1718a742c289a2fee2a6b330115",
+    "runs/validation-v4/dqn/973f4e06aae87219f56b/steps.jsonl": "dc13604c20e96ba0ad72072e788a4425322801fc02152ab609849f5ddf80f965"
+  },
+  "checkpoints": {
+    "fast-42.pt": "b3f8e0f15f00ae918950a10769490c9d7186a5a12ac68c2de3127105dc74dfe4",
+    "fast-43.pt": "4c6a1393c29a80c67a4a4459e506479d0a1fd3a5847a3889d3527a2a644c7a6b",
+    "fast-44.pt": "59c590256b862e0a0112178f7896b0b5ecfd3b6792328e77c3081eb146eed173",
+    "fast-45.pt": "b8fa791a6c2389ff44c4e72964ca8dc5aa5e10a85adbf74b3500b0d6758c335c",
+    "fast-46.pt": "2c233badccb03f94224e86b8702d61eeeeb63493d2bf60a5e955e07aa2eda4e1",
+    "reference-42.pt": "6c3ad3384186a071f223f3243f2d0965aee791512651b6579901e150ff95fcd7",
+    "reference-43.pt": "66c99ac6b7cb399a3dd046501a59910407f57b8b238e12f479398f6ec1ecd31d",
+    "reference-44.pt": "4c754ca9d6a83b533ce382c4795292725387506109adcf2803913bd028145955",
+    "reference-45.pt": "507f6e61c0f873ad046ef9bf9d01d2f32c7c282e7fa5ea202e33aea44ad9687f",
+    "reference-46.pt": "186ba22c54306691ef991d565a6441ca32a51167d849843f682f47dbcbb5b56f",
+    "small-42.pt": "4438edfd7fa77d20babc5a55880b16939d6da3166ebecdff50941f3c6b0abb8f",
+    "small-43.pt": "e9ba90961e60f9f652f1264fec78472967031d8c4b7c31c4fecc0f3bc2b8371c",
+    "small-44.pt": "a5aa2750b7832b94fd7cf94e4f61b17df64c655a9e99d8a5429662e534f79a50",
+    "small-45.pt": "7909619d43e14056e0b397f73f95926de67bc7e31a72e2b2b3420741a6238329",
+    "small-46.pt": "b8202a3ebfc41907cd4d434f1c5b91887d029d7cbe1cda811feb43826d4cb49c",
+    "small_fast-42.pt": "953897528a4e3214abd01bad9ccaaf9249e43c26449971d3c9565d8497139555",
+    "small_fast-43.pt": "b4639cfcd9f93ef73c3e27a03cb64d004dc71d4bbbb175540a15f03dd36b7a5c",
+    "small_fast-44.pt": "d193c63414fc4e1fddd22cdeeee37e1ea5a546dfee4321f7c34d64e282c84d38",
+    "small_fast-45.pt": "e418f765952b44869f5fefff36279a1dc0108973d656c4239429827fd9a955c6",
+    "small_fast-46.pt": "b3c1f0686b8f56034a96e68c41333eba2f2c9bd5f04048dbcc837811c45686a7",
+    "small_mixed-42.pt": "db42aae1d69a937b9f2bf9627ff0ba05850e3506d59c0e29e3e9cb546ecbfe3b",
+    "small_mixed-43.pt": "49bb18d0be5c0ed0f2165560551a4b4c40ea6b4a4b756dff5ef4c76e0bbeef8c",
+    "small_mixed-44.pt": "b1b9d4527cd7d4ea2507f85630d08b7fc44f3c7ef7fdf3af121077b5b65993d5",
+    "small_mixed-45.pt": "dc2311860ab7d24726a6e207fb8a885ef15d94396dc4c07e099dc622b2b3ed28",
+    "small_mixed-46.pt": "ce8897ab7f5360cc2b05c95e93d6de02be3b794f0d1bd8391bfc4857f2e71683"
+  },
+  "model_requests": 0,
+  "blocked_requests": 0,
+  "train_tasks": 77,
+  "diagnostic_tasks": 14,
+  "training_rows": 982,
+  "diagnostic_rows": 165,
+  "archived_v4_steps": 92
+}
