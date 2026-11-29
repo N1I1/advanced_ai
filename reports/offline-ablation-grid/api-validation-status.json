@@ -1,0 +1,44 @@
+{
+  "split": "val",
+  "date": "2026-11-29",
+  "previous_checkpoint": "runs/real-collection-v3/checkpoints/update_0500.pt",
+  "v4_completed_by_group": {
+    "dqn": 10,
+    "all_weak": 10,
+    "all_strong": 10
+  },
+  "candidate_checkpoint": "runs/offline-ablation-grid/checkpoints/fifo-10000-50-42.pt",
+  "candidate_sha256": "483736a49067d6ac002c7be8ad9773ecf78bcf65830c145775b995e059bf1dea",
+  "planned": 10,
+  "candidate_completed": 0,
+  "pilot": [
+    {
+      "task_id": "ac2df85326f07843d481",
+      "difficulty": "Easy",
+      "committed_steps": 0,
+      "http_statuses": [
+        429
+      ],
+      "judge_calls": 0
+    },
+    {
+      "task_id": "92ffee8fa61aaa5ee385",
+      "difficulty": "Medium",
+      "committed_steps": 0,
+      "http_statuses": [
+        429
+      ],
+      "judge_calls": 0
+    },
+    {
+      "task_id": "8bfeca4b73bc7598ff12",
+      "difficulty": "Hard",
+      "committed_steps": 1,
+      "http_statuses": [
+        200
+      ],
+      "judge_calls": 0
+    }
+  ],
+  "quota_http_status": 429
+}

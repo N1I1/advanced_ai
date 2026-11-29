@@ -6,7 +6,7 @@
 
 ## 读取数据
 
-**GitHub 协作入口**　最新配对验证使用同一组 10 道 Validation 题，每种策略各跑一次，共 30 个 Episode。正式 Test 和消融实验尚未运行。按下表可从实际任务一路查到训练曲线和逐题对照结果。
+**GitHub 协作入口**　最新配对验证使用同一组 10 道 Validation 题，每种策略各跑一次，共 30 个 Episode。正式 Test 尚未运行。离线消融已完成，真实 API 验证的版本与进度见下表。按下表可从实际任务一路查到训练曲线和逐题对照结果。
 
 | 阶段 | 阅读入口 | 可直接检查的数据 |
 |---|---|---|
@@ -15,6 +15,7 @@
 | V2 离线预训练 | [Reward 和 State 变更、训练诊断](reports/offline-dqn-v2-handoff.md) | [逐次更新和留出诊断](reports/offline-dqn-v2/metrics/) · [Loss 与 Q 值曲线](reports/offline-dqn-v2/optimization.png) |
 | V3 真实采集和微调 | [20 道训练题的结果](reports/real-collection-v3-handoff.md) | [逐题、逐步与微调指标](reports/real-collection-v3/metrics/) · [曲线](reports/real-collection-v3/plots/) |
 | V4 三策略配对验证 | [三组结果与统计口径](reports/validation-v4/README.md) | [逐题结果](reports/validation-v4/metrics/paired_results.csv) · [配对差值](reports/validation-v4/metrics/paired_differences.csv) |
+| V5 离线消融与后续验证 | [完整网格与结果](reports/offline-ablation-grid/README.md) | 离线末步误差最低的是全量池 / 50 步同步。该候选因 API 额度中断，完整验证任务 0/10；V4 已完成的 10 题使用原 V3（500 步同步）。 |
 
 仓库中的 400 条任务与本地正式集逐字节一致。论文目录、完整运行日志、回放池和模型权重保存在实验机器上，历史报告中的 `dataset/` 和 `runs/` 指向这些本地路径。查看下列统计、样例与图表无需启动模型服务。
 
