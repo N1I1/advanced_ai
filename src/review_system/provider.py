@@ -43,6 +43,11 @@ def load_config(path: Path = CONFIG) -> dict:
     ):
         raise ValueError("Invalid action registry or judge weights")
     api = cfg["api"]
+    caps = api.get("output_caps", {})
+    if not set(caps) <= set(cfg["tools"]) | set(cfg["models"]) | {"judge"} or any(
+        type(v) is not int or v <= 0 for v in caps.values()
+    ):
+        raise ValueError("Invalid role/tier output cap")
     d = cfg["dqn"]
     if (
         not 0 < cfg["word_tolerance"] < 1
@@ -132,6 +137,12 @@ class Journal:
             os.fsync(f.fileno())
 
 
+def output_limit(api, tier, role):
+    """Honor role-specific budgets first, then model tier and the legacy default."""
+    caps = api.get("output_caps", {})
+    return caps.get(role, caps.get(tier, api["max_tokens"]))
+
+
 class Client:
     def __init__(self, cfg: dict, journal: Journal):
         self.cfg = cfg
@@ -145,13 +156,10 @@ class Client:
     ):
         """Log each HTTP attempt, omit authentication and hidden reasoning text."""
         check_model_access(self.cfg)
-        caps = self.api.get("output_caps", {})
-        role = tags.get("role")
-        output_limit = caps.get(role, caps.get(tier, self.api["max_tokens"]))
         payload = dict(
             self.cfg["models"][tier],
             messages=messages,
-            max_tokens=cap or output_limit,
+            max_tokens=cap or output_limit(self.api, tier, tags.get("role")),
             response_format={"type": "json_object"},
         )
         if tools:

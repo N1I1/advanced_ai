@@ -1,21 +1,21 @@
-"""Fail closed on outbound networking inside an offline command."""
+"""Deny outbound Python socket/HTTP operations in all threads during an offline command."""
 
 import sys
 from contextlib import contextmanager
-from contextvars import ContextVar
 
-_active = ContextVar("offline_network_guard", default=None)
+_guards = {}
 
 
 def _deny(event, args):
-    counter = _active.get()
-    if counter is not None and event in {
+    if _guards and event in {
         "socket.connect",
         "socket.sendto",
         "socket.getaddrinfo",
         "urllib.Request",
+        "model.request",
     }:
-        counter["blocked"] += 1
+        for counter in tuple(_guards.values()):
+            counter["blocked"] += 1
         raise RuntimeError(f"Offline execution forbids {event}")
 
 
@@ -25,13 +25,14 @@ sys.addaudithook(_deny)
 @contextmanager
 def no_network():
     counter = {"blocked": 0}
-    token = _active.set(counter)
+    _guards[id(counter)] = counter
     try:
         yield counter
     finally:
-        _active.reset(token)
+        del _guards[id(counter)]
 
 
 def check_model_access(cfg):
-    if cfg["api"].get("offline") or _active.get() is not None:
+    _deny("model.request", ())
+    if cfg["api"].get("offline"):
         raise RuntimeError("Model requests are disabled in offline mode")

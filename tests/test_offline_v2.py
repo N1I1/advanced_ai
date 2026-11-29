@@ -1,10 +1,11 @@
 import socket
 import unittest
+from concurrent.futures import ThreadPoolExecutor
 
 from src.review_system.evaluation import reward
 from src.review_system.offline_dataset import CONFIG, receipt_flags, resource_state, task_partition
 from src.review_system.offline_guard import check_model_access, no_network
-from src.review_system.provider import load_config
+from src.review_system.provider import load_config, output_limit
 from src.review_system.state import names, resource_features
 
 
@@ -46,4 +47,13 @@ class V2Tests(unittest.TestCase):
                 socket.getaddrinfo("localhost", 443)
             with self.assertRaises(RuntimeError):
                 check_model_access(self.v1)
-            self.assertEqual(counter["blocked"], 1)
+            with ThreadPoolExecutor(1) as worker, self.assertRaises(RuntimeError):
+                worker.submit(socket.getaddrinfo, "localhost", 443).result()
+            self.assertEqual(counter["blocked"], 3)
+
+    def test_cap_precedence_and_v1_fallback(self):
+        self.assertEqual(output_limit(self.v1["api"], "strong", "writing"), 9000)
+        api = dict(self.v2["api"], output_caps={"strong": 14000, "weak": 9000, "judge": 16000})
+        self.assertEqual(output_limit(api, "strong", "judge"), 16000)
+        self.assertEqual(output_limit(api, "strong", "writing"), 14000)
+        self.assertEqual(output_limit(api, "weak", "writing"), 9000)

@@ -92,7 +92,9 @@ def receipt_flags(calls, valid, error, tools):
 
 
 def check_record(s, replay, order, step):
-    require(all(s[k] == v for k, v in replay.items()), "Checkpoint and event disagree")
+    if replay is not None:
+        require(all(s[k] == v for k, v in replay.items()), "Checkpoint and event disagree")
+    require(isinstance(s["action"], int) and 0 <= s["action"] < 8, "Unknown action ID")
     require(s["step_id"] == step and s["state_feature_names"] == order, "Unexpected step or feature order")
     for prefix in ("", "next_"):
         vector, mask = s[prefix + "state"], s[prefix + "action_mask"]
@@ -142,7 +144,9 @@ def build(cfg):
     cp = torch.load(source / "checkpoint.pt", weights_only=True, map_location="cpu")
     archive = cp["replay"]
     require(
-        cp["steps"] == len(archive) and cp["actions"] == cfg["actions"] and cp["features"] == names(cfg),
+        cp["steps"] <= old["dqn"]["capacity"]
+        and cp["actions"] == cfg["actions"]
+        and cp["features"] == names(cfg),
         "Incomplete replay or schema mismatch",
     )
     shards = sorted((source / "trajectories").glob("episode-*"))
@@ -155,6 +159,7 @@ def build(cfg):
     seen = set()
     extra = []
     pos = 0
+    scored = 0
     revisions = {r["after_committed_steps"]: r["current"] for r in manifest["code_revisions"]}
     version = manifest["git_commit"]
     for shard in shards:
@@ -185,10 +190,15 @@ def build(cfg):
             )
             episodes.append(e)
         spent = 0
+        complete_cost_history = True
         previous = None
         for i, s in enumerate(steps, 1):
             version = revisions.get(pos, version)
-            check_record(s, archive[pos], list(indices), i)
+            original = None
+            if s["reward"] is not None:
+                original = archive[scored]
+                scored += 1
+            check_record(s, original, list(indices), i)
             require(
                 s["episode_id"] == eid and cfg["actions"][s["action"]] == s["agent"],
                 "Action identity mismatch",
@@ -204,18 +214,20 @@ def build(cfg):
                 )
             previous = s
             step_calls = calls.pop(i)
-            require(all(r["status"] != 429 for r in step_calls), "Denied request in committed experience")
+            denied = any(r["status"] == 429 for r in step_calls)
             actual = usage([r for r in step_calls if r["stage"] == "agent"])["total_tokens"]
             require(actual == s["usage"]["total_tokens"], "Receipt cost mismatch")
-            if actual is None:
-                # All subsequent raw cumulative costs/EMAs would also be indeterminate.
-                raise ValueError(f"Unknown historical usage at {tid}; quarantine dependent history")
-            pre = resource_state(s["state"], indices, memory, spent, old, cfg)
-            spent += actual
+            pre = None
+            if complete_cost_history and actual is not None:
+                pre = resource_state(s["state"], indices, memory, spent, old, cfg)
+                spent += actual
+            else:
+                # The observed EMA skips missing bills. Raw cumulative cost is unknowable
+                # until the next episode resets it, so no dependent states are emitted.
+                complete_cost_history = False
             if "service_error" not in s:
                 issues = not s["valid"] or any(s["verification_feedback"].get(k) for k in s["subtask"])
                 update_memory(memory, s["agent"], s["valid"], actual, issues, cfg["ema"])
-            post = resource_state(s["next_state"], indices, memory, spent, old, cfg)
             mismatch = s["evaluation"]["mismatch"]
             quality = s.get("quality")
             require(mismatch is None or type(mismatch) is bool, "Invalid mismatch flag")
@@ -234,10 +246,17 @@ def build(cfg):
                 orig == s["reward_components"] and orig["total_reward"] == s["reward"],
                 "Historical reward mismatch",
             )
-            if new["total_reward"] is None:
-                excluded.append(dict(id=tid, reason="unknown required terminal quality"))
+            if denied or not complete_cost_history or new["total_reward"] is None:
+                if denied:
+                    why = "quota denial"
+                elif not complete_cost_history:
+                    why = "missing current or earlier episode cost"
+                else:
+                    why = "unknown required terminal quality"
+                excluded.append(dict(id=tid, runtime_version=version, reason=why))
                 continue
             require(all(math.isfinite(v) for v in new.values()), "Nonfinite reward")
+            post = resource_state(s["next_state"], indices, memory, spent, old, cfg)
             flags = receipt_flags(step_calls, s["valid"], s.get("error"), tools[i])
             data.append(
                 dict(
@@ -284,7 +303,10 @@ def build(cfg):
         extra.extend(
             dict(episode=eid, step=step, statuses=[a["status"] for a in rs]) for step, rs in calls.items()
         )
-    require(pos == len(archive) and memory == cp["progress"]["memory"], "History incomplete or memory drift")
+    require(
+        pos == cp["steps"] and scored == len(archive) and memory == cp["progress"]["memory"],
+        "History incomplete or memory drift",
+    )
     for a, b in zip(data, data[1:]):
         if a["episode_id"] == b["episode_id"] and a["step_id"] + 1 == b["step_id"]:
             require(a["next_state"] == b["state"], "V2 state discontinuity")
