@@ -174,7 +174,7 @@ def charts(root, rows, actions, flags):
     ended = [r for r in rows if r["ended"]]
     for k, name, title in (
         ("quality", "quality", "Independent judge score"),
-        ("total_tokens", "tokens", "API tokens, including judge"),
+        ("agent_tokens", "tokens", "Workflow agent tokens per task"),
         ("compliant", "compliance", "Requirement compliance (fraction)"),
     ):
         fig, ax = plt.subplots(figsize=(6, 3.7))
@@ -188,16 +188,16 @@ def charts(root, rows, actions, flags):
                     )
         ax.set_xticks(range(3), GROUPS)
         ax.set_ylabel(title)
-        if k != "total_tokens":
+        if k in ("quality", "compliant"):
             ax.set_ylim(0, 1.03)
         figpath(fig, folder, name)
     fig, ax = plt.subplots(figsize=(6, 4))
     for g, color in zip(GROUPS, colors):
         pts = [
-            r for r in ended if r["group"] == g and r["quality"] is not None and r["total_tokens"] is not None
+            r for r in ended if r["group"] == g and r["quality"] is not None and r["agent_tokens"] is not None
         ]
-        ax.scatter([r["total_tokens"] for r in pts], [r["quality"] for r in pts], label=g, color=color)
-    ax.set(xlabel="API tokens per task", ylabel="Independent judge score")
+        ax.scatter([r["agent_tokens"] for r in pts], [r["quality"] for r in pts], label=g, color=color)
+    ax.set(xlabel="Workflow agent tokens per task", ylabel="Independent judge score")
     ax.legend()
     figpath(fig, folder, "trade-off")
     fig, ax = plt.subplots(figsize=(7, 3.8))
@@ -322,7 +322,7 @@ def report():
     write(directory / "comparison.csv", stats)
     pairs = []
     for a, b in itertools.combinations(GROUPS, 2):
-        for k in ("quality", "total_tokens", "compliant", "latency", "http"):
+        for k in ("quality", "agent_tokens", "judge_tokens", "total_tokens", "compliant", "latency", "http"):
             count = defaultdict(dict)
             for r in rows:
                 if r["ended"] and r[k] is not None:
@@ -455,7 +455,7 @@ def report():
                 " / ".join(
                     (
                         fmt(r.get("quality")),
-                        fmt(r.get("total_tokens")),
+                        fmt(r.get("agent_tokens")),
                         ("通过" if r["compliant"] else "未通过") if r.get("ended") else "未结束",
                     )
                 )
@@ -466,9 +466,10 @@ def report():
         "## 协议与可复现性\n\n正式 val 按种子 42 抽取 3 易、4 中、3 难，优先增加主题和指令类型覆盖，排除以前执行过的 val 题。三个组共享相同候选、证据和独立 Judge。任务难度仅在离线抽样与分析中读取。[任务清单](../runs/validation-v4/task_selection.json) · [冻结配置和 Prompt 哈希](../runs/validation-v4/config_snapshot.json)",
         f"强模型 DeepSeek-V4.1-Flash（high），弱模型 Qwen3.8-27B（thinking off），输出上限分别为 16,000、9,000。Judge 使用相同强模型、原始 30 篇论文和 V3 rubric。DQN 加载 V3 update_0500，使用同一冻结训练 EMA 初始化各题，ε=0，合法动作上取最大 Q，全程无梯度更新及 Replay 写入。原 V1/V2/V3 共 {len(old)} 份文件的 SHA-256 已复核。逻辑 Episode / HTTP 并发均限 3，Judge 共用全局信号量。已结束 Episode 的观测峰值 {peak}；从最早启动到最后一次结束（或未结束题启动）跨度 {wall / 60:.1f} 分钟。",
         "固定组一次检索、每五篇一批总结、一次非阻塞校验、一稿写作。合法可归属总结连同缺失字段、错误引文和核验问题一并保留。解析失败可恢复截断 JSON 中的完整数组成员，服务或校验异常记录后继续撰写。写作者看到原摘要、元数据、缺失和未检查状态。若检索未给出材料，写作者可读任务候选原摘要。两组使用相同控制逻辑；JSON/传输技术重试计费。DQN 保留原有质量门槛和终稿校验。比较反映模型档位、执行协议与策略的综合作用。",
+        "## Token 口径\n\n策略成本使用 `agent_tokens`，累加检索、总结、校验、撰写阶段的每条 HTTP 回执（含有用量的重试和工具后续请求）。输入和输出相加，推理 Token 已含在 completion 中。终稿 Verification 属于工作流；独立 Final Judge 仅为实验评分，`judge_tokens` 单列。只有核算整次验证的 API 消耗时才相加为 `total_tokens`。DQN 的成本惩罚为该步四类 Agent 用量除以 200,000，取负；质量分参与终局奖励，Judge 的用量不参与成本惩罚。缺失 Usage 的全成本标为未知，监控中的已知消耗单独累计。主要成本图和质量–成本图均排除 Judge。",
         "## 三组测量\n\n" + "\n".join(table),
         "表头部为原始计数，其余行为已结束任务的均值。HTTP、截断、已评价错配计数包含已落盘的中断尝试。覆盖率为单题已评价/实际调用次数，unknown 保留，服务故障不判错配。截断分母为成功 HTTP 回执。无可读稿的任务计入未生成及不合规，质量未知。质量均值只覆盖实际 Judge 评分；缺失 Usage 的全成本未知，已知成本另列。生成与外部验收分离，验收以合法候选 ID、英文正文、1,350–1,650 词、10–15 篇引用及段落/标题结构共同判定。内部失败可仍有可评分的草稿。各项样本数、均值、中位数及样本标准差见 [统计 CSV](../runs/validation-v4/metrics/comparison.csv)。",
-        "## 逐题配对\n\n每格依次为质量、含 Judge 的总 Token、外部合规。\n\n"
+        "## 逐题配对\n\n每格依次为质量、四类 Agent 的 Token、外部合规。\n\n"
         + "\n".join(paired_table)
         + "\n\n[逐题原始数值](../runs/validation-v4/metrics/paired_results.csv) · [同题差值与有效配对数](../runs/validation-v4/metrics/paired_differences.csv) · [Agent 和 Judge 用量](../runs/validation-v4/metrics/token_statistics.csv)",
         "## DQN 调度行为\n\n"
@@ -504,7 +505,13 @@ def report():
     for first in ("all_weak", "all_strong"):
         subset = [v for v in pairs if v["first"] == first and v["second"] == "dqn"]
         parts = []
-        for metric, title in (("quality", "质量"), ("total_tokens", "全部 Token"), ("compliant", "合规比例")):
+        for metric, title in (
+            ("quality", "质量"),
+            ("agent_tokens", "Agent Token"),
+            ("judge_tokens", "Judge Token"),
+            ("total_tokens", "全部 Token"),
+            ("compliant", "合规比例"),
+        ):
             v = next(v for v in subset if v["metric"] == metric)
             parts.append(f"{title} {fmt(-v['mean'] if v['n'] else None)}（n={v['n']}）")
         sections.append(f"DQN 减去 {first} 的逐题平均差为 " + "，".join(parts) + "。")
