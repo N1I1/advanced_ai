@@ -95,6 +95,6 @@ V3 的真实采集、先导审查和本地微调分别由 `src.review_system.col
 
 V4 用相同的 10 道正式 Validation 题比较 V3 贪心 DQN、全弱与全强。当前固定流程将可归属到论文的部分总结合并入黑板，校验只提供反馈，写作可访问原始摘要并且只提交一稿。每题的动作、技术重试、Judge 成本和统一外部验收分别记录。V3 的旧先导入口与数据保留用于历史复核。
 
-[验证报告](reports/validation-v4-handoff.md) · [生效配置入口](configs/validation-v4.json) · [固定流程实现](src/review_system/fixed_validation.py)
+[验证结果、逐题数据与图表](reports/validation-v4/README.md) · [完整交接报告](reports/validation-v4-handoff.md) · [生效配置入口](configs/validation-v4.json) · [固定流程实现](src/review_system/fixed_validation.py)
 
 `uv run --offline --locked --no-sync python -m src.review_system.validation_report` 从 `runs/validation-v4/` 重新整理现有结果，不请求模型。实际模型调用入口是 `src.review_system.validation_v4 pilot` 和 `remaining`；已结束的题读回原结果，所有组共用三个并发槽，实验期间保持 checkpoint 与训练记忆只读。

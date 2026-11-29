@@ -1,0 +1,42 @@
+{
+  "flags": {
+    "all_weak": {
+      "word_count_ok": 7,
+      "no_review": 1,
+      "judge_unavailable": 1,
+      "citations_ok": 1
+    },
+    "all_strong": {
+      "word_count_ok": 4,
+      "citations_ok": 2
+    },
+    "dqn": {}
+  },
+  "incidents": [
+    {
+      "group": "all_weak",
+      "task_id": "76be5437ed14a6936676",
+      "step": 4,
+      "role": "writing",
+      "attempt": 1,
+      "status": 500,
+      "error": "{\"type\":\"error\",\"error\":{\"type\":\"OpenAIBackendError\",\"code\":\"500\",\"message\":\"Internal Server Error\"}}",
+      "usage_known": false
+    },
+    {
+      "group": "all_weak",
+      "task_id": "76be5437ed14a6936676",
+      "step": 4,
+      "role": "writing",
+      "attempt": 2,
+      "status": 502,
+      "error": "{\"error\":{\"code\":500,\"message\":\"服务当前繁忙，请稍后重试\",\"type\":\"server_error\"}}\n",
+      "usage_known": false
+    }
+  ],
+  "http_statuses": {
+    "200": 262,
+    "500": 1,
+    "502": 1
+  }
+}

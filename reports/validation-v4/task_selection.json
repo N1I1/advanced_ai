@@ -1,0 +1,70 @@
+{
+  "seed": 42,
+  "split": "val",
+  "tasks": [
+    {
+      "task_id": "ac2df85326f07843d481",
+      "topic": "continual",
+      "instruction": "Taxonomy",
+      "difficulty": "Easy"
+    },
+    {
+      "task_id": "92ffee8fa61aaa5ee385",
+      "topic": "compression",
+      "instruction": "Comparison",
+      "difficulty": "Medium"
+    },
+    {
+      "task_id": "8bfeca4b73bc7598ff12",
+      "topic": "reasoning",
+      "instruction": "Overview",
+      "difficulty": "Hard"
+    },
+    {
+      "task_id": "bfe45b9e74e709ab22c0",
+      "topic": "collaboration",
+      "instruction": "Comprehensive",
+      "difficulty": "Easy"
+    },
+    {
+      "task_id": "4d65df751d1a8b2ca578",
+      "topic": "xai",
+      "instruction": "Taxonomy",
+      "difficulty": "Medium"
+    },
+    {
+      "task_id": "76be5437ed14a6936676",
+      "topic": "vlm",
+      "instruction": "Comparison",
+      "difficulty": "Easy"
+    },
+    {
+      "task_id": "9ab9293ba98680a8b99b",
+      "topic": "drl",
+      "instruction": "Problem-oriented",
+      "difficulty": "Hard"
+    },
+    {
+      "task_id": "910a911ded4de334bd6f",
+      "topic": "federated",
+      "instruction": "Comprehensive",
+      "difficulty": "Medium"
+    },
+    {
+      "task_id": "bcac93a0ffe32cddcc7d",
+      "topic": "rag",
+      "instruction": "Overview",
+      "difficulty": "Medium"
+    },
+    {
+      "task_id": "973f4e06aae87219f56b",
+      "topic": "peft",
+      "instruction": "Taxonomy",
+      "difficulty": "Hard"
+    }
+  ],
+  "excluded_used": [
+    "f1992956f21b79bc1ca9"
+  ],
+  "method": "seeded shuffled difficulty strata; prefer least represented topic and instruction type"
+}

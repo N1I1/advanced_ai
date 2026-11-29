@@ -1,0 +1,9 @@
+action,agent,count,fraction
+0,retrieval.weak,9,0.09782608695652174
+1,retrieval.strong,11,0.11956521739130435
+2,summary.weak,7,0.07608695652173914
+3,summary.strong,28,0.30434782608695654
+4,verification.weak,12,0.13043478260869565
+5,verification.strong,10,0.10869565217391304
+6,writing.weak,3,0.03260869565217391
+7,writing.strong,12,0.13043478260869565
