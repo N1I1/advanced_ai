@@ -66,10 +66,10 @@ def usage(rows):
 
 
 class RealEnvironment:
-    def __init__(self, cfg, path, split, episode_id, memory):
+    def __init__(self, cfg, path, split, episode_id, memory, gate=None):
         self.cfg, self.path, self.split, self.id, self.memory = cfg, Path(path), split, episode_id, memory
         self.journal = Journal(self.path)
-        self.client = Client(cfg, self.journal)
+        self.client = Client(cfg, self.journal) if gate is None else Client(cfg, self.journal, gate)
         self.active = self.path / "active.pkl"
         self.pending = None
 
@@ -225,6 +225,15 @@ class RealEnvironment:
             verification_feedback={i: b.feedback(i) for i in ids},
             latency=time.time() - e["start"],
         )
+        if self.cfg.get("prompt_overrides"):
+            from .offline_dataset import receipt_flags
+            calls = [r for r in entries(self.path / "api_calls.jsonl") if all(r.get(k) == v for k,v in tags.items())]
+            tools = [r for r in entries(self.path / "tool_calls.jsonl") if all(r.get(k) == v for k,v in tags.items())]
+            e.update(task_id=b.task["task_id"], runtime_version=self.cfg["version"],
+                     model_config=self.cfg["models"][e["tier"]],
+                     prompt_version=next((r.get("prompt_version") for r in calls if r["stage"]=="agent"), None),
+                     auto_checks=dict(artifact_published=e["valid"], rejection=e.get("error"), metrics=e["evaluation"]),
+                     **receipt_flags(calls, e["valid"], e.get("error"), tools))
         self.log_once("steps", e)
         self.log_once("rewards", dict(tags, **e["reward_components"]))
         self.log_once(

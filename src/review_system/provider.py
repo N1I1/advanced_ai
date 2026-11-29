@@ -8,7 +8,7 @@ import time
 import urllib.error
 import urllib.request
 from pathlib import Path
-from threading import BoundedSemaphore
+from threading import BoundedSemaphore, Lock
 
 from .actions import AgentRole, AgentTier
 from .offline_guard import check_model_access
@@ -143,13 +143,41 @@ def output_limit(api, tier, role):
     return caps.get(role, caps.get(tier, api["max_tokens"]))
 
 
+class RequestGate:
+    """Share one HTTP limit and one durable quota stop across live episodes."""
+    def __init__(self, concurrency):
+        self.limit = BoundedSemaphore(concurrency)
+        self.lock = Lock()
+
+    def send(self, request, timeout, quota_file, root, key):
+        with self.limit:
+            with self.lock:
+                if quota_file.exists():
+                    raise QuotaExceeded(json.loads(quota_file.read_text())["error"])
+            try:
+                with urllib.request.urlopen(request, timeout=timeout) as response:
+                    result = json.load(response)
+                if not result.get("choices"):
+                    raise ValueError(json.dumps(result.get("error", "Missing completion choices"), ensure_ascii=False))
+                return result
+            except (OSError, ValueError) as err:
+                text = err.read().decode(errors="replace") if isinstance(err, urllib.error.HTTPError) else str(err)
+                err.safe_message = text.replace(key, "[redacted]")
+                status = getattr(err, "code", None)
+                if is_quota(status, text):
+                    with self.lock:
+                        if not quota_file.exists():
+                            dump(quota_file, dict(error=err.safe_message, status=status, run=str(root), time=time.time()))
+                raise
+
+
 class Client:
-    def __init__(self, cfg: dict, journal: Journal):
+    def __init__(self, cfg: dict, journal: Journal, gate=None):
         self.cfg = cfg
         self.api = cfg["api"]
         self.journal = journal
         self.receipts = None
-        self.limit = BoundedSemaphore(self.api["concurrency"])
+        self.gate = gate or RequestGate(self.api["concurrency"])
 
     def request(
         self, tier: str, messages: list, tags: dict, *, tools=None, cap=None, allowance=None, force_tool=False
@@ -205,17 +233,10 @@ class Client:
                     json.dumps(payload).encode(),
                     headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"},
                 )
-                with self.limit, urllib.request.urlopen(req, timeout=self.api["timeout"]) as resp:
-                    result = json.load(resp)
-                if not result.get("choices"):
-                    problem = json.dumps(
-                        result.get("error", "Missing completion choices"), ensure_ascii=False
-                    )
-                    raise ValueError(problem)
+                result = self.gate.send(req, self.api["timeout"], quota_file, self.journal.root, key)
             except (OSError, ValueError) as e:
                 status = getattr(e, "code", None)
-                msg = e.read().decode(errors="replace") if isinstance(e, urllib.error.HTTPError) else str(e)
-                msg = msg.replace(key, "[redacted]")
+                msg = getattr(e, "safe_message", str(e)).replace(key, "[redacted]")
                 fields = dict(
                     **tags,
                     attempt=attempt + 1,
@@ -227,10 +248,6 @@ class Client:
                 )
                 self.journal.log("api_calls", **fields)
                 if is_quota(status, msg):
-                    dump(
-                        quota_file,
-                        dict(error=msg, status=status, run=str(self.journal.root), time=time.time()),
-                    )
                     raise QuotaExceeded(msg) from None
                 if (status and status not in (429, 500, 502, 503, 504)) or attempt + 1 >= min(
                     self.api["retries"] + 1, allowance or self.api["max_calls"]
