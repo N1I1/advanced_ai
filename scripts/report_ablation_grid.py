@@ -102,6 +102,9 @@ def checked_results(root, manifest):
         improved = [
             int(x["update"]) for x in diag if float(x["bellman_mae"]) <= 0.9 * float(diag[0]["bellman_mae"])
         ]
+        for d in diag:
+            i = int(d["update"])
+            d["loss_25"] = np.mean([float(x["loss"]) for x in train[i - 25 : i]]) if i else None
         yield (
             dict(
                 archive=root.name,
@@ -127,7 +130,7 @@ def draw(out, summary, curves):
         axes, ("bellman_mae", "q_max"), ("Held-out Bellman MAE", "Maximum legal Q"), strict=True
     ):
         values = np.array([[fifo[n, s][metric] for s in INTERVALS] for n in POOLS])
-        im = ax.imshow(values, aspect="auto", cmap="viridis")
+        im = ax.imshow(values, aspect="auto", cmap="viridis", vmax=np.percentile(values, 95))
         for (i, j), v in np.ndenumerate(values):
             ax.text(
                 j,
@@ -144,14 +147,14 @@ def draw(out, summary, curves):
             yticklabels=POOLS,
             xlabel="Target sync interval (gradient updates)",
             ylabel="Effective FIFO capacity",
-            title=title,
+            title=title + " (color capped at P95)",
         )
     fig.savefig(out / "grid.png", dpi=170)
     plt.close(fig)
-    fig, axes = plt.subplots(1, 2, figsize=(12, 4.2), layout="constrained")
-    for ax, groups, title in [
-        (axes[0], [(982, s, f"Sync {s}") for s in INTERVALS], "Fixed full replay (982)"),
-        (axes[1], [(n, 100, f"Pool {n}") for n in POOLS], "Fixed sync interval (100)"),
+    fig, axes = plt.subplots(2, 2, figsize=(12, 7.5), layout="constrained")
+    for (ax, loss_ax), groups, title in [
+        (axes[:, 0], [(982, s, f"Sync {s}") for s in INTERVALS], "Fixed full replay (982)"),
+        (axes[:, 1], [(n, 100, f"Pool {n}") for n in POOLS], "Fixed sync interval (100)"),
     ]:
         for n, s, label in groups:
             pts = [r for r in curves if r["pool"] == n and r["sync"] == s and r["retention"] == "fifo"]
@@ -160,9 +163,12 @@ def draw(out, summary, curves):
             sd = np.array([r["sd"] for r in pts])
             ax.plot(x, mean, label=label)
             ax.fill_between(x, mean - sd, mean + sd, alpha=0.09)
+            loss_ax.plot(x[1:], [r["loss_25"] for r in pts[1:]], label=label)
         ax.set(title=title, xlabel="Gradient updates", ylabel="Held-out Bellman MAE")
         ax.legend(fontsize=8, ncol=2)
         ax.grid(alpha=0.2)
+        loss_ax.set(xlabel="Gradient updates", ylabel="Training Huber loss (25-update mean)")
+        loss_ax.grid(alpha=0.2)
     fig.savefig(out / "curves.png", dpi=170)
     plt.close(fig)
 
@@ -173,11 +179,15 @@ def export(old_root, new_root, out):
     verify_sources(*manifests)
     results = []
     curves = defaultdict(list)
+    losses = defaultdict(list)
     for root, manifest in zip(roots, manifests, strict=True):
         for r, diag in checked_results(root, manifest):
             results.append(r)
             for d in diag:
-                curves[r["retention"], r["pool"], r["sync"], int(d["update"])].append(float(d["bellman_mae"]))
+                cell = r["retention"], r["pool"], r["sync"], int(d["update"])
+                curves[cell].append(float(d["bellman_mae"]))
+                if d["loss_25"] is not None:
+                    losses[cell].append(d["loss_25"])
     expected = {("fifo", n, s) for n in POOLS for s in INTERVALS}
     expected.update(("source_stratified", n, 100) for n in POOLS[:-1])
     counts = Counter((r["retention"], r["pool"], r["sync"], r["seed"]) for r in results)
@@ -208,7 +218,15 @@ def export(old_root, new_root, out):
             )
         )
     curve_rows = [
-        dict(retention=ret, pool=n, sync=s, update=i, bellman_mae=np.mean(v), sd=np.std(v, ddof=1))
+        dict(
+            retention=ret,
+            pool=n,
+            sync=s,
+            update=i,
+            bellman_mae=np.mean(v),
+            sd=np.std(v, ddof=1),
+            loss_25=np.mean(losses[ret, n, s, i]) if i else None,
+        )
         for (ret, n, s, i), v in sorted(curves.items())
     ]
     out.mkdir(parents=True, exist_ok=True)

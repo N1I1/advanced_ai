@@ -1,0 +1,36 @@
+{
+  "archives": [
+    {
+      "run": "runs/offline-ablation-v5",
+      "manifest_hash": "26e75d9104219646f4ba9d5deef69bdcd92b34d64d5a8820a4b205321b3294df",
+      "commit": "edb4a181194360175630dacb9b687280119bbe45",
+      "runs_in_grid": 20,
+      "archive_training_seconds": 23.772791207768023,
+      "metrics_hashes": {
+        "training.csv": "5a0110fc793b45b77c0821c0962e1180b12e0362848d0ac84b4a0494c734619d",
+        "archived-decisions.csv": "d0f722eaf5cde44984cfdaeed812c6855305721f7f83e4558763b853e85c6e2d",
+        "diagnostics.csv": "b9f0e30835f04420642762bf56344b80d765bd856b3c536ba57511c4664a89a7",
+        "results.csv": "ead76a2a4a097891970749931762c0d24dd612b34d33a585cc8a10b77f38e486"
+      }
+    },
+    {
+      "run": "runs/offline-ablation-grid",
+      "manifest_hash": "e5aaa782c29729a473511e1122b6f9b93a91795495d45f9e49810b72bdcc7fa0",
+      "commit": "448da52dc66fa69f5dd0a7efbb9ec422afffb2b2",
+      "runs_in_grid": 175,
+      "archive_training_seconds": 150.66341145895422,
+      "metrics_hashes": {
+        "training.csv": "b025767e73123b7b2ba0f148d29858dd5a92a1001324a7e15bd4dc4a69155c3d",
+        "archived-decisions.csv": "4e3466af3c665cce1ef3d989c44b8831d7e07147fbc6252905546178d576bd8b",
+        "diagnostics.csv": "7df86f2b651bbda4cb1dcbcb1c5663ed9135b263aaa69aff74097227dafcfa38",
+        "results.csv": "670fa0730af193c61279fd95f11b775388f895ce22491ff85a8736f72dd413ff"
+      }
+    }
+  ],
+  "training_rows": 982,
+  "diagnostic_rows": 165,
+  "archived_states": 92,
+  "model_api_calls": 0,
+  "group_seed_runs": 195,
+  "device": "mps"
+}
