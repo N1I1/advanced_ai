@@ -84,3 +84,9 @@ uv run --offline --locked --no-sync python -m src.review_system.offline_report
 ```
 
 前两个命令在已有 dataset 或 checkpoints 时停止，以保留原实验。复现实验可使用新的 V2 配置覆盖文件，令 `extends` 指向原 V2 配置、`offline_training.output` 指向另一空目录，并通过 `--config` 传入各阶段，使用 `--report` 指定单独的报告路径。历史源目录只读。候选输出上限不影响离线费用或结果，正式任务的硬预算仍为空。以后对同一 V2 协议做在线试验时，可在独立运行中使用 runner 的 `--from-checkpoint` 权重初始化接口；先导评估应记录实际服务上限和真实策略的结果。
+
+## V3 真实采集与固定流程对照
+
+V3 的真实采集、先导审查和本地微调分别由 `src.review_system.collection`、`src.review_system.collection_report` 和 `src.review_system.finetune` 提供。每个模块可以通过 `uv run --offline --locked --no-sync python -m <模块> --help` 查看参数。uv 的 `--offline` 仅约束依赖解析。真实采集和未来评估会请求模型，离线微调额外启用程序级网络保护。实验参数在 [V3 配置](configs/real-collection-v3.json)，训练现场在 `runs/real-collection-v3/`。
+
+正式评估入口为 `src.review_system.benchmark`。一次运行可指定 `--scheduler all-weak all-strong dqn`、同一组 `--task-ids`、`--split val` 或 `test`、DQN 的 `--checkpoint`、总 Episode 并发 `--parallel` 和 `--seed`。两组固定策略各自只调度检索、总结、校验、撰写四个阶段。每五篇论文一批总结，一次校验汇总问题，撰写只提交一稿，无补检索、重总结或改稿。Judge 在四阶段之外评分。HTTP 调用、总结批次、调度阶段和 DQN 环境步分别计数。历史 `runner --scheduler weak/strong` 保留的是允许返工的旧协议。

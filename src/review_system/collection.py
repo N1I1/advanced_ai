@@ -7,6 +7,7 @@ import hashlib
 import math
 import pickle
 import random
+import subprocess
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from threading import Lock
@@ -18,7 +19,7 @@ from src.data_processing.common import file_hash, read, records
 from .agents import templates
 from .dqn import Policy
 from .environment import RealEnvironment, entries
-from .provider import QuotaExceeded, RequestGate, dump, load_config
+from .provider import Journal, QuotaExceeded, RequestGate, dump, load_config
 from .state import names, update_memory
 
 CONFIG = Path("configs/real-collection-v3.json")
@@ -216,6 +217,13 @@ def collect(cfg, mode):
         if not read(root / "pilot-audit.json")["approved"]:
             raise ValueError("Pilot audit is required")
         batches += [tasks[i : i + batch_size] for i in range(pilot, len(tasks), batch_size)]
+    Journal(root / "logs").log(
+        "launches",
+        mode=mode,
+        commit=subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+        snapshot_sha256=file_hash(root / "config_snapshot.json"),
+        checkpoint_sha256=file_hash(Path(cfg["collection"]["checkpoint"])),
+    )
     path = root / "collection"
     initial = root / "initial_memory.json"
     if not initial.exists():
