@@ -83,7 +83,12 @@ def tool_call(role, name, args, b, cfg):
         return bool(args["quote"]) and args["quote"] in b.papers[args["paper_id"]]["abstract"]
     if name == "get_claim":
         return next(
-            (c for s in b.summaries().values() for c in s["claims"] if c["claim_id"] == args["claim_id"]),
+            (
+                c
+                for s in b.summaries().values()
+                for c in (s.get("claims") or [])
+                if isinstance(c, dict) and c.get("claim_id") == args["claim_id"]
+            ),
             None,
         )
     if name == "get_summaries":
@@ -98,7 +103,7 @@ def tool_call(role, name, args, b, cfg):
     raise KeyError(name)
 
 
-def execute(client, role, tier, context, board, tags, *, repair_output=True):
+def execute(client, role, tier, context, board, tags, *, repair_output=True, decode_artifact=None):
     cfg = client.cfg
     names = cfg["tools"].get(role, [])
     history = []
@@ -127,6 +132,10 @@ def execute(client, role, tier, context, board, tags, *, repair_output=True):
         calls += n
         content = msg.get("content") or ""
         try:
+            if decode_artifact is not None:
+                retained = decode_artifact(content)
+                if retained is not None:
+                    return retained
             data = json.loads(content)
             if isinstance(data, dict) and "tool" in data and names:
                 if not tools_open or calls >= cfg["api"]["max_calls"]:
